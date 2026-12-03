@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical persistence of sampled noise in diffusion policies &middot; Daniel Ortiz Valencia</title>
+<meta name="description" content="Matched robot replays and measured forecasts of how initial noise changes motion in frozen policies.">
+<script>
+(function () {
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('dov-theme'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../styles.css">
+
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="forecast-examples.css?v=artifacts-2">
+<link rel="stylesheet" href="paths.css?v=artifacts-2">
+<link rel="stylesheet" href="comparisons.css?v=artifacts-2">
+<script defer src="comparisons.js?v=artifacts-2"></script>
+<script defer src="forecast-examples.js?v=artifacts-2"></script>
+<script defer src="app.js?v=artifacts-2"></script>
+</head>
+<body>
+<a class="skip-link" href="#paper">Skip to paper</a>
+<nav class="folio" aria-label="Portfolio">
+  <a href="../../index.html#research">Research</a>
+  <a href="../../index.html#engineering">Engineering</a>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="theme-icon-sun" aria-hidden="true">&#9728;</span><span class="theme-icon-moon" aria-hidden="true">&#9790;</span></button>
+</nav>
+<main class="paper-shell" id="paper">
+<header class="paper-header">
+<h1>Physical persistence of sampled noise in diffusion policies</h1>
+<p class="byline">Daniel Ortiz Valencia</p>
+<p class="question">When does initial noise predict robot motion?</p>
+<figure class="paper-figure"><video controls muted playsinline preload="metadata" width="900" height="542" poster="assets/lift-pickup.jpg" aria-label="Recorded simulated gripper lifting a red cube"><source src="assets/lift-pickup.mp4" type="video/mp4"></video>
+<figcaption>Watch the red cube tilt between the jaws and lift off the table. The simulator registered a successful lift at action 56. This RoboMimic replay was selected to show the grasp.</figcaption></figure>
+<p>A frozen policy keeps the same learned weights on every trial. It turns a starting scene and a set of random numbers, called <strong>noise</strong>, into actions. We changed the noise, measured how the hand moved, and tested how far ahead we could predict its path.</p>
+<nav class="study-links" aria-label="Explore the study"><a href="#replay">Robot replays</a><a href="#franka">Noise geometry</a><a href="#forecast">Forecasts</a><a href="#forecast-examples">Recorded predictions</a><a href="#steering">Steering</a><a href="#resources">Artifacts</a><a href="assets/paper-v4.pdf">Manuscript PDF</a></nav>
+</header>
+<section class="paper-section" id="replay"><h2>Move the cube, then change the noise</h2>
+<h3>Same noise, two starting positions</h3>
+<p>The cube starts 26 mm apart on the tabletop across these two recordings. The frozen policy gets the same noise in both. On the left the gripper catches the cube. On the right it closes without lifting it.</p>
+<figure class="paper-figure"><div class="pair-keys" aria-hidden="true"><span>Start 03 &middot; lift</span><span>Start 01 &middot; miss</span></div><video controls muted playsinline preload="none" width="966" height="400" poster="assets/lift-two-starts.jpg" aria-label="Left: the cube is lifted. Right: the cube stays on the table."><source src="assets/lift-two-starts.mp4" type="video/mp4"></video><figcaption>Left: saved start 03. Right: saved start 01. The clips show the first 60 actions on the same clock. <a href="assets/lift-media-provenance.json">Replay records</a></figcaption></figure>
+<h3>Same start, different noise</h3>
+<p>Now keep start 01 fixed. Compare the reference recording with an exact repeat, a nearby noise input, or an independent draw. None of these four recordings lifts the cube. Watch the hand instead: at action 100 the exact repeat coincides with the reference, while the independent draw puts the gripper about 670 mm away.</p>
+<div class="study-switch" role="group" aria-label="Comparison noise"><button type="button" data-replay-mode="repeat" aria-pressed="false">Exact repeat</button><button type="button" data-replay-mode="near" aria-pressed="false">Nearby noise</button><button type="button" data-replay-mode="independent" aria-pressed="true">Independent noise</button></div>
+<div class="paired">
+<figure><video id="replay-anchor" muted playsinline preload="metadata" poster="assets/lift-poster.webp" aria-label="Reference robot recording"><source src="assets/lift-anchor.mp4" type="video/mp4"></video><figcaption>Reference reach · fixed noise</figcaption></figure>
+<figure><video id="replay-comparison" muted playsinline preload="metadata" poster="assets/lift-poster.webp" aria-label="Comparison robot recording"><source src="assets/lift-independent.mp4" type="video/mp4"></video><figcaption id="replay-comparison-caption">Comparison reach &middot; independent noise</figcaption></figure>
+</div>
+<div class="replay-toolbar"><button id="replay-play" type="button">Play both ▶</button><label for="replay-scrub">Action <output id="replay-action" for="replay-scrub">0 / 300</output></label><input id="replay-scrub" aria-label="Scrub both recordings" type="range" min="0" max="300" value="0"></div>
+<details open id="measured-paths"><summary>Measured gripper and cube paths</summary>
+<div class="replay-toolbar"><label>Compare <select id="path-comparison"><option value="repeat">Exact repeat</option><option value="near">Nearby noise</option><option value="independent" selected>Independent noise</option></select></label><label>Track <select id="path-body"><option value="tcp_m">Gripper</option><option value="cube_m">Cube</option></select></label><label>View <select id="path-plane"><option value="1">Overhead (x, y)</option><option value="2">Side (x, z)</option></select></label><output id="replay-distance"></output></div>
+<div class="trajectory-legend"><span class="line-reference">Reference</span><span class="line-comparison" id="comparison-line-label">Independent noise</span></div>
+<svg id="replay-paths" viewBox="0 0 480 170" role="img" aria-label="Measured trajectory projection"></svg>
+<figure class="path-fallback"><img src="assets/lift-path-overview.svg" loading="lazy" alt="Overhead view of the two complete recorded gripper paths from the same starting point"><figcaption>Reference (solid orange) and independent noise (dashed blue). The axes measure displacement from the starting hand position.</figcaption></figure>
+<label class="frame-scrubber"><span>Action <output id="path-action" for="path-frame">0 / 300</output></span><input type="range" id="path-frame" min="0" max="300" value="0" aria-label="Scrub the measured paths and both robot videos"></label><p id="path-note" aria-live="polite"></p><p class="path-caption">The ring marks the reference and the diamond marks the comparison. Axis values are offsets from the shared start. The distance readout uses all three coordinates.</p>
+</details><details><summary>View seven gripper paths in 3D</summary><figure class="paper-figure"><video controls muted playsinline preload="none" width="1280" height="720" poster="assets/lift-path-orbit.webp"><source src="assets/lift-path-orbit.mp4" type="video/mp4"></video><figcaption>The camera circles the arm, held at action 100. Each trace shows the measured first 100 actions from start 01. White follows the reference, blue the four nearby noise inputs, and gold two independent draws. Only the camera moves as the paths are revealed.</figcaption></figure></details><p><a href="assets/opening-pair.mp4">Watch the first 100 actions side by side</a></p></section>
+<section class="paper-section" id="franka" aria-labelledby="franka-title">
+<h2 id="franka-title">Franka · Does distance in noise predict distance in motion?</h2>
+<p>At each of 16 starting states, a frozen policy attempted a cube lift with 192 noise inputs. If noise space were a useful map of behavior, pairs of nearby inputs would usually produce similar paths for the hand and cube. The measured association was weak: mean within-state rank correlation <strong>0.127</strong> (95% interval 0.081–0.173).</p>
+<figure class="measurement" data-comparison>
+<figcaption><strong>Which runs enter the geometry analysis?</strong></figcaption>
+<div class="measure-picker"><label for="franka-choice">Starting state</label><select id="franka-choice" aria-controls="franka-table">
+<option value="panel" selected>All 16 states</option>
+<option value="0">State 00</option>
+<option value="1">State 01</option>
+<option value="2">State 02</option>
+<option value="3">State 03</option>
+<option value="4">State 04</option>
+<option value="5">State 05</option>
+<option value="6">State 06</option>
+<option value="7">State 07</option>
+<option value="8">State 08</option>
+<option value="9">State 09</option>
+<option value="10">State 10</option>
+<option value="11">State 11</option>
+<option value="12">State 12</option>
+<option value="13">State 13</option>
+<option value="14">State 14</option>
+<option value="15">State 15</option>
+<option value="all">Show all measurements</option></select></div>
+<div class="measure-scroll"><table id="franka-table"><caption class="measure-sr">Which runs enter the geometry analysis?</caption><thead><tr>
+<th scope="col">Recorded outcome</th><th scope="col">Count</th><th scope="col">Denominator</th>
+</tr></thead>
+<tbody data-setting="panel"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; All 16 states</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>74</td><td>3,072 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>2,998</td><td>3,072 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>2,291</td><td>2,998 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>785</td><td>2,998 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>1,132</td><td>2,998 complete</td></tr>
+</tbody>
+<tbody data-setting="0"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 00</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>3</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>189</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>136</td><td>189 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>24</td><td>189 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>66</td><td>189 complete</td></tr>
+</tbody>
+<tbody data-setting="1"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 01</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>4</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>188</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>145</td><td>188 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>45</td><td>188 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>68</td><td>188 complete</td></tr>
+</tbody>
+<tbody data-setting="2"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 02</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>3</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>189</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>148</td><td>189 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>50</td><td>189 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>72</td><td>189 complete</td></tr>
+</tbody>
+<tbody data-setting="3"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 03</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>6</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>186</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>141</td><td>186 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>52</td><td>186 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>66</td><td>186 complete</td></tr>
+</tbody>
+<tbody data-setting="4"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 04</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>3</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>189</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>147</td><td>189 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>58</td><td>189 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>72</td><td>189 complete</td></tr>
+</tbody>
+<tbody data-setting="5"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 05</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>5</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>187</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>143</td><td>187 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>53</td><td>187 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>73</td><td>187 complete</td></tr>
+</tbody>
+<tbody data-setting="6"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 06</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>5</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>187</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>145</td><td>187 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>57</td><td>187 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>75</td><td>187 complete</td></tr>
+</tbody>
+<tbody data-setting="7"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 07</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>3</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>189</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>146</td><td>189 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>58</td><td>189 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>73</td><td>189 complete</td></tr>
+</tbody>
+<tbody data-setting="8"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 08</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>4</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>188</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>140</td><td>188 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>39</td><td>188 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>63</td><td>188 complete</td></tr>
+</tbody>
+<tbody data-setting="9"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 09</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>5</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>187</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>144</td><td>187 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>54</td><td>187 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>72</td><td>187 complete</td></tr>
+</tbody>
+<tbody data-setting="10"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 10</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>3</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>189</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>149</td><td>189 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>54</td><td>189 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>72</td><td>189 complete</td></tr>
+</tbody>
+<tbody data-setting="11"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 11</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>4</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>188</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>141</td><td>188 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>48</td><td>188 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>69</td><td>188 complete</td></tr>
+</tbody>
+<tbody data-setting="12"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 12</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>8</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>184</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>139</td><td>184 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>45</td><td>184 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>76</td><td>184 complete</td></tr>
+</tbody>
+<tbody data-setting="13"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 13</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>5</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>187</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>143</td><td>187 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>53</td><td>187 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>72</td><td>187 complete</td></tr>
+</tbody>
+<tbody data-setting="14"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 14</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>5</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>187</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>144</td><td>187 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>47</td><td>187 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>70</td><td>187 complete</td></tr>
+</tbody>
+<tbody data-setting="15"><tr class="measure-group"><th scope="rowgroup" colspan="3">Starting state &middot; State 15</th></tr>
+<tr><th scope="row">Numerical divergence</th><td>8</td><td>192 attempts</td></tr>
+<tr><th scope="row">Completed trajectory</th><td>184</td><td>192 attempts</td></tr>
+<tr><th scope="row">Contact observed</th><td>140</td><td>184 complete</td></tr>
+<tr><th scope="row">Task success at any point</th><td>48</td><td>184 complete</td></tr>
+<tr><th scope="row">Sustained final hold</th><td>73</td><td>184 complete</td></tr>
+</tbody>
+</table></div>
+<p class="measure-note">Only complete paths enter the distance comparison. Contact, the simulator’s task-success signal and sustained physical hold have separate definitions and can overlap. Each state had the same 192 noise inputs.</p>
+<p class="measure-source"><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/paper_figures_franka/CAPTION.txt">Source measurements and methods</a> &middot; <a href="assets/franka.webp">Original figure</a></p>
+</figure>
+</section>
+
+<section class="paper-section" id="forecast"><h2>How long does the Can forecast help?</h2>
+<p>Before a simulated reach, predict where the gripper will go using just the starting scene. Then give the predictor the initial noise too. Over the first 100 actions, median path error fell from <strong>77.240 to 53.324 mm</strong> on 512 held-out episodes. At the 300-action horizon, 509 episodes remained eligible. The separately fitted noise-aware model had higher error there.</p>
+<figure class="paper-figure"><div id="horizon-chart" role="img" aria-label="Forecast error reductions at eight measured horizons"></div>
+<figcaption>Each point is a separate fit evaluated through the indicated action. Whiskers show pointwise 95% whole-profile intervals. The diamond marks the locked 100-action test. Below zero, adding noise increased error.</figcaption></figure>
+<div class="horizon-options study-switch" role="group" aria-label="Choose a measured action horizon"></div><span id="data-status" role="status"></span>
+<div class="readout" aria-live="polite"><p><strong id="selected-horizon">100</strong> actions · <span id="primary-tag">Primary endpoint · </span><strong id="gain-number">30.963%</strong> <span id="gain-meaning">relative reduction in median path error</span></p>
+<dl><div><dt>Scene alone</dt><dd id="gain-baseline">77.240 mm</dd></div><div><dt>Scene and noise</dt><dd id="gain-model">53.324 mm</dd></div><div><dt>95% interval</dt><dd id="gain-ci">23.908 to 39.920%</dd></div><div><dt>Eligible episodes</dt><dd id="gain-n">512 / 512</dd></div></dl><p id="gain-interpretation"></p></div>
+<h3>Do the motions still differ after the forecast loses its advantage?</h3>
+<p>Yes, in this exploratory panel. Across 173 noise inputs that completed all 32 starts, typical gripper spread grew from 126 to 332 mm. The table also shows when the can itself began to move differently.</p>
+<fieldset class="spread-choices"><legend>Inspect the Can endpoints</legend><input type="radio" id="spread-both" name="spread" checked><label for="spread-both">Distance</label><input type="radio" id="spread-hand" name="spread"><label for="spread-hand">Gripper variance</label><input type="radio" id="spread-can" name="spread"><label for="spread-can">Can variance</label>
+<div class="spread-panel spread-distance"><table class="spread-table"><caption>Endpoint spread across noise inputs (mm)</caption><thead><tr><th scope="col">Action</th><th scope="col">Gripper</th><th scope="col">Can</th></tr></thead><tbody><tr><th scope="row">20</th><td>126.2</td><td>0.0</td></tr><tr><th scope="row">100</th><td>242.9</td><td>38.7</td></tr><tr><th scope="row">300</th><td>332.1</td><td>95.8</td></tr></tbody></table><p>Within each start, researchers calculated the root-mean-square distance between pairs of endpoints, then took the median across starts.</p></div><div class="spread-panel spread-hand"><table class="spread-table"><caption>Gripper endpoint variance by source (%)</caption><thead><tr><th scope="col">Action</th><th scope="col">Start state</th><th scope="col">Noise</th><th scope="col">Interaction</th></tr></thead><tbody><tr><th scope="row">20</th><td>8.2</td><td>89.1</td><td>2.7</td></tr><tr><th scope="row">100</th><td>12.4</td><td>73.5</td><td>14.1</td></tr><tr><th scope="row">300</th><td>6.0</td><td>55.3</td><td>38.7</td></tr></tbody></table></div><div class="spread-panel spread-can"><table class="spread-table"><caption>Can endpoint variance by source (%)</caption><thead><tr><th scope="col">Action</th><th scope="col">Start state</th><th scope="col">Noise</th><th scope="col">Interaction</th></tr></thead><tbody><tr><th scope="row">20</th><td>100.0</td><td>0.0</td><td>0.0</td></tr><tr><th scope="row">100</th><td>84.7</td><td>7.6</td><td>7.7</td></tr><tr><th scope="row">300</th><td>45.8</td><td>16.0</td><td>38.2</td></tr></tbody></table></div></fieldset><p>Variance percentages are rounded to one decimal place. Interaction is the share left after accounting for the separate contributions of starting state and noise. These descriptive estimates have no intervals. <a href="assets/can-persistence.webp">Original figure</a> &middot; <a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/can_reproduction_figures/CAN_FIXED173_DESCRIPTORS.csv">Source table (repository access)</a></p></section>
+<section class="paper-section" id="libero" aria-labelledby="libero-title">
+<h2 id="libero-title">LIBERO &middot; Forecasting the first second of a reach</h2>
+<h3>Inspect a forecast before the arm moves</h3><p>These eight examples come from the earlier fixed-state study. Each task has its own frozen forecast. Start at action zero to see the prediction, then scrub forward to watch the measured hand path appear.</p>
+<figure id="forecast-examples" class="paper-figure"><div class="forecast-controls"><label>Starting scene <select name="example-task"><option value="0">Between plate and ramekin (start 15)</option><option value="1">Beside the ramekin (start 13)</option></select></label><label>Noise draw <select name="example-draw"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></label></div>
+<div class="forecast-view"><img class="forecast-poster" loading="lazy" width="672" height="378" src="assets/forecast-frames/first-example.webp" alt="Recorded LIBERO robot and forecast paths at the end of the first example"><img hidden class="forecast-sheet" alt=""></div>
+<div class="path-legend"><span style="--swatch:#42a2ff">Noise-aware forecast</span><span class="observed" style="--swatch:white">Measured hand path</span><span style="--swatch:#a5a9ae">Mean-path forecast</span></div>
+<label class="frame-scrubber"><span class="frame-label">Action 20 of 20</span><input type="range" min="0" max="20" value="0" disabled aria-label="Recorded action, from before motion to action 20"></label>
+<p class="frame-error" aria-live="polite"></p><figcaption>One second of simulation, sampled at 20 Hz. All four predetermined noise draws are shown for each scene. The paths are projected onto the camera view. The error readout measures distance in 3D. <a href="assets/film-evidence.md">Recording and forecast provenance</a></figcaption></figure>
+<h3>How well did forecasts transfer to untouched starts?</h3><p>On two variants of moving a bowl to a plate, a model fitted to earlier trials read seven coordinates from the first noise slot. Before the hand moved, it predicted the next 20 hand positions. Each task had 36 fresh noise profiles crossed with eight selected states excluded from source fitting.</p>
+<p>Against a forecast that always used the source mean path, adding noise reduced mean squared path error by <strong>71.9%</strong> on the first task and <strong>82.9%</strong> on the second. In millimeters, pooled root-mean-square error fell from 37.27 to 19.74 and from 20.58 to 8.52, respectively. Both tasks used one checkpoint.</p>
+<figure class="measurement" data-comparison>
+<figcaption><strong>Where is the hand after a given action?</strong></figcaption>
+<div class="measure-picker"><label for="libero-choice">Executed action</label><select id="libero-choice" aria-controls="libero-table">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20" selected>20</option>
+<option value="all">Show all measurements</option></select></div>
+<div class="measure-scroll"><table id="libero-table"><caption class="measure-sr">Where is the hand after a given action?</caption><thead><tr>
+<th scope="col">Bowl placement</th><th scope="col">Mean-path forecast (mm)</th><th scope="col">Noise-aware forecast (mm)</th>
+</tr></thead>
+<tbody data-setting="1"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 1</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>1.42</span><i aria-hidden="true" style="--length:2.25%"></i></span></td><td><span class="measure-cell "><span>0.82</span><i aria-hidden="true" style="--length:1.30%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>0.94</span><i aria-hidden="true" style="--length:1.48%"></i></span></td><td><span class="measure-cell "><span>0.49</span><i aria-hidden="true" style="--length:0.77%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="2"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 2</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>4.19</span><i aria-hidden="true" style="--length:6.62%"></i></span></td><td><span class="measure-cell "><span>2.32</span><i aria-hidden="true" style="--length:3.66%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>2.71</span><i aria-hidden="true" style="--length:4.27%"></i></span></td><td><span class="measure-cell "><span>1.35</span><i aria-hidden="true" style="--length:2.13%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="3"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 3</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>7.37</span><i aria-hidden="true" style="--length:11.64%"></i></span></td><td><span class="measure-cell "><span>4.03</span><i aria-hidden="true" style="--length:6.37%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>4.65</span><i aria-hidden="true" style="--length:7.34%"></i></span></td><td><span class="measure-cell "><span>2.29</span><i aria-hidden="true" style="--length:3.61%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="4"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 4</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>10.78</span><i aria-hidden="true" style="--length:17.02%"></i></span></td><td><span class="measure-cell "><span>5.90</span><i aria-hidden="true" style="--length:9.32%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>6.66</span><i aria-hidden="true" style="--length:10.51%"></i></span></td><td><span class="measure-cell "><span>3.25</span><i aria-hidden="true" style="--length:5.13%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="5"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 5</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>14.26</span><i aria-hidden="true" style="--length:22.52%"></i></span></td><td><span class="measure-cell "><span>7.85</span><i aria-hidden="true" style="--length:12.39%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>8.65</span><i aria-hidden="true" style="--length:13.65%"></i></span></td><td><span class="measure-cell "><span>4.19</span><i aria-hidden="true" style="--length:6.61%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="6"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 6</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>17.73</span><i aria-hidden="true" style="--length:27.99%"></i></span></td><td><span class="measure-cell "><span>9.81</span><i aria-hidden="true" style="--length:15.48%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>10.58</span><i aria-hidden="true" style="--length:16.71%"></i></span></td><td><span class="measure-cell "><span>5.07</span><i aria-hidden="true" style="--length:8.01%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="7"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 7</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>21.14</span><i aria-hidden="true" style="--length:33.36%"></i></span></td><td><span class="measure-cell "><span>11.74</span><i aria-hidden="true" style="--length:18.54%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>12.45</span><i aria-hidden="true" style="--length:19.65%"></i></span></td><td><span class="measure-cell "><span>5.88</span><i aria-hidden="true" style="--length:9.28%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="8"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 8</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>24.46</span><i aria-hidden="true" style="--length:38.61%"></i></span></td><td><span class="measure-cell "><span>13.64</span><i aria-hidden="true" style="--length:21.52%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>14.23</span><i aria-hidden="true" style="--length:22.47%"></i></span></td><td><span class="measure-cell "><span>6.62</span><i aria-hidden="true" style="--length:10.45%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="9"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 9</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>27.69</span><i aria-hidden="true" style="--length:43.71%"></i></span></td><td><span class="measure-cell "><span>15.46</span><i aria-hidden="true" style="--length:24.40%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>15.97</span><i aria-hidden="true" style="--length:25.21%"></i></span></td><td><span class="measure-cell "><span>7.29</span><i aria-hidden="true" style="--length:11.51%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="10"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 10</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>30.83</span><i aria-hidden="true" style="--length:48.67%"></i></span></td><td><span class="measure-cell "><span>17.20</span><i aria-hidden="true" style="--length:27.15%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>17.66</span><i aria-hidden="true" style="--length:27.87%"></i></span></td><td><span class="measure-cell "><span>7.91</span><i aria-hidden="true" style="--length:12.49%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="11"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 11</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>33.93</span><i aria-hidden="true" style="--length:53.56%"></i></span></td><td><span class="measure-cell "><span>18.88</span><i aria-hidden="true" style="--length:29.80%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>19.30</span><i aria-hidden="true" style="--length:30.47%"></i></span></td><td><span class="measure-cell "><span>8.48</span><i aria-hidden="true" style="--length:13.39%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="12"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 12</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>37.01</span><i aria-hidden="true" style="--length:58.42%"></i></span></td><td><span class="measure-cell "><span>20.51</span><i aria-hidden="true" style="--length:32.37%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>20.94</span><i aria-hidden="true" style="--length:33.06%"></i></span></td><td><span class="measure-cell "><span>9.03</span><i aria-hidden="true" style="--length:14.25%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="13"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 13</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>40.09</span><i aria-hidden="true" style="--length:63.29%"></i></span></td><td><span class="measure-cell "><span>22.10</span><i aria-hidden="true" style="--length:34.88%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>22.58</span><i aria-hidden="true" style="--length:35.64%"></i></span></td><td><span class="measure-cell "><span>9.57</span><i aria-hidden="true" style="--length:15.10%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="14"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 14</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>43.24</span><i aria-hidden="true" style="--length:68.25%"></i></span></td><td><span class="measure-cell "><span>23.66</span><i aria-hidden="true" style="--length:37.34%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>24.22</span><i aria-hidden="true" style="--length:38.23%"></i></span></td><td><span class="measure-cell "><span>10.10</span><i aria-hidden="true" style="--length:15.94%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="15"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 15</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>46.47</span><i aria-hidden="true" style="--length:73.36%"></i></span></td><td><span class="measure-cell "><span>25.19</span><i aria-hidden="true" style="--length:39.76%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>25.84</span><i aria-hidden="true" style="--length:40.80%"></i></span></td><td><span class="measure-cell "><span>10.62</span><i aria-hidden="true" style="--length:16.77%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="16"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 16</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>49.81</span><i aria-hidden="true" style="--length:78.64%"></i></span></td><td><span class="measure-cell "><span>26.66</span><i aria-hidden="true" style="--length:42.09%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>27.46</span><i aria-hidden="true" style="--length:43.35%"></i></span></td><td><span class="measure-cell "><span>11.13</span><i aria-hidden="true" style="--length:17.58%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="17"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 17</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>53.24</span><i aria-hidden="true" style="--length:84.05%"></i></span></td><td><span class="measure-cell "><span>28.04</span><i aria-hidden="true" style="--length:44.27%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>29.06</span><i aria-hidden="true" style="--length:45.87%"></i></span></td><td><span class="measure-cell "><span>11.63</span><i aria-hidden="true" style="--length:18.36%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="18"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 18</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>56.70</span><i aria-hidden="true" style="--length:89.51%"></i></span></td><td><span class="measure-cell "><span>29.28</span><i aria-hidden="true" style="--length:46.22%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>30.63</span><i aria-hidden="true" style="--length:48.35%"></i></span></td><td><span class="measure-cell "><span>12.11</span><i aria-hidden="true" style="--length:19.12%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="19"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 19</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>60.10</span><i aria-hidden="true" style="--length:94.87%"></i></span></td><td><span class="measure-cell "><span>30.38</span><i aria-hidden="true" style="--length:47.96%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>32.19</span><i aria-hidden="true" style="--length:50.81%"></i></span></td><td><span class="measure-cell "><span>12.60</span><i aria-hidden="true" style="--length:19.88%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="20"><tr class="measure-group"><th scope="rowgroup" colspan="3">Executed action &middot; 20</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>63.35</span><i aria-hidden="true" style="--length:100.00%"></i></span></td><td><span class="measure-cell "><span>31.37</span><i aria-hidden="true" style="--length:49.51%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>33.74</span><i aria-hidden="true" style="--length:53.26%"></i></span></td><td><span class="measure-cell "><span>13.10</span><i aria-hidden="true" style="--length:20.68%"></i></span></td></tr>
+</tbody>
+</table></div>
+<p class="measure-note">Lower values mean the predicted hand position was closer to the recorded position at this action. Each value is a root-mean-square endpoint error over 288 test episodes. The headline result above measures error over the whole 20-action path.</p>
+<p class="measure-source"><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/paper_figures_libero/CAPTIONS.md">Source measurements and methods</a> &middot; <a href="assets/libero.webp">Original figure</a></p>
+</figure>
+<h3>What does it cost to learn a new forecast?</h3>
+<p>The source model already used 320 historical episodes per task. A model trained only on new target data did worse on both tasks after 32 calibration episodes, gave mixed results after 64, and did better on both after 128. The same 288 test episodes per task scored every comparison.</p>
+<figure class="measurement" data-comparison>
+<figcaption><strong>When does target-only calibration catch up?</strong></figcaption>
+<div class="measure-picker"><label for="calibration-choice">New training budget per task</label><select id="calibration-choice" aria-controls="calibration-table">
+<option value="32" selected>32 episodes (4 profiles)</option>
+<option value="64">64 episodes (8 profiles)</option>
+<option value="128">128 episodes (16 profiles)</option>
+<option value="all">Show all measurements</option></select></div>
+<div class="measure-scroll"><table id="calibration-table"><caption class="measure-sr">When does target-only calibration catch up?</caption><thead><tr>
+<th scope="col">Bowl placement</th><th scope="col">Historical map (mm)</th><th scope="col">Target-only fit (mm)</th>
+</tr></thead>
+<tbody data-setting="32"><tr class="measure-group"><th scope="rowgroup" colspan="3">New training budget per task &middot; 32 episodes (4 profiles)</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>19.74</span><i aria-hidden="true" style="--length:71.09%"></i></span></td><td><span class="measure-cell "><span>27.77</span><i aria-hidden="true" style="--length:100.00%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>8.52</span><i aria-hidden="true" style="--length:30.68%"></i></span></td><td><span class="measure-cell "><span>13.55</span><i aria-hidden="true" style="--length:48.81%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="64"><tr class="measure-group"><th scope="rowgroup" colspan="3">New training budget per task &middot; 64 episodes (8 profiles)</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>19.74</span><i aria-hidden="true" style="--length:71.09%"></i></span></td><td><span class="measure-cell "><span>18.21</span><i aria-hidden="true" style="--length:65.59%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>8.52</span><i aria-hidden="true" style="--length:30.68%"></i></span></td><td><span class="measure-cell "><span>12.44</span><i aria-hidden="true" style="--length:44.81%"></i></span></td></tr>
+</tbody>
+<tbody data-setting="128"><tr class="measure-group"><th scope="rowgroup" colspan="3">New training budget per task &middot; 128 episodes (16 profiles)</th></tr>
+<tr><th scope="row">Between plate and ramekin</th><td><span class="measure-cell baseline"><span>19.74</span><i aria-hidden="true" style="--length:71.09%"></i></span></td><td><span class="measure-cell "><span>13.97</span><i aria-hidden="true" style="--length:50.30%"></i></span></td></tr>
+<tr><th scope="row">Beside the ramekin</th><td><span class="measure-cell baseline"><span>8.52</span><i aria-hidden="true" style="--length:30.68%"></i></span></td><td><span class="measure-cell "><span>5.11</span><i aria-hidden="true" style="--length:18.42%"></i></span></td></tr>
+</tbody>
+</table></div>
+<p class="measure-note">Compare the pooled root-mean-square error over the first 20 actions. Both models face the same 288 test episodes per task at every budget. The historical map used 320 earlier training episodes per task.</p>
+<p class="measure-source"><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/UNTOUCHED_COST_CROSSOVER_SENSITIVITY_V2_20261112.json">Source measurements and methods</a> &middot; <a href="assets/calibration.webp">Original figure</a></p>
+</figure>
+</section>
+<section class="paper-section" id="steering" aria-labelledby="steering-title">
+<h2 id="steering-title">November 25 · Testing a steering direction</h2>
+<p>The November 13 manuscript studied how well noise predicts motion. The later experiments intervened directly. For each matched pair of simulated reaches, researchers nudged the first noise input in opposite directions and measured the difference in hand height after one second.</p>
+<h3>Three placements, one original policy</h3>
+<p>The same direction gave mean height differences of <strong>6.38, 1.81 and 6.26 mm</strong> across three related placements. The positive shift left the hand higher in all 24 pairs on each placement (six poses crossed with four base noises). At table center both hands descended: one by 71.47 mm and the other by 77.73 mm. The first two placements shared four base noises.</p>
+<p>In a fresh 144-episode table-center experiment, the full 32-entry direction gave a 6.25 mm contrast. Its largest coordinate alone gave 4.21 mm. Keeping that entry and scrambling the others at matched energy gave 5.85 mm. A single entry accounted for much of the response. This comparison left the importance of the exact residual arrangement uncertain. <a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/third_placement_synthesis/README.md">Three-placement and coordinate studies</a></p>
+<figure class="height-comparison"><figcaption><strong>Relative hand height at one second</strong><br>Choose an experiment. Bars show measured means on the same millimetre scale.</figcaption><fieldset><legend>Experiment</legend><input type="radio" name="height-study" id="height-0" checked ><label for="height-0">Across placements</label><input type="radio" name="height-study" id="height-1" ><label for="height-1">Noise coordinates</label><input type="radio" name="height-study" id="height-2" ><label for="height-2">Across policies</label><div class="height-rows rows-0"><div class="height-row"><span>Between plate and ramekin</span><i style="width:91.14%"></i><b>+6.38 mm</b></div><div class="height-row"><span>Beside ramekin</span><i style="width:25.86%"></i><b>+1.81 mm</b></div><div class="height-row"><span>Table center</span><i style="width:89.43%"></i><b>+6.26 mm</b></div></div><div class="height-rows rows-1"><div class="height-row"><span>Full direction</span><i style="width:89.29%"></i><b>+6.25 mm</b></div><div class="height-row"><span>Largest coordinate</span><i style="width:60.14%"></i><b>+4.21 mm</b></div><div class="height-row"><span>Matched scramble</span><i style="width:83.57%"></i><b>+5.85 mm</b></div></div><div class="height-rows rows-2"><div class="height-row"><span>Original policy</span><i style="width:89.29%"></i><b>+6.25 mm</b></div><div class="height-row"><span>Second policy</span><i style="width:67.43%"></i><b>+4.72 mm</b></div></div></fieldset></figure>
+<h3>Two trained policies, different response sizes</h3>
+<p>On the matched table-center panel, the hand-height contrast was <strong>6.25 mm</strong> on the original policy (95% interval 4.45–8.24) and <strong>4.72 mm</strong> on a separately trained policy (3.52–5.82). The sign transferred in 23 of 24 conditions on the second policy. The packages differed in training, model configuration and feedback cadence. The original replanned after each action and the second replanned after ten.</p>
+<figure class="measurement" data-comparison>
+<figcaption><strong>How does vertical steering develop during the reach?</strong></figcaption>
+<div class="measure-picker"><label for="checkpoints-choice">Time since first command</label><select id="checkpoints-choice" aria-controls="checkpoints-table">
+<option value="0">0 ms</option>
+<option value="1">50 ms</option>
+<option value="2">100 ms</option>
+<option value="3">150 ms</option>
+<option value="4">200 ms</option>
+<option value="5">250 ms</option>
+<option value="6">300 ms</option>
+<option value="7">350 ms</option>
+<option value="8">400 ms</option>
+<option value="9">450 ms</option>
+<option value="10">500 ms</option>
+<option value="11">550 ms</option>
+<option value="12">600 ms</option>
+<option value="13">650 ms</option>
+<option value="14">700 ms</option>
+<option value="15">750 ms</option>
+<option value="16">800 ms</option>
+<option value="17">850 ms</option>
+<option value="18">900 ms</option>
+<option value="19">950 ms</option>
+<option value="20" selected>1,000 ms</option>
+<option value="all">Show all measurements</option></select></div>
+<div class="measure-scroll"><table id="checkpoints-table"><caption class="measure-sr">How does vertical steering develop during the reach?</caption><thead><tr>
+<th scope="col">Trained policy</th><th scope="col">Full direction (mm)</th><th scope="col">Largest coordinate (mm)</th>
+</tr></thead>
+<tbody data-setting="0"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 0 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">Second policy</th><td>0.00</td><td>0.00</td></tr>
+</tbody>
+<tbody data-setting="1"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 50 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+1.07</td><td>+1.06</td></tr>
+<tr><th scope="row">Second policy</th><td>+0.38</td><td>+0.41</td></tr>
+</tbody>
+<tbody data-setting="2"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 100 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+2.29</td><td>+2.17</td></tr>
+<tr><th scope="row">Second policy</th><td>+1.07</td><td>+1.07</td></tr>
+</tbody>
+<tbody data-setting="3"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 150 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+2.67</td><td>+2.46</td></tr>
+<tr><th scope="row">Second policy</th><td>+1.60</td><td>+1.54</td></tr>
+</tbody>
+<tbody data-setting="4"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 200 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+2.89</td><td>+2.60</td></tr>
+<tr><th scope="row">Second policy</th><td>+1.94</td><td>+1.82</td></tr>
+</tbody>
+<tbody data-setting="5"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 250 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+3.11</td><td>+2.71</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.16</td><td>+1.98</td></tr>
+</tbody>
+<tbody data-setting="6"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 300 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+3.30</td><td>+2.80</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.30</td><td>+2.07</td></tr>
+</tbody>
+<tbody data-setting="7"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 350 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+3.47</td><td>+2.89</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.40</td><td>+2.11</td></tr>
+</tbody>
+<tbody data-setting="8"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 400 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+3.70</td><td>+3.05</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.47</td><td>+2.13</td></tr>
+</tbody>
+<tbody data-setting="9"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 450 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+3.93</td><td>+3.20</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.54</td><td>+2.16</td></tr>
+</tbody>
+<tbody data-setting="10"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 500 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+4.15</td><td>+3.29</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.61</td><td>+2.18</td></tr>
+</tbody>
+<tbody data-setting="11"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 550 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+4.37</td><td>+3.36</td></tr>
+<tr><th scope="row">Second policy</th><td>+2.76</td><td>+2.26</td></tr>
+</tbody>
+<tbody data-setting="12"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 600 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+4.64</td><td>+3.49</td></tr>
+<tr><th scope="row">Second policy</th><td>+3.00</td><td>+2.41</td></tr>
+</tbody>
+<tbody data-setting="13"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 650 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+4.91</td><td>+3.61</td></tr>
+<tr><th scope="row">Second policy</th><td>+3.26</td><td>+2.58</td></tr>
+</tbody>
+<tbody data-setting="14"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 700 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+5.13</td><td>+3.71</td></tr>
+<tr><th scope="row">Second policy</th><td>+3.54</td><td>+2.75</td></tr>
+</tbody>
+<tbody data-setting="15"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 750 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+5.39</td><td>+3.86</td></tr>
+<tr><th scope="row">Second policy</th><td>+3.79</td><td>+2.90</td></tr>
+</tbody>
+<tbody data-setting="16"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 800 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+5.63</td><td>+3.98</td></tr>
+<tr><th scope="row">Second policy</th><td>+4.02</td><td>+3.05</td></tr>
+</tbody>
+<tbody data-setting="17"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 850 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+5.82</td><td>+4.04</td></tr>
+<tr><th scope="row">Second policy</th><td>+4.23</td><td>+3.17</td></tr>
+</tbody>
+<tbody data-setting="18"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 900 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+5.98</td><td>+4.09</td></tr>
+<tr><th scope="row">Second policy</th><td>+4.42</td><td>+3.28</td></tr>
+</tbody>
+<tbody data-setting="19"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 950 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+6.11</td><td>+4.15</td></tr>
+<tr><th scope="row">Second policy</th><td>+4.58</td><td>+3.37</td></tr>
+</tbody>
+<tbody data-setting="20"><tr class="measure-group"><th scope="rowgroup" colspan="3">Time since first command &middot; 1,000 ms</th></tr>
+<tr><th scope="row">Original policy</th><td>+6.25</td><td>+4.21</td></tr>
+<tr><th scope="row">Second policy</th><td>+4.72</td><td>+3.44</td></tr>
+</tbody>
+</table></div>
+<p class="measure-note">Each value averages 24 signed pairs (six poses × four base noises) at table center. A positive value means the hand was higher with the positive perturbation. The original policy replanned every action and the second every ten actions (500 ms).</p>
+<p class="measure-source"><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_synthesis/README.md">Source measurements and methods</a> &middot; <a href="assets/steering-checkpoints.png">Original figure</a></p>
+</figure>
+<h3>Matching the starting noise across placements</h3>
+<p>On the second policy, the researchers matched eight base noises across table-center and ramekin placements, with six poses per placement. At center the full direction produced 4.31 mm of separation versus 3.05 mm from its largest coordinate. Beside the ramekin the order reversed: 1.82 mm versus 2.20 mm.</p>
+<figure class="measurement" data-comparison>
+<figcaption><strong>Does the full direction steer more than its largest coordinate?</strong></figcaption>
+<div class="measure-picker"><label for="matched-choice">Matched noise draw</label><select id="matched-choice" aria-controls="matched-table">
+<option value="mean" selected>Mean of eight draws</option>
+<option value="0">Draw 1 (of 8)</option>
+<option value="1">Draw 2 (of 8)</option>
+<option value="2">Draw 3 (of 8)</option>
+<option value="3">Draw 4 (of 8)</option>
+<option value="4">Draw 5 (of 8)</option>
+<option value="5">Draw 6 (of 8)</option>
+<option value="6">Draw 7 (of 8)</option>
+<option value="7">Draw 8 (of 8)</option>
+<option value="all">Show all measurements</option></select></div>
+<div class="measure-scroll"><table id="matched-table"><caption class="measure-sr">Does the full direction steer more than its largest coordinate?</caption><thead><tr>
+<th scope="col">Placement</th><th scope="col">Full (mm)</th><th scope="col">Single (mm)</th><th scope="col">Full − single (mm)</th>
+</tr></thead>
+<tbody data-setting="mean"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Mean of eight draws</th></tr>
+<tr><th scope="row">Table center</th><td>+4.31</td><td>+3.05</td><td>+1.26</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.82</td><td>+2.20</td><td>&minus;0.38</td></tr>
+</tbody>
+<tbody data-setting="0"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 1 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+4.09</td><td>+3.52</td><td>+0.57</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.51</td><td>+1.56</td><td>&minus;0.05</td></tr>
+</tbody>
+<tbody data-setting="1"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 2 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+4.82</td><td>+3.62</td><td>+1.20</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.79</td><td>+2.18</td><td>&minus;0.39</td></tr>
+</tbody>
+<tbody data-setting="2"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 3 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+3.29</td><td>+2.55</td><td>+0.74</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.97</td><td>+2.18</td><td>&minus;0.20</td></tr>
+</tbody>
+<tbody data-setting="3"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 4 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+4.23</td><td>+2.85</td><td>+1.38</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.37</td><td>+2.05</td><td>&minus;0.68</td></tr>
+</tbody>
+<tbody data-setting="4"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 5 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+5.07</td><td>+3.68</td><td>+1.38</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+2.20</td><td>+2.46</td><td>&minus;0.27</td></tr>
+</tbody>
+<tbody data-setting="5"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 6 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+4.47</td><td>+3.09</td><td>+1.38</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+2.00</td><td>+2.67</td><td>&minus;0.66</td></tr>
+</tbody>
+<tbody data-setting="6"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 7 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+4.94</td><td>+1.48</td><td>+3.46</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+2.20</td><td>+2.48</td><td>&minus;0.28</td></tr>
+</tbody>
+<tbody data-setting="7"><tr class="measure-group"><th scope="rowgroup" colspan="4">Matched noise draw &middot; Draw 8 (of 8)</th></tr>
+<tr><th scope="row">Table center</th><td>+3.59</td><td>+3.62</td><td>&minus;0.03</td></tr>
+<tr><th scope="row">Beside ramekin</th><td>+1.54</td><td>+2.05</td><td>&minus;0.51</td></tr>
+</tbody>
+</table></div>
+<p class="measure-note">Each draw is averaged across six poses on the second policy. The last column measures the extra shift from using the full direction. Across draws, that shift was 1.64 mm larger at table center (95% interval 0.81–2.58 mm).</p>
+<p class="measure-source"><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_placement_interaction/results.json">Source measurements and methods</a> &middot; <a href="assets/steering-matched.png">Original figure</a></p>
+</figure>
+<details><summary>Checks on camera input, timing and contact</summary><p>All 408 original-policy episodes across the three related table-center studies completed their 8,160 scheduled actions. No post-action sample showed robot contact with the target bowl. A separately controlled diagnostic used 192 queries of the policy's first command on fixed camera images and robot state, without executing an action. All 24 unperturbed duplicates agreed. The full direction still changed the first vertical command under identical inputs. <a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/fixed_view_coordinate/README.md">Fixed-input checks</a></p><p>In an exploratory readback of 384 matched-placement trajectories, the difference between placement effects was 0.03 mm at 50 ms (interval included zero), 0.55 mm at 500 ms and 1.64 mm at one second. Position diverged further after replanning. <a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/placement_timing_check/verification.json">Timing readback</a></p></details>
+<details><summary>How well did a previous placement predict the response?</summary><p>Three constant forecasts were tested on eight new noises beside the ramekin. Copying the original policy’s result from that same placement gave 0.57 mm mean absolute error. Scaling by the historical task ratio gave 0.71 mm. Copying the second policy’s table-center effect gave 2.89 mm. These forecasts estimate the size of a panel-level response. They cannot distinguish individual starts. <a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_task_ratio/README.md">Sealed forecasts and test results</a></p></details>
+</section>
+
+<section class="paper-section" id="resources"><h2>Research artifacts</h2><p>The internal V4 manuscript is dated November 13. The November 25 experiments have their own reports and independent checks.</p>
+<p><a href="assets/paper-v4.pdf">Read V4 (PDF)</a> · <a href="assets/protocol-supplement.md" download>Download the protocol</a> · <a href="assets/provenance.json">Inspect media provenance</a></p>
+<details><summary>Watch the historical research film · 79 seconds</summary>
+<video id="research-film" controls playsinline preload="none" poster="assets/research-film-poster.webp"><source src="assets/research-film.mp4" type="video/mp4"></video>
+<p>The historical film's close-up Lift grasp was selected by outcome. The opening replay shows the same selected grasp. The four-run motion comparison uses a separate start. The LIBERO forecast footage comes from the earlier study, before the 840-episode evaluation and the November steering experiments.</p>
+<div class="study-switch" aria-label="Film chapters"><button data-time="0">0:00 Forecast</button><button data-time="6">0:06 Repeat</button><button data-time="15">0:15 Nearby noise</button><button data-time="42">0:42 Fresh examples</button><button data-time="66">1:06 Earlier results</button></div>
+<a href="assets/film-evidence.md">Film evidence and selection notes</a></details>
+<div class="resource-list"><p>Experiment reports, code and evidence records require access to the private research repository.</p><details>
+<summary>Studies and figures</summary>
+<ul>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_synthesis/README.md">Physical checkpoint transfer</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_synthesis/command_and_motion.png">Command and hand-height figure</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/third_placement_synthesis/README.md">Third-placement test</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/can_recovery/README.md">Original Can experiment</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/PAPER_FIGURE_GALLERY_20261112.md">Franka, Can and LIBERO figure gallery</a></li>
+</ul>
+</details>
+<details>
+<summary>Data and reproduction</summary>
+<ul>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/can_recovery_figures/CAN_EIGHT_HORIZON_FORECAST.csv">Eight Can forecast horizons (CSV)</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/evidence_bundle/README.md">Compact experiment results and source hashes</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/can_reproduction/reproduce_matched_points.py">Can reproduction script</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/can_reproduction/INDEPENDENT_MATCHED_POINTS_AUDIT_20261112.md">Independent audit of the reproduced Can values</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/checkpoint_synthesis/figure.py">Transfer figure code</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/assets/film/FILM_EVIDENCE.md">Film selection and evidence</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/release/README.md">Release and reproducibility checklist</a></li>
+</ul>
+</details>
+<details>
+<summary>Manuscripts and protocol</summary>
+<ul>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/output/pdf/v4/NoiseSpace_Research_Review_V4_20261113.pdf">November 13 manuscript (V4, PDF)</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/manuscript/RESEARCH_MANUSCRIPT_V3_20261112.md">Illustrated November 12 manuscript (V3)</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/manuscript/RESEARCH_MANUSCRIPT_V2_20261112.md">Earlier November 12 manuscript (V2)</a></li>
+<li><a href="https://github.com/danielortval/Noise-Space-Research/blob/27f87651ea23b6c8e88b1b56d6d3a3b0f2245521/postrun_qc/manuscript/PROTOCOL_SUPPLEMENT_20261112.md">Protocol supplement</a></li>
+</ul>
+</details>
+</div>
+</section>
+</main>
+</body></html>

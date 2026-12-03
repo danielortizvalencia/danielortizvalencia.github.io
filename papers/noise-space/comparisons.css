@@ -1,0 +1,42 @@
+﻿/* Measurement tables share their colors and type with the research portfolio. */
+.paper-shell .measurement {
+  margin: 1.5rem 0 2rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.measurement > figcaption { margin: 0; color: var(--ink); font: 700 1rem/1.45 var(--mono); }
+.measure-picker { display: none; }
+.measurement[data-ready] .measure-picker {
+  display: flex; align-items: center; gap: .45rem .85rem; flex-wrap: wrap;
+  margin: .85rem 0; font-size: var(--text-sm);
+}
+.measure-picker select {
+  max-width: 100%; min-height: 2.55rem; padding: .4rem .6rem;
+  font: inherit; color: var(--ink); background: var(--white);
+  border: 1px solid var(--line-strong); border-radius: .35rem;
+}
+.measure-scroll { overflow-x: auto; }
+.measurement table { border-collapse: collapse; border-spacing: 0; width: 100%; color: var(--ink); font-size: var(--text-sm); line-height: 1.45; font-variant-numeric: tabular-nums; }
+.measurement :is(th, td) { vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; }
+.measurement thead th { color: var(--ink-soft); font-weight: 500; font-size: .85em; }
+.measurement :is(th,td):first-child { text-align: left; padding-left: 0; }
+.measurement :is(th,td):last-child { padding-right: 0; }
+.measurement th[scope=row] { font-weight: 500; }
+.measurement .measure-group th { color: var(--orange-deep); font-size: .9em; padding-top: 1rem; }
+.measurement[data-single] .measure-group { display: none; }
+.measure-cell { display: grid; justify-items: end; gap: .25rem; }
+.measure-cell i { display: block; width: var(--length); height: 3px; background: var(--orange-deep); }
+.measure-cell.baseline i { background: var(--ink-faint); }
+.measurement .measure-note, .measurement .measure-source { font-size: var(--text-sm); color: var(--ink-soft); margin: .8rem 0 0; }
+.measurement .measure-source a { white-space: normal; }
+.measure-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 36rem) {
+  .measurement :is(th,td) { padding: .5rem .25rem; overflow-wrap: anywhere; }
+  .measurement table { font-size: .8rem; }
+}
+/* A millimeter has the same visual width in both forecast columns. */
+.measurement :is(#libero-table,#calibration-table) { table-layout: fixed; }
+.measurement :is(#libero-table,#calibration-table) thead th:first-child { width: 38%; }
+.measurement :is(#libero-table,#calibration-table) :is(td,th):nth-child(n+2) { padding-inline: .3rem; }

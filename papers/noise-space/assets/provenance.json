@@ -1,0 +1,119 @@
+{
+  "project": "Noise-Space Research",
+  "repository": "https://github.com/danielortval/Noise-Space-Research",
+  "source_commit": "563cc4811670829134e845afb82ce9e69ce6e8f3",
+  "scientific_scope": "Presentation of existing validated findings; no new outcomes, model fits or scientific tests. Film uses earlier studies, current LIBERO figures use840-task run.",
+  "assets": [
+    {
+      "asset": "research-film.mp4",
+      "source": "assets/noise-space-research-film.mp4",
+      "source_sha256": "a2f7ba791fe59f0cced1f996bbf575984b3c09f86fcad62dc172321f4bbddcf1",
+      "sha256": "a2f7ba791fe59f0cced1f996bbf575984b3c09f86fcad62dc172321f4bbddcf1",
+      "transform": "none"
+    },
+    {
+      "asset": "paper-v4.pdf",
+      "source": "output/pdf/v4/NoiseSpace_Research_Review_V4_20261113.pdf",
+      "source_sha256": "639090a231696fda92a9b70621758d35a6d9e9bdd2832ad37cffed4793331fd2",
+      "sha256": "639090a231696fda92a9b70621758d35a6d9e9bdd2832ad37cffed4793331fd2",
+      "transform": "none"
+    },
+    {
+      "asset": "film-evidence.md",
+      "source": "assets/film/FILM_EVIDENCE.md",
+      "source_sha256": "cb6d9e3b3a3cc44b14f3ce211aea1078351dbb4dab23b29f95e2cf422540b2cb",
+      "sha256": "cb6d9e3b3a3cc44b14f3ce211aea1078351dbb4dab23b29f95e2cf422540b2cb",
+      "transform": "none"
+    },
+    {
+      "asset": "research-film-poster.webp",
+      "source": "assets/research-film-poster.png",
+      "source_sha256": "8139f0dfa49cc3318da10b26eba95947ce87be1a89057dc2fd2a452906197895",
+      "sha256": "1d1b39fbe39c62576362f168408ff5cd7c2e8d4487f8bd83a500c0c76fc0028f",
+      "transform": "lossless WebP RGB"
+    },
+    {
+      "asset": "franka.webp",
+      "source": "postrun_qc/paper_figures_franka/FRANKA_GEOMETRY_DIVERGENCE.png",
+      "source_sha256": "daca9c5ce198e69fe6b5d3c61363975252b2f9d72e29330ede531f6d9d42d10c",
+      "sha256": "87f20ae31bb353bffbf15469083aa59a9a2701ad9cc11892bf134c9770dd01fb",
+      "transform": "lossless WebP RGB"
+    },
+    {
+      "asset": "can-persistence.webp",
+      "source": "postrun_qc/can_reproduction_figures/CAN_FIXED173_PHYSICAL_RESPONSE.png",
+      "source_sha256": "ee36727f0f7d5a5d6607f5d4b2a8755e61e8e26db2b72f4288163194f257b94c",
+      "sha256": "040387f3c25693fcf25a6c5c1cf969ef2d328a1e9617144c544fb2ff847a85f7",
+      "transform": "lossless WebP RGB"
+    },
+    {
+      "asset": "libero.webp",
+      "source": "postrun_qc/paper_figures_libero/LIBERO_EARLY_MOTION_TIME_COURSE.png",
+      "source_sha256": "cb3550e275598358ca45056f00173c228bbc59585661d1e0a92dedb59a4b8ed7",
+      "sha256": "abe976abc674d8516533e2a60751465971170a39c3f78778d9a93180bd00d203",
+      "transform": "lossless WebP RGB"
+    },
+    {
+      "asset": "calibration.webp",
+      "source": "postrun_qc/paper_figures_libero/LIBERO_CALIBRATION_CROSSOVER.png",
+      "source_sha256": "3538f6de6a31f75d9a148f4c323559321e857dd78648249cf0d42fb923cd028c",
+      "sha256": "39895cf49fd3d2b930ea51cf07a4821c1634036926c21f731ad91ad413f66bf0",
+      "transform": "lossless WebP RGB"
+    },
+    {
+      "asset": "can-horizons.json",
+      "source": "postrun_qc/can_recovery_figures/CAN_EIGHT_HORIZON_FORECAST.csv",
+      "source_sha256": "f99b917caa2e0fa0b7894cf67d4fec68cc988febbb0b7b5e2628a0bcedc1ed66",
+      "sha256": "b5a2e9aa01012cb3636444d30a23f6ef783a6b8f7c89fbdd64f59871068cf1cc",
+      "transform": "CSV fields renamed; ratios multiplied by100; no reanalysis"
+    },
+    {
+      "asset": "lift-anchor.mp4",
+      "source": "website/src/assets/lift-anchor.mp4",
+      "source_sha256": "70b647ba2f2e90863f66110231ce00cf5e8c5f249ea656359fcdce2cfe757d01",
+      "sha256": "70b647ba2f2e90863f66110231ce00cf5e8c5f249ea656359fcdce2cfe757d01",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    },
+    {
+      "asset": "lift-repeat.mp4",
+      "source": "website/src/assets/lift-repeat.mp4",
+      "source_sha256": "d7e62b74f5981138d5ea56c6af58fd7d114a7f03bad57321578104d9ff47aed7",
+      "sha256": "d7e62b74f5981138d5ea56c6af58fd7d114a7f03bad57321578104d9ff47aed7",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    },
+    {
+      "asset": "lift-near.mp4",
+      "source": "website/src/assets/lift-near.mp4",
+      "source_sha256": "d029ea5aaee32fa300ab0735c4b8f79229bb03405b2641a05b53a1d4fd6fe71c",
+      "sha256": "d029ea5aaee32fa300ab0735c4b8f79229bb03405b2641a05b53a1d4fd6fe71c",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    },
+    {
+      "asset": "lift-independent.mp4",
+      "source": "website/src/assets/lift-independent.mp4",
+      "source_sha256": "202882aba2b2a95830df1f43600fbe9a7f7cbf2ffaf78979a668a12977d63378",
+      "sha256": "202882aba2b2a95830df1f43600fbe9a7f7cbf2ffaf78979a668a12977d63378",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    },
+    {
+      "asset": "lift-poster.webp",
+      "source": "website/src/assets/lift-poster.webp",
+      "source_sha256": "f2ed2b11623273edf7c843c052111c2fbe19fc9d4f1f6e9814cda681ce212a42",
+      "sha256": "f2ed2b11623273edf7c843c052111c2fbe19fc9d4f1f6e9814cda681ce212a42",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    },
+    {
+      "asset": "lift-demo.json",
+      "source": "website/src/assets/lift-demo.json",
+      "source_sha256": "06f2e6f6438036edc52823cc5fe844a4f23815d5277ad38c0b13271aaf849b5d",
+      "sha256": "06f2e6f6438036edc52823cc5fe844a4f23815d5277ad38c0b13271aaf849b5d",
+      "transform": "none",
+      "lineage": "Exact recorded Lift state01 renderer clip or saved-position derivative; see lift-demo.json for source identities and hashes."
+    }
+  ]
+}
