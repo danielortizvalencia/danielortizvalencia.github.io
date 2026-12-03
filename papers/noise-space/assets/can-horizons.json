@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "horizon": 4,
+      "gain_pct": 61.67679533527573,
+      "ci_low_pct": 54.86795439136386,
+      "ci_high_pct": 67.9348399885662,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 2.2497582976737904,
+      "state_only_error_mm": 5.870485825379438,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 20,
+      "gain_pct": 76.8626096474111,
+      "ci_low_pct": 72.71581938225354,
+      "ci_high_pct": 79.55858792778352,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 11.355831017905714,
+      "state_only_error_mm": 49.07999927759825,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 40,
+      "gain_pct": 70.12540655784277,
+      "ci_low_pct": 65.0659513758406,
+      "ci_high_pct": 73.59082981579645,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 23.27980570607465,
+      "state_only_error_mm": 77.92509629009237,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 80,
+      "gain_pct": 43.078841455074766,
+      "ci_low_pct": 35.5467308996283,
+      "ci_high_pct": 48.61441167423759,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 45.99465666731345,
+      "state_only_error_mm": 80.8041470747859,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 100,
+      "gain_pct": 30.96261988864617,
+      "ci_low_pct": 23.908061924718037,
+      "ci_high_pct": 39.91980789341461,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 53.3242250874804,
+      "state_only_error_mm": 77.2396417730092,
+      "analysis_role": "frozen_primary"
+    },
+    {
+      "horizon": 160,
+      "gain_pct": 3.8991314361587315,
+      "ci_low_pct": -7.212004176313698,
+      "ci_high_pct": 21.260642428678597,
+      "n": 512,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 68.24429240267612,
+      "state_only_error_mm": 71.01319001850686,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 240,
+      "gain_pct": -11.449942633026055,
+      "ci_low_pct": -31.53566068477978,
+      "ci_high_pct": 5.8019777881022865,
+      "n": 510,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 83.52500954737002,
+      "state_only_error_mm": 74.94396818345152,
+      "analysis_role": "saved_horizon_analysis"
+    },
+    {
+      "horizon": 300,
+      "gain_pct": -24.07040617535494,
+      "ci_low_pct": -42.61796939522864,
+      "ci_high_pct": -8.116779210562775,
+      "n": 509,
+      "scheduled": 512,
+      "state_plus_z_error_mm": 92.33043740269547,
+      "state_only_error_mm": 74.41777636497798,
+      "analysis_role": "saved_horizon_analysis"
+    }
+  ],
+  "source": "postrun_qc/can_recovery_figures/CAN_EIGHT_HORIZON_FORECAST.csv",
+  "source_sha256": "f99b917caa2e0fa0b7894cf67d4fec68cc988febbb0b7b5e2628a0bcedc1ed66",
+  "scope": "Separate horizon-specific ridge fits. Ratio of median path errors. Pointwise whole-profile95% intervals, not a joint trend test. Horizon100 frozen primary."
+}

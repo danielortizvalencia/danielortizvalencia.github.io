@@ -1,0 +1,17 @@
+#replay-paths { background:var(--paper); border:1px solid var(--line); max-height:28rem; }
+#replay-paths text { font:12px var(--mono); fill:var(--ink-soft); }
+#replay-paths .path-grid { stroke:var(--line-strong); stroke-width:.8; }
+#measured-paths { --reference-color:#a14619; --compare-color:#2457a7; }
+[data-theme="dark"] #measured-paths { --reference-color:#ffb088; --compare-color:#96c9ff; }
+#replay-paths polyline { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.path-reference { stroke:var(--reference-color); stroke-width:3.2; }
+.path-comparison { stroke:var(--compare-color); stroke-width:2.2; stroke-dasharray:6 4; }
+.path-ring { fill:var(--paper); stroke:var(--reference-color); stroke-width:2; }
+.path-diamond { fill:var(--compare-color); stroke:var(--paper); stroke-width:.7; }
+.trajectory-legend { display:flex; gap:1rem; flex-wrap:wrap; font-size:var(--text-sm); margin:.6rem 0; }
+.trajectory-legend span::before { content:""; width:1.8rem; display:inline-block; vertical-align:middle; margin-right:.4rem; }
+.line-reference::before { border-top:3px solid var(--reference-color); }
+.line-comparison::before { border-top:3px dashed var(--compare-color); }
+#replay-distance { font-weight:700; font-variant-numeric:tabular-nums; }
+#path-note { margin:.6rem 0; }
+.path-caption { font-size:var(--text-sm); color:var(--ink-soft); }

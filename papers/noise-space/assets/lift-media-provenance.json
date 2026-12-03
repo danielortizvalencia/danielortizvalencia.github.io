@@ -1,0 +1,63 @@
+{
+  "origin": "RoboMimic local-contact V2, first Lift anchor family. Original simulator-state re-renders; no policy calls or physics integration for these videos.",
+  "fps": 20,
+  "frame_range_inclusive": [
+    0,
+    60
+  ],
+  "matched_noise": "The injected noise tensors for all 15 chunks in the shared 60-action window were byte-equal.",
+  "initial_cube_planar_separation_mm": 26.02760718784641,
+  "sources": [
+    {
+      "id": "lc2_lift_f000_a_s03",
+      "raw_sha256": "9a13d19ef484914cc4e3b994065420d07794e130cca83f2e541b5a236f1c457d",
+      "selection": "First lexicographic native-success anchor and its exact repeat; editorial outcome-selected illustration, not representative",
+      "recorded_actions": 60,
+      "first_native_success_action_one_indexed": 56
+    },
+    {
+      "id": "lc2_lift_f000_a_s01",
+      "raw_sha256": "c97d9efaea3dc15d5a397c563c840c5287b3cff1b35c8107c99e8175c9421f4f",
+      "selection": "First anchor family state01 all eight matched members; no outcome selection",
+      "recorded_actions": 300,
+      "first_native_success_action_one_indexed": null
+    }
+  ],
+  "video_edits": {
+    "lift-pickup.mp4": {
+      "input": "lc2_lift_f000_a_s03",
+      "input_render_sha256": "a9b65ec307084c3b67b3696e04d90966d1f12f2cf58a03e8f451afe121e5175b",
+      "crop_xywh": [
+        200,
+        92,
+        900,
+        542
+      ]
+    },
+    "lift-two-starts.mp4": {
+      "left_to_right": [
+        "lc2_lift_f000_a_s03",
+        "lc2_lift_f000_a_s01"
+      ],
+      "input_render_sha256": [
+        "a76c611be7c2d6ef267d8f3691adf13a0c4b4b19ac589e964a479d496c6a90d1",
+        "70b647ba2f2e90863f66110231ce00cf5e8c5f249ea656359fcdce2cfe757d01"
+      ],
+      "crop_xywh_each": [
+        400,
+        160,
+        480,
+        400
+      ],
+      "divider_width_px": 6
+    }
+  },
+  "posters": "Saved frame 59 at 2.95 s in each clip.",
+  "derived_sha256": {
+    "lift-pickup.jpg": "e75b450364795b39210e1106c6d7f5fcc7f309707dc61d7959d6809aa61040a5",
+    "lift-pickup.mp4": "6f0649c024ca40ad0fd3e6630aacd203bf65f9a0f1c387969c80e9e5135ab088",
+    "lift-two-starts.jpg": "f3d79fa04626bf6063365c203b6856a8a9e4a8471786ac491334cdbbdc7431cb",
+    "lift-two-starts.mp4": "b2b39484015434da2796af6b3f7f41ced50af34ccd8c169b1a5d4b2b94e7ff2d"
+  },
+  "evidence": "film-evidence.md"
+}
