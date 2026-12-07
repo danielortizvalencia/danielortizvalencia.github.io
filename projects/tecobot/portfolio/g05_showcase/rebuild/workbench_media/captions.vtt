@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Opening excerpt. External replay at 0.5× simulation speed.
+
+00:00:03.000 --> 00:00:09.000
+TeCoBot G05. Transfer the 50 mm wood block to its original landing mark.
+MuJoCo simulation with prescribed arm motion. Explanatory hold.
+
+00:00:09.000 --> 00:00:15.000
+The model received this exact overhead RGB at simulation time 1.000 s.
+The prompt named the wood block as the target.
+
+00:00:15.000 --> 00:00:22.000
+A approaches from lower left. B approaches from upper right.
+C abstains if the target or approach is unclear.
+
+00:00:22.000 --> 00:00:27.000
+Recorded response B. Inference took 8.015 s in wall time.
+The film condenses this wait. Simulation remained paused at 1.000 s.
+
+00:00:27.000 --> 00:00:30.000
+The bounded executor accepted Approach B
+with a matching 8.031 s old observation.
+
+00:00:30.000 --> 00:00:34.071
+Continuous external replay at 0.7× simulation speed.
+The open jaws approach the wood block.
+
+00:00:34.071 --> 00:00:35.071
+The jaws close around the block.
+
+00:00:35.071 --> 00:00:36.500
+The jaws lift the block clear of the bench.
+
+00:00:36.500 --> 00:00:38.929
+The arm carries and lowers the block over the target.
+
+00:00:38.929 --> 00:00:40.000
+The jaws open and release the block.
+
+00:00:40.000 --> 00:00:44.000
+The arm withdraws and the block settles.
+
+00:00:44.000 --> 00:00:49.000
+The executor reported motion complete.
+Fresh overhead RGB was captured at 10.800 s simulation time.
+
+00:00:49.000 --> 00:00:53.200
+Independent replay measured an 88.42 mm lift and
+1.93 s of bilateral airborne contact.
+
+00:00:53.200 --> 00:00:58.000
+33.74 mm centre offset, within the 39.85 mm limit.
+Passed original centre-position criterion — footprint overhangs ring.

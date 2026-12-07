@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="prototype.css">
+  <title>TeCoBot G05 · Recorded simulation replay</title>
+  <script type="importmap">
+    {"imports":{"three":"../third_party/package/build/three.module.min.js"}}
+  </script>
+  <script type="module" src="prototype.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">TeCoBot G05 · MuJoCo workbench</p>
+      <h1>Recorded simulation replay</h1>
+      <p class="intro">Orbit the furnished workbench and follow one wood-block transfer from overhead RGB to independent evaluation. Arm motion was prescribed in MuJoCo.</p>
+      <nav class="environments" aria-label="Replay environment">
+        <a href="./" aria-current="page">Workbench</a>
+        <a href="?scene=drawer">Drawer</a>
+      </nav>
+    </header>
+    <section aria-label="Recorded 3D workbench replay">
+      <nav id="event-strip" class="event-strip" aria-label="Recorded events">
+        <button type="button" data-kind="observation" disabled>Observation</button>
+        <button type="button" data-kind="inference" disabled>Decision</button>
+        <button type="button" data-kind="action_acceptance" disabled>Execution</button>
+        <button type="button" data-kind="feedback" disabled>New observation</button>
+        <button type="button" data-kind="verification" disabled>Evaluation</button>
+      </nav>
+      <a class="evidence-jump" href="#evidence-heading">Jump to event evidence ↓</a>
+      <div class="replay-layout">
+        <div class="replay-view">
+      <div id="viewport"></div>
+      <p id="status" role="status">Loading recorded geometry and poses…</p>
+      <div class="controls">
+        <button id="play" type="button" disabled>Play</button>
+        <label for="seek" class="sr-only">Simulation time</label>
+        <input id="seek" type="range" min="0" max="0" value="0" step="1" disabled>
+        <button id="reset" type="button" disabled>Reset</button>
+        <label for="camera" class="sr-only">Camera preset</label>
+        <select id="camera" disabled><option value="orbit">Orbit view</option><option value="overhead">Overhead preset</option></select>
+      </div>
+      <dl class="metrics">
+        <div><dt>Simulation time</dt><dd id="clock">—</dd></div>
+        <div><dt>Recorded stage</dt><dd id="stage">—</dd></div>
+        <div><dt>Upper plate XYZ · simulator</dt><dd id="plate">—</dd></div>
+        <div><dt>Block centre to mark · simulator</dt><dd id="distance">—</dd></div>
+      </dl>
+      <p class="notes">Playback follows MuJoCo simulation time. Positions are computed from recorded poses.</p>
+        </div>
+        <aside class="evidence" aria-labelledby="evidence-heading">
+          <h2 id="evidence-heading" tabindex="-1">Episode evidence</h2>
+          <p id="evidence-announcement" class="sr-only" role="status"></p>
+          <div id="event-detail"><p>Loading recorded events…</p></div>
+          <noscript>Enable JavaScript to inspect the replay.</noscript>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
