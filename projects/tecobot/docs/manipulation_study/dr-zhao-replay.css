@@ -1,0 +1,17 @@
+﻿:root {color-scheme: light; color: #161616; background: #fff; font: 16px/1.5 system-ui,sans-serif}
+html,body {height: auto; min-height: 0; overflow: hidden}
+main {width: 100%; max-width: none; margin: 0; padding: 2px 3px 8px}
+main > section {margin-top: 0}
+main > header {display: none}
+p,dt,.event-time,.event-image figcaption {color: #484848}
+button,select,.event-strip button {background: #fff; color: #161616; border-color: #888}
+.event-strip button[aria-current="step"],.workbench-moments [aria-current="step"] {
+  color: #fff; background: #202020; border-color: #202020
+}
+:focus-visible {outline: 2px solid #222; outline-offset: 2px}
+input[type="range"] {accent-color: #222}
+.controls,.evidence,.event-menu li {border-color: #bbb}
+.event-menu strong {color: #161616}
+.event-image img {background: #f3f3f3}
+.evidence h3 {color: #161616}
+#viewport {background: #f3f3f3}

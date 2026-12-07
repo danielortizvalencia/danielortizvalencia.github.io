@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dr-zhao.css">
+  <script src="dr-zhao.js" defer></script>
+  <title>TeCoBot research update</title>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TeCoBot research update</h1>
+      <p>Daniel Ortiz Valencia · Colorado State University</p>
+    </header>
+
+    <section aria-labelledby="agentic-heading">
+      <h2 id="agentic-heading">Agentic TeCoBot</h2>
+      <p class="intro">The goal is to test whether camera observations and recent actions can help TeCoBot choose useful skills and recover when contact conditions change. The harness connects visual input, bounded execution, and independent verification. Below, G05 demonstrates one model-selected workbench transfer and a scripted empty-drawer cycle. Both use prescribed arm motion in MuJoCo; broader recovery performance remains a research question.</p>
+      <div id="lab">
+        <div class="lab-toolbar">
+          <div class="scene-controls" role="group" aria-label="Replay environment">
+            <button type="button" data-scene="workbench" aria-pressed="false">Workbench</button>
+            <button type="button" data-scene="drawer" aria-pressed="true">Drawer</button>
+          </div>
+          <div class="lab-actions">
+            <a id="next-experiment" href="?scene=workbench">Next experiment &rarr; Workbench</a>
+            <button id="fullscreen" type="button" hidden>Fullscreen</button>
+          </div>
+        </div>
+        <p id="replay-label" class="small" aria-live="polite">Recorded MuJoCo replay · Scripted empty-drawer cycle</p>
+        <iframe id="replay" src="../../portfolio/g05_showcase/phase8/prototype/?scene=drawer" title="Recorded G05 interactive lab"></iframe>
+      </div>
+    </section>
+
+    <section aria-labelledby="gripper-heading">
+      <h2 id="gripper-heading">TeCoBot gripper evolution</h2>
+      <label for="gripper">Gripper design</label>
+      <select id="gripper">
+        <option value="g05-wrist.html" data-caption="The circular cover encloses the compact wrist and retains the original UMI pads and jaw travel." selected>G05 Circular Enclosure V6</option>
+        <option value="viewer.html?model=5&amp;view=gripper" data-caption="Orange UMI-style parallel gripper, version 5.">G05 UMI parallel gripper, orange V5</option>
+        <option value="viewer.html?model=2&amp;view=gripper" data-caption="Full-size actuated UMI parallel jaws, mechanical revision 2.">G04 Full-size UMI</option>
+        <option value="viewer.html?model=4&amp;view=gripper" data-caption="Archived smaller UMI gripper, scaled to 45%.">G04 45% UMI</option>
+        <option value="viewer.html?model=1&amp;view=gripper" data-caption="Unscaled follower gripper with one fixed and one hinged jaw.">G03 SO-101</option>
+        <option value="viewer.html?model=0&amp;view=gripper" data-caption="Updated three-finger claw for docking.">G02 Docking claw</option>
+        <option value="viewer.html?model=3&amp;view=gripper" data-caption="Original three-finger manipulation claw.">G01 Original manipulation claw</option>
+      </select>
+      <figure>
+        <iframe id="gripper-view" src="g05-wrist.html" title="G05 Circular Enclosure V6 interactive gripper" loading="lazy" aria-describedby="gripper-caption"></iframe>
+        <figcaption id="gripper-caption" aria-live="polite">The circular cover encloses the compact wrist and retains the original UMI pads and jaw travel.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Manipulation experiments</h2>
+      <label for="task">Experiment</label>
+      <select id="task" aria-controls="task-video task-caption">
+        <option value="../../portfolio/g05_showcase/rebuild/workbench_media/workbench_film.mp4"
+          data-poster="../../portfolio/g05_showcase/rebuild/workbench_media/poster.webp"
+          data-captions="../../portfolio/g05_showcase/rebuild/workbench_media/captions.vtt"
+          data-caption="G05 · SmolVLM selected the approach from overhead RGB. Prescribed arm motion transferred one wood block in MuJoCo.">Workbench pick-and-place</option>
+        <option value="../../working/setups/g05_showcase_drawer_v1/runs/014_guarded_cycle/replay/synchronized.mp4"
+          data-poster="../../working/setups/g05_showcase_drawer_v1/runs/014_guarded_cycle/replay/frame_0425_open.jpg"
+          data-caption="G05 · A scripted MuJoCo cycle engages the handle, opens the empty drawer, then reapproaches and closes it.">Empty-drawer opening and closing</option>
+        <option value="../../portfolio/g05_showcase/media/full-replay.mp4"
+          data-poster="../../portfolio/g05_showcase/media/poster.jpg"
+          data-caption="G05 · On a staged MuJoCo fixture, a model-selected east push moved one cube into the tray after a missed sweep. Arm motion was prescribed.">Tabletop cleanup and recovery</option>
+        <option value="../../working/setups/umi_side_table_v1/UMI_Side_Table_Pickup.mp4"
+          data-poster="../../working/setups/umi_side_table_v1/UMI_Side_Table_Pickup.jpg"
+          data-caption="G04 full-size UMI · Prescribed plate tracking and a simulated winch actuator lift a block from the edge of the side table.">UMI side-table pickup</option>
+        <option value="media/TeCoBot_Bottle_Target.mp4" data-poster="media/TeCoBot_Bottle_Target.jpg"
+          data-caption="Six-section TeCoBot, docking-claw lineage · Scripted cable commands move a free bottle toward a marked spot through body contact and sliding.">Bottle pull</option>
+        <option value="media/media1.mp4" data-poster="media/media1.jpg"
+          data-caption="Four-section docking-claw TeCoBot · Scripted cable and fitting-insertion commands compare hose movement with and without body bracing in MuJoCo.">Hose assembly</option>
+      </select>
+      <figure>
+        <video id="task-video" controls playsinline preload="metadata" aria-label="Workbench pick-and-place" aria-describedby="task-caption"
+          src="../../portfolio/g05_showcase/rebuild/workbench_media/workbench_film.mp4"
+          poster="../../portfolio/g05_showcase/rebuild/workbench_media/poster.webp">
+          <track kind="captions" srclang="en" label="English" src="../../portfolio/g05_showcase/rebuild/workbench_media/captions.vtt">
+        </video>
+        <figcaption id="task-caption" aria-live="polite">G05 · SmolVLM selected the approach from overhead RGB. Prescribed arm motion transferred one wood block in MuJoCo.</figcaption>
+      </figure>
+    </section>
+
+    <details class="appendix">
+      <summary>Appendix</summary>
+      <p>Earlier trials explored pickup, drawer interaction, sweeping and body contact. The gripper selector includes the corresponding archived design variants.</p>
+      <p>The G05 arm follows prescribed plate trajectories in these replays. Native cable-level control and hardware transfer remain open. The replay inspector shows the recorded decision, original camera frames and independent scoring limits.</p>
+    </details>
+  </main>
+</body>
+</html>

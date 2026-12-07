@@ -1,0 +1,71 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><title>TeCoBot gripper inspection</title><style>*{box-sizing:border-box}body{margin:0;background:#172329;color:#e6efeb;font:16px "Segoe UI",sans-serif;height:100dvh;display:flex;flex-direction:column}header{padding:12px 3%;display:flex;align-items:center;flex-wrap:wrap;gap:18px;background:#203238}h1{font-size:22px;margin:0 auto 0 0}select{background:#142428;color:white;border:1px solid #72918b;border-radius:5px;padding:7px;font:inherit}canvas{width:100%;min-height:0;flex:1;touch-action:none;cursor:grab}footer{padding:7px 3%;font-size:13px;color:#c2d2cd}header{padding:7px 10px;gap:6px}select,button{font:14px "Segoe UI",sans-serif}.angles{display:flex;gap:4px;flex-wrap:wrap}.angles button{border:1px solid #71918b;background:#253b3d;color:#edf3ef;border-radius:4px;padding:6px 8px;cursor:pointer}footer{overflow-wrap:anywhere}
+:root{color-scheme:light}
+body{background:#f3f3f3;color:#171717}
+header,footer{background:#fff;color:#333}
+header{border-bottom:1px solid #bbb}
+select,.angles button{background:#fff;border:1px solid #999;color:#171717;border-radius:2px}
+.angles button:hover{background:#eee}
+footer{border-top:1px solid #bbb}
+</style><header><label hidden>Model <select id=model><option>Docking claw</option><option>SO-101 hinged jaw</option><option>Full-size UMI</option><option>Original claw · historical</option><option>45% UMI · archived</option><option>UMI parallel gripper (orange v5)</option></select></label><label>View <select id=view><option value=gripper>Gripper close-up</option><option value=body>Whole robot</option><option value=wrist>Wrist camera</option></select></label><div aria-label="Camera controls" class="angles"><button type="button" data-angle="-56,18">ISO</button><button type="button" data-angle="-90,0">Front</button><button type="button" data-angle="0,0">Side</button><button type="button" data-angle="-90,89.8">Top</button><button type="button" data-zoom="1.25" aria-label="Zoom in">+</button><button type="button" data-zoom="0.8" aria-label="Zoom out">?</button></div></header><canvas></canvas><footer></footer><script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true}),footer=document.querySelector('footer'),models=[],pending=new Set();
+function status(s){footer.textContent=s}
+window.onerror=(msg)=>status(msg);
+if(!gl)throw Error('Enable browser graphics acceleration to use this viewer.');
+const prog=gl.createProgram();
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 color;
+uniform vec3 focus;uniform mat3 basis;uniform vec2 scale;uniform bool wrist;out vec3 col;out vec3 pos;
+void main(){vec3 q=basis*(p-focus);gl_Position=wrist?vec4(q.xy*scale,-1.01005*q.z-.01005,-q.z):vec4(q.xy*scale,-q.z*.5,1);pos=q;col=color;}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 col;in vec3 pos;out vec4 pixel;
+void main(){vec3 n=normalize(cross(dFdx(pos),dFdy(pos)));float light=.52+.48*abs(dot(n,normalize(vec3(-.4,.65,1))));pixel=vec4(col*light,1);}`);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+const uniform=name=>gl.getUniformLocation(prog,name);
+let yaw=-.8,pitch=.4,zoom=1,frame=0;
+function redraw(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){frame=0;const mesh=models[model.selectedIndex];if(!mesh)return;
+ const w=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))),h=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio,2)));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h);gl.clearColor(.89,.89,.89,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const [center,r]=mesh[view.value==='wrist'?'gripper':view.value],a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
+ gl.uniform3fv(uniform('focus'),center);gl.uniformMatrix3fv(uniform('basis'),false,[-b,-a*s,a*c,a,-b*s,b*c,0,c,s]);gl.uniform2f(uniform('scale'),zoom*Math.min(1,h/w)/r,zoom*Math.min(1,w/h)/r);
+
+ const wrist=view.value==='wrist';
+ gl.uniform1i(uniform('wrist'),Number(wrist));
+ if(wrist){
+   const full=model.selectedIndex===2;
+   const u=full?.900065131807:.409391728158;
+   const v=full?.435755388384:.912358708467;
+   gl.uniform3fv(uniform('focus'),full?[0,.096236331341,.474477424081]:[0,.078,.506373515506922]);
+   gl.uniformMatrix3fv(uniform('basis'),false,[-1,0,0,0,u,v,0,v,-u]);
+   const focal=1/Math.tan(67*Math.PI/360);
+   gl.uniform2f(uniform('scale'),focal*h/w,focal);
+ }
+ gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);
+ status(mesh.xml+'   ·   Drag to rotate   ·   Scroll to zoom');document.body.dataset.rendered=String(model.selectedIndex)}
+async function loadMesh(data,i){try{const bytes=Uint8Array.from(atob(data.mesh),x=>x.charCodeAt(0));const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ const v=new Float32Array(raw,0,data.n*6),f=new Uint32Array(raw,data.n*24);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
+ for(let k=0;k<2;k++){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,k*12)}
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);
+ models[i]={vao,count:f.length,body:data.body,gripper:data.gripper,xml:data.xml};redraw()}catch(e){status(String(e))}}
+function select(){const wrist=view.querySelector('[value=wrist]');wrist.disabled=model.selectedIndex===5;if(wrist.disabled&&view.value==='wrist')view.value='gripper';zoom=1;yaw=-.8;pitch=.4;const i=model.selectedIndex;if(!models[i]){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);status('Loading geometry…');if(!pending.has(i)){pending.add(i);const tag=document.createElement('script');tag.src='../../gripper_library/web_meshes/'+i+'.js';tag.onerror=()=>{pending.delete(i);status('Model asset unavailable')};document.body.append(tag)}}redraw()}
+model.onchange=select;view.onchange=select;let last;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};canvas.onlostpointercapture=()=>last=null;canvas.onpointermove=e=>{if(!last||view.value==='wrist')return;yaw-=(e.clientX-last[0])*.008;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];redraw()};canvas.onwheel=e=>{e.preventDefault();if(view.value==='wrist')return;zoom=Math.max(.2,Math.min(8,zoom*Math.exp(-.001*e.deltaY)));redraw()};
+const args=new URLSearchParams(location.search);
+const requested=Number(args.get('model'));
+model.selectedIndex=Number.isInteger(requested)&&requested>=0&&requested<model.options.length?requested:0;
+view.value=args.get('view')==='body'?'body':'gripper';
+for (const button of document.querySelectorAll('[data-angle]')) button.onclick=()=>{
+    if(view.value==='wrist')view.value=args.get('view')==='body'?'body':'gripper';
+    [yaw,pitch]=button.dataset.angle.split(',').map(deg=>Number(deg)*Math.PI/180);
+    redraw();
+};
+for (const button of document.querySelectorAll('[data-zoom]')) button.onclick=()=>{
+    if(view.value!=='wrist')zoom=Math.min(8,Math.max(.2,zoom*Number(button.dataset.zoom)));
+    redraw();
+};
+new ResizeObserver(redraw).observe(canvas);
+select();
+window.inspectionState=()=>({yaw,pitch,zoom,view:view.value,index:model.selectedIndex});
+
+</script></html>
