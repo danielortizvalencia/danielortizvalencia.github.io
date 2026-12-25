@@ -1,4 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+#study #tasks>details>summary{font-size:1.05rem;padding:16px 0}
+#study #tasks>details>.inside{padding-bottom:16px}
+#study #tasks .inside h3{margin-top:16px}
+#study #tasks .inside>h3:first-child{margin-top:0}
+#study #eqb h3{margin:24px 0 10px}
+#study #bank .bankgrid .stack{justify-content:start}
+#study #strategies{width:100%;min-width:0;max-width:810px}
+#study #strategies :is(td,th){padding:10px 3px;white-space:normal;letter-spacing:0;text-transform:none}
+@media(max-width:600px){#study #strategies :is(td,th){font-size:.75rem;padding:9px 2px}}
+#study #paths[hidden]{display:none}
+</style><style>
+#study #tbl th[scope=row]{text-align:left;color:var(--ink);font:inherit;text-transform:none;letter-spacing:0;white-space:normal}
+#study #tbl thead th:last-child{width:30%}
+#study #eqb>.stack>h3{margin:0}
+#study #franka .scroll{max-width:100%}
+@media(max-width:620px){
+ #study #franka .scroll :is(td,th):first-child{position:sticky;left:0;background:var(--bg,#fff);z-index:1}
+ #study #tbl th[scope=row]{font-size:.76rem}
+}
+</style><style>
+#study #franka #holds{min-width:0;width:100%;max-width:740px;font-variant-numeric:tabular-nums}
+#study #holds :is(th,td){padding:8px 4px;letter-spacing:0;text-transform:none;white-space:normal}
+#study #holds th[scope=row]{font:inherit;text-align:left}
+#study #holds tr:nth-child(3n+1) th[scope=row]{font-weight:700}
+#study #holds tbody tr:nth-child(3n+1)>*{border-top:1px solid var(--muted)}
+@media(max-width:600px){
+ #study #holds :is(th,td),#study #holds th[scope=row]{font-size:.75rem;padding:8px 2px}
+
+}
+</style></head><body>
 <title>TicketBank | Daniel Ortiz Valencia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +96,7 @@ canvas{display:block;width:100%;max-width:100%}
 .pill{font:500 .78rem var(--mono);padding:4px 6px;border-radius:6px;text-align:center}
 .pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.sw:disabled{cursor:default}.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .sw{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--panel);cursor:pointer;display:flex;flex-direction:column;gap:4px;font:500 .72rem var(--mono);color:var(--muted)}
 .sw[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .sw.gt{border-color:var(--gold)}
@@ -83,7 +113,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .card .k{font:700 1.9rem/1 var(--display);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--blue)}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:500 .75rem var(--mono);padding:5px 8px;border-radius:6px;z-index:5}
+#tip{box-sizing:border-box;max-width:min(44ch,calc(100vw - 16px));position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:500 .75rem var(--mono);padding:5px 8px;border-radius:6px;z-index:5}
 ol.plan{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .v3{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;background:var(--bg);touch-action:none}
@@ -207,62 +237,127 @@ details.faq p{padding:0 0 12px;font-size:.92rem}
 :root:not([data-theme=dark]){--bg:#fff;--panel:#fbfbf9;--ink:#1a1a1a;--muted:#4a4a4a;--line:#e6e6e2;--blue:#2f6bd8}
 .wrap{max-width:980px;gap:48px}.folio{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}.folio a{color:var(--ink);font-weight:600}.wrap>header{padding:0}.question{font-size:clamp(1.12rem,2.4vw,1.55rem);max-width:50ch}.film{margin:0}.film video{width:100%;display:block;border-radius:12px}.film figcaption{font-size:.88rem;max-width:84ch;margin-top:8px}.wrap>*{min-width:0}@media(max-width:640px){.wrap{gap:30px}.tcards{grid-template-columns:1fr}}
 </style>
+<style>
+.wrap{gap:30px}header{gap:12px}.inside{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:10px 0 18px}
+.extra{min-width:0}.extra>summary{color:var(--blue)}.stack,.panel,.stage,.inside>*{min-width:0}
+#start .resources,.sources{font-size:.9rem}
+#qstarts{max-width:100%}.wrap>section,.wrap>header,details{scroll-margin-top:16px}
+#eqb .k{font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.2;font-family:var(--display,inherit);font-weight:600}
+#eqb .k span{white-space:nowrap}.compact{display:grid;gap:10px}
+@media(max-width:620px){.wrap{gap:24px}.panel{padding:14px}.inside .panel{padding:10px}
+.seg button{white-space:normal}.v3 .chip{font-size:10px;padding:4px 6px;gap:4px}.v3 .hud{top:6px;left:6px;gap:3px}.v3 .cams{top:auto;bottom:5px;right:5px}.v3 .cams button{padding:5px 9px}.v3{aspect-ratio:1/1}.hud{max-width:95%}#eqb .k span{display:block}}
+</style>
+<style>
+#start{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,5fr);align-items:center;gap:24px 32px}
+#start .byline{margin:10px 0 14px}
+#start .resources{font-size:.86rem;display:flex;gap:4px 16px;flex-wrap:wrap}
+#start .resources a{display:inline-flex;gap:7px;align-items:center;min-height:36px;color:var(--ink);text-underline-offset:4px;font-weight:600}
+#start .resources a:hover{color:var(--blue)}
+#start figure{margin:0;min-width:0}
+#start img{display:block;width:100%;height:auto}
+#start figcaption{font-size:.84rem;line-height:1.5;color:var(--muted);margin-top:7px}
+#start .abstract{grid-column:1/-1;max-width:85ch;line-height:1.65}
+#start .abstract h2{font-size:1.3rem;margin-bottom:10px}
+#start .abstract p+p{margin-top:10px}
+@media(max-width:600px){#start .abstract p{line-height:1.5}#start .abstract p+p{margin-top:8px}}
+
+@media(max-width:880px){#start{display:flex;align-items:stretch;gap:20px}#start figure{max-width:620px}#start .byline{margin:6px 0}#start .resources{gap:0 12px;font-size:.82rem}#start .resources a{min-height:40px}}
+</style>
+<style>
+#replay{display:grid;gap:14px;min-width:0}
+#replay figure{margin:0;display:grid;gap:14px;min-width:0}
+#replay .playback,#replay .choices{display:grid;gap:12px;min-width:0;align-content:start}
+#replay .choices{grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+#replay .choices>div{display:flex;align-items:center;gap:10px;min-width:0}
+#replay .choices .label{font-size:.84rem;color:var(--muted)}
+#replay .seg button{min-height:38px;padding:6px 10px;font-size:.83rem}
+#replay .seg button:focus-visible{outline-offset:-3px}
+#replay .cams button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#replay .cams button{min-height:34px}
+#replay #qv3{background:var(--bg);border-radius:0}
+#replay #qcap{font-size:.9rem;line-height:1.5}
+#replay figcaption{display:grid;gap:8px;max-width:86ch}
+#replay #watch{font-size:.88rem}
+#replay #reverse{background:none;border:0;padding:3px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+#replay #qcap{font-weight:600}
+#replay .cams button:focus-visible,#replay #reverse:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#replay .hud{max-width:calc(100% - 18px)}
+@media(min-width:621px){#replay .hud{max-width:calc(100% - 210px)}}
+#replay #qscrub{height:32px;accent-color:var(--blue);cursor:pointer;margin:0}
+#replay .vbar{gap:10px}
+#replay .chip{max-width:100%;white-space:normal}
+#replay #qmsg[hidden]{display:none}
+@media(max-width:930px){
+ #replay .choices{grid-template-columns:1fr;gap:8px}
+ #replay .choices>div{display:grid;grid-template-columns:90px minmax(0,1fr)}
+ #replay .seg button{flex:1}
+}
+@media(max-width:620px){
+ #replay .choices>div{display:block}
+ #replay .choices .label{display:block;margin:0 0 3px}
+ #replay .choices .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #replay .choices #qstarts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #replay .seg button{padding:6px 3px;font-size:.78rem;min-height:40px}
+ #replay .vbar{display:grid;grid-template-columns:auto 1fr auto;gap:3px 12px}
+ #replay #qscrub{grid-row:1;grid-column:1/-1;width:100%}
+ #replay #qclock{text-align:left!important}
+ #replay .vbar .seg button{min-width:44px}
+ #replay .cams button{min-height:38px}
+ #replay .playback{gap:0}
+ #replay .chip{font-size:.69rem;white-space:nowrap}
+ #replay .chip .endtime{display:none}
+ #replay .choices .seg button{overflow-wrap:normal;line-height:1.25}
+ #replay #qstarts button{font-size:clamp(.7rem,3.4vw,.82rem)}
+}
+
+@media(min-width:960px){
+#replay figure{grid-template-columns:minmax(0,1fr) 245px;gap:18px 24px}
+#replay .choices{grid-template-columns:1fr;align-self:center;gap:22px}
+#replay .choices>div{display:grid;gap:6px}
+#replay .choices .seg{display:grid;grid-template-columns:1fr}
+#replay .choices #qstarts{grid-template-columns:1fr 1fr}
+#replay figcaption{grid-column:1/-1}
+#replay #qv3{aspect-ratio:3/2}
+}</style>
 <div class="wrap">
 <nav class="folio" aria-label="Portfolio"><a href="../../index.html#research">Research</a> <a href="../../index.html#engineering">Engineering</a></nav>
-<header>
-  <h1>TicketBank</h1>
-  <p>Daniel Ortiz Valencia</p>
-  <nav aria-label="Paper and report"><a href="https://app.notion.com/p/405578d580f681858e9dd38850471ef6#417578d580f68113b254d137f7caead5">Paper draft (Notion access required)</a> &middot; <a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/blob/main/papers/ticketbank/REPORT.md">Research report on GitHub</a></nav>
-  <p class="question">If a robot’s starting setup changes, should a frozen policy still use the same noise input every time?</p>
-  <figure class="film"><video controls muted playsinline preload="metadata" src="can-paired.mp4" poster="can-paired.jpg"></video><figcaption>Watch the orange can. On the left the bank’s choice places it in the target bin. On the right the best single choice leaves it behind. Both views follow the saved poses from start 275023.</figcaption></figure>
-  <p class="col">A <strong>ticket</strong> is a noise input the robot can use again. One ticket can work well overall and still miss a pickup from a particular spot. TicketBank keeps several tested choices, looks at the starting scene, and picks one before the arm moves. The robot gets one attempt and needs no policy retraining.</p>
-  <nav class="jump" aria-label="Jump to">
-    <a href="#eqb">New · Equal-budget tests</a><a href="#nov">November update</a><a href="#start">1 · The idea</a><a href="#names">2 · The only names you need</a><a href="#gt">3 · What Golden Ticket did</a><a href="#tasks">4 · Why these robots</a><a href="#compare">5 · How we compare</a><a href="#franka">6 · Franka results</a><a href="#faq">7 · Questions</a><a href="#glossary">8 · Glossary</a>
-  </nav>
+<header id="start">
+<div><h1>TicketBank</h1>
+<p class="byline">Daniel Ortiz Valencia</p>
+<nav id="sources" class="resources" aria-label="Research materials">
+<a href="TicketBank.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5M8 12h8M8 16h8"/></svg>Paper <span class="muted">(PDF)</span></a>
+<a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/blob/main/papers/ticketbank/REPORT.md"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub report</a>
+</nav></div>
+<div class="abstract"><h2>Abstract</h2>
+<p>TicketBank uses the starting scene to choose a noise input, or <b>ticket</b>, before the robot moves. A diffusion policy uses observations to denoise random numbers into a sequence of actions. Flow matching also turns noise into actions. Changing the noise can change a grasp.</p>
+<p>Golden Ticket showed that reusing the input that succeeded most often in past trials, the <b>best fixed ticket</b>, can improve success without retraining. TicketBank learns from those trials when another ticket may work better. The frozen policy reuses the chosen ticket throughout the episode while reacting to new observations.</p>
+<p>In two simulated RoboMimic Can tests, TicketBank outperformed the best fixed ticket by 1.9 and 2.3 percentage points.</p></div>
 </header>
-
-<section class="panel" id="eqb">
-  <div class="eyebrow">New · Updated 2026-11-13 · tests against the Golden Ticket search</div>
-  <h2>Two comparisons on Can</h2>
-  <p class="col">The Golden Ticket authors found their robomimic ticket with a random search: try many random tickets on the same 100 starts and keep the best. We asked a simple question. If both methods get the same 9,600 simulator episodes to build with, which does better on starts neither has seen? Each test was written down before it ran and looked at once.</p>
-  <div class="tcards">
-    <div class="tcard"><span class="badge win">Win · pre-registered</span><h3>TicketBank vs the authors' search recipe</h3><p>On 3,600 new starts: <b class="blue">91.8%</b> for TicketBank vs <b class="gold">45.9%</b> for the random search (+45.9 points, 95% interval +44.2 to +47.7). The search tried 96 random tickets on 100 starts each and kept the best, with the noise clipped to ±1.5 as in the authors' released samples.</p></div>
-    <div class="tcard"><span class="badge win">Win · pre-registered</span><h3>Keeping the search's runner-up tickets</h3><p>Against the best single ticket of the same search TicketBank's bank came from: <b class="blue">91.4%</b> vs <b class="gold">89.1%</b> on 3,600 new starts (+2.3 points, 95% interval +1.7 to +2.9). Building the bank cost no extra episodes, because the search had already tested those tickets.</p></div>
-    <div class="tcard"><span class="badge no">Correction</span><h3>Our first comparison used the wrong noise</h3><p>The first test (Nov 11) ran the authors' published search code exactly: it reached 38.0% and TicketBank led by 53.4 points. Afterwards we found that the authors' released noise samples are clipped to ±1.5 while the published code does not clip. So we ran the clipped version as a new test (Nov 12), shown on the left. The two searches used different starts, so 38.0% vs 45.9% does not measure what clipping does.</p></div>
-  </div>
-  <div class="scroll"><table>
-    <thead><tr><th>Test (each on its own 3,600 new starts)</th><th class="r">TicketBank</th><th class="r">Compared ticket</th><th class="r">Gain, 95% interval</th></tr></thead>
-    <tbody>
-      <tr><td>Nov 12 · vs random search, clipped noise (authors' recipe)</td><td class="r blue">91.8</td><td class="r">45.9</td><td class="r" style="color:var(--ok)">+45.9 [+44.2, +47.7]</td></tr>
-      <tr><td>Nov 11 · vs random search, published code (no clipping)</td><td class="r blue">91.4</td><td class="r">38.0</td><td class="r" style="color:var(--ok)">+53.4 [+51.7, +55.1]</td></tr>
-      <tr><td>Nov 11 · vs the same search's best single ticket</td><td class="r blue">91.4</td><td class="r">89.1</td><td class="r" style="color:var(--ok)">+2.3 [+1.7, +2.9]</td></tr>
-    </tbody></table></div>
-  <div class="howto"><b class="h">What this shows, and what it does not</b><ol>
-    <li>The 46-point gap compares whole pipelines: TicketBank's own search plus its bank and selector, against random search. It does not say which part does the work. The bank and selector alone are worth the +2.3.</li>
-    <li>It is one task (Can), one policy and three banks. The intervals cover new starts for these three banks, not every future search.</li>
-    <li>The authors' own search tried 5,000 random tickets, far more than this budget. Their shipped ticket scored 80.4% on the first test's starts; it was not part of the clipped test.</li>
-  </ol></div>
-  <h3>Watch both robots on the same start</h3>
-  <div class="howto"><b class="h">How to watch this</b><ol>
-    <li>The <b class="blue">solid robot</b> uses TicketBank's pick. The <b class="gold">see-through gold robot</b> uses the ticket it is compared with, on exactly the same start.</li>
-    <li>For each comparison there are two starts where TicketBank wins and two where it loses, chosen by a fixed rule before recording. They illustrate outcomes; they are not a sample of success rates.</li>
-    <li>All 16 clips are real episodes re-run on 2026-11-13; each matched its logged outcome and length.</li>
-  </ol></div>
-  <div class="stage">
+<section id="replay" aria-labelledby="cantitle">
+<h2 id="cantitle">One scene, two tickets</h2>
+<figure>
+  <div class="playback">
     <div id="qv3" class="v3"><div class="hud" id="qhud"></div><div class="v3msg" id="qmsg" hidden>3D view needs WebGL, which this browser has turned off.</div>
-      <div class="cams" role="group" aria-label="Camera"><button id="qcam-0">3/4</button><button id="qcam-1">Front</button><button id="qcam-2">Top</button></div></div>
+      <div class="cams" role="group" aria-label="Camera"><button id="qcam-0">Angled</button><button id="qcam-1">Front</button><button id="qcam-2">Top</button></div></div>
     <div class="vbar">
       <button id="qplay" class="pbtn" aria-label="Pause">❚❚</button>
       <input id="qscrub" type="range" min="0" max="300" value="0" step="1" aria-label="Time">
       <span id="qclock" class="mono num" style="min-width:5.5ch;text-align:right">0.0 s</span>
       <div class="seg" role="group" aria-label="Speed"><button id="qsp-1" aria-pressed="true">1×</button><button id="qsp-2" aria-pressed="false">2×</button></div>
     </div>
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Compared with"><button id="qset-C2" aria-pressed="true">vs clipped random search</button><button id="qset-C" aria-pressed="false">vs its own best ticket</button></div>
-      <div class="seg" role="group" aria-label="Start" id="qstarts"></div>
-    </div>
-    <p class="muted" id="qcap" style="font-size:.88rem;max-width:80ch">Loading the replays…</p>
   </div>
+  <div class="choices">
+    <div><span class="label" id="qcompare">Compare with</span>
+      <div class="seg" role="group" aria-labelledby="qcompare"><button id="qset-C" aria-pressed="true">Best fixed ticket</button><button id="qset-C2" aria-pressed="false">Clipped random search</button></div>
+    </div>
+    <div><span class="label" id="qstartlabel">Can position · front view</span><div class="seg" role="group" aria-labelledby="qstartlabel" id="qstarts"></div></div>
+  </div>
+  <figcaption>
+    <p>Watch which gripper places the can in the bin. Both runs share the same start and policy. TicketBank chooses the <b class="blue">solid arm’s</b> ticket from the can’s position and angle. <span id="rule"></span></p>
+    <p id="qcap" aria-live="polite">Loading the replays…</p>
+    <p class="muted" id="watch"><button type="button" id="reverse" hidden></button>. These selected examples don’t show how often either rule wins.</p>
+  </figcaption>
+</figure>
 <script>
 window.addEventListener("load",async function(){
   const msg=document.getElementById("qmsg"),cap=document.getElementById("qcap");
@@ -272,10 +367,9 @@ window.addEventListener("load",async function(){
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
   const unq=s=>{const q=dec(s,Int16Array),D=new Float32Array(q.length);for(let i=0;i<q.length;i++)D[i]=q[i]*(i%7<3?1e-4:1/32767);return D};
-  const DATA={C2:{cmp:"Clipped random search",b:1726,c:73},C:{cmp:"Best single ticket",b:100,c:17}};
   R3.eps.forEach(e=>{e.D=unq(e.q)});
   const slots=[...new Set(R3.eps.map(e=>e.slot))].sort((a,b)=>a-b).map(s=>{const es=R3.eps.filter(e=>e.slot===s),A=es.find(e=>e.t==="H"),B=es.find(e=>e.t!=="H");return {study:A.study,pose:A.pose,pair:A.pair,A,B,win:A.ok}});
-  const tk=e=>e.t==="H"?`bank ticket ${e.ticket}`:e.t==="S"?`default ticket ${e.ticket}`:`random ticket #${e.ticket}`;
+  const tk=e=>`ticket ${e.ticket}`;
   const d={DYN:R3.dyn,nd:R3.dyn.length,ST:dec(R3.static,Float32Array),cache:{},byBody:{}};
   R3.geoms.forEach(g=>{(d.byBody[g.b]=d.byBody[g.b]||[]).push(g)});
   const b1=R3.bodies.indexOf("bin1"),b2=R3.bodies.indexOf("bin2"),S=d.ST;
@@ -322,14 +416,16 @@ window.addEventListener("load",async function(){
   function pose(I,f){const fi=Math.max(0,Math.min(I.ep.n-1,Math.floor(f)));for(let i=0;i<d.nd;i++)place(I.bodies[i],I.ep.D,(fi*d.nd+i)*7);
     I.line.geometry.setDrawRange(0,fi+1);I.dot.position.set(I.pts[fi*3],I.pts[fi*3+1],I.pts[fi*3+2])}
   const hud=document.getElementById("qhud"),scrub=document.getElementById("qscrub"),clock=document.getElementById("qclock");
-  const status=(I,f)=>f>=I.ep.n-1?(I.ep.ok?`<b style="color:var(--ok)">✓ placed · ${sec(I.ep.n)}</b>`:`<b style="color:var(--bad)">✗ not placed · ${sec(I.ep.n)}</b>`):`<span class="muted">running</span>`;
+  const status=(I,f)=>f>=I.ep.n-1?(I.ep.ok?`<b style="color:var(--ok)">✓ placed<span class="endtime"> · ${sec(I.ep.n-1)}</span></b>`:`<b style="color:var(--bad)">✗ not placed<span class="endtime"> · ${sec(I.ep.n-1)}</span></b>`):``;
   let set="C",di=0;
   V.frame=()=>{V.inst.forEach(I=>pose(I,V.f));scrub.value=Math.floor(V.f);clock.textContent=sec(V.f);
-    hud.innerHTML=V.inst.map((I,i)=>`<div class="chip"><i style="background:${i?css("--gold"):css("--blue")}"></i>${i?DATA[set].cmp:"TicketBank"} · ${tk(I.ep)} ${status(I,V.f)}</div>`).join("")};
+    hud.innerHTML=V.inst.map((I,i)=>`<div class="chip"><i style="background:${i?css("--gold"):css("--blue")}"></i>${i?(set==="C"?"Best fixed":"Clipped search"):"TicketBank"} · ${tk(I.ep)} ${status(I,V.f)}</div>`).join("")};
   V.set=list=>{V.inst.forEach(I=>scene.remove(I.g));V.inst=list.map(s=>s.real?make(s.ep,real,s.col,true):make(s.ep,ghost(new THREE.Color(s.col),s.op),s.col,false));
     V.f=0;V.hold=0;V.end=Math.max(...V.inst.map(I=>I.ep.n))-1;scrub.max=V.end;V.frame()};
   const presets=[[2.3,-1.95,1.0],[2.9,0,.45],[.0001,0,3.0]];
-  V.view=i=>{const p=presets[i];cam.position.set(C.x+p[0],C.y+p[1],C.z+p[2]);ctl.target.copy(C);ctl.update()};
+  V.view=i=>{const p=presets[i];cam.position.set(C.x+p[0],C.y+p[1],C.z+p[2]);ctl.target.copy(C);ctl.update();
+    presets.forEach((_,j)=>document.getElementById("qcam-"+j).setAttribute("aria-pressed",j===i))};
+  ctl.addEventListener("start",()=>presets.forEach((_,j)=>document.getElementById("qcam-"+j).setAttribute("aria-pressed","false")));
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
   new ResizeObserver(size).observe(box);new IntersectionObserver(es=>{V.visible=es[0].isIntersecting}).observe(box);
   let last=performance.now();
@@ -338,14 +434,25 @@ window.addEventListener("load",async function(){
       ctl.update();renderer.render(scene,cam)}
     requestAnimationFrame(loop)})(last);
   size();V.view(0);
-  function build(){const L=slots.filter(x=>x.study===set),x=L[Math.min(di,L.length-1)],D=DATA[set];
+  function build(){const L=slots.filter(x=>x.study===set),x=L[Math.min(di,L.length-1)];
     V.set([{ep:x.A,real:true,col:css("--blue")},{ep:x.B,col:css("--gold"),op:.45}]);
-    cap.innerHTML=x.win
-      ?`Start #${x.pose} (search ${x.pair+1} of 3). TicketBank used its ${tk(x.A)} and placed the can; the ${D.cmp.toLowerCase()} (${tk(x.B)}) did not. On ${D.b.toLocaleString()} of the 3,600 test starts only TicketBank succeeded.`
-      :`Start #${x.pose} (search ${x.pair+1} of 3). An honest loss: TicketBank used its ${tk(x.A)} and failed, while the ${D.cmp.toLowerCase()} (${tk(x.B)}) placed the can. This happened on ${D.c} of the 3,600 test starts.`;
+    document.getElementById("rule").innerHTML=set==="C"
+      ? 'The <b class="gold">gold arm</b> always uses the bank’s best fixed ticket.'
+      : 'The <b class="gold">gold arm</b> reuses the winning ticket from a separate random search with noise clipped to ±1.5. Here both the search and the selection rule change.';
+    const other=L.find(y=>y.pair===x.pair&&y.win!==x.win)||L.find(y=>y.win!==x.win);
+    const reverse=document.getElementById("reverse");
+    reverse.hidden=false;reverse.textContent=`See the opposite outcome`;
+    reverse.onclick=()=>{di=L.indexOf(other);build();setPlay(!reduce);box.scrollIntoView({block:"nearest"})};
+    cap.textContent=`Only the ${x.win?"solid":"gold"} arm placed the can.`;
     const el=document.getElementById("qstarts");
-    el.innerHTML=L.map((y,i)=>`<button aria-pressed="${i===di}" data-i="${i}">${y.win?"Bank alone placed":"Comparison alone placed"} · #${y.pose}</button>`).join("");
-    el.querySelectorAll("button").forEach(b=>b.onclick=()=>{di=+b.dataset.i;build()});
+    L.forEach((y,i)=>{
+      const b=el.children[i]||el.appendChild(document.createElement("button"));
+      const positions={275023:'Back right',285023:'Right edge',265059:'Front right',275779:'Right of center',445004:'Back left',455002:'Front right',465039:'Front left',445054:'Left edge'};
+      b.dataset.i=i;b.textContent=positions[y.pose];b.title='Start '+y.pose;
+      b.setAttribute("aria-label",b.textContent+", start "+y.pose);
+      b.setAttribute("aria-pressed",i===di);
+      b.onclick=()=>{di=i;build()};
+    });
     ["C2","C"].forEach(s=>document.getElementById("qset-"+s).setAttribute("aria-pressed",s===set))}
   ["C2","C"].forEach(s=>document.getElementById("qset-"+s).onclick=()=>{set=s;di=0;build()});
   [0,1,2].forEach(i=>document.getElementById("qcam-"+i).onclick=()=>V.view(i));
@@ -357,118 +464,446 @@ window.addEventListener("load",async function(){
 });
 </script>
 </section>
+<style>
+#study{display:grid;gap:40px;min-width:0}
+#study section,#study .stage,#study .inside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+#study>section{padding-top:25px;border-top:1px solid var(--line)}
+#study .col{max-width:84ch}
+#study h3{font-size:1.2rem;line-height:1.3;margin:12px 0 0}
+#study h4{font-size:1rem;margin:5px 0}
+#study figure{margin:0;min-width:0}
+#study figcaption,#study .note{font-size:.88rem;line-height:1.55;color:var(--muted);max-width:90ch}
+#study .bench,#study .stage,#study .lane,#study .tcard,#study .honest,#study details.faq,#study .acard{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+#study details.faq{border-top:1px solid var(--line);margin:0}
+#study details.faq summary{padding:12px 0;line-height:1.45}
+#study .inside{padding-bottom:14px}
+#study .decision{overflow:auto;padding:8px 0;background:white}
+#study .decision img{display:block;width:100%;min-width:790px;height:auto}
+#study .decision+.note{display:none}
+#study .stage .v3{border-radius:0}
+#study .clip{max-width:810px}
+#study .stage .vbar{margin:0}
+#study .stage .seg{justify-self:start}
+#study .stage .seg button{min-height:38px}
+#study .stage .cams button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#study .stage .chip{white-space:normal}
+#study .stage .hud{max-width:calc(100% - 22px)}
+#study .stage .cams button{min-height:34px}
+#study .v3msg[hidden]{display:none}
+#study .scroll{max-width:100%;overflow-x:auto}
+#study .data{width:100%;min-width:0;max-width:810px;font-variant-numeric:tabular-nums}
+#study .data td,#study .data th{padding:10px 8px;text-align:right;white-space:normal}
+#study .data :is(th,td):first-child{padding-left:0;text-align:left}
+#study .data :is(th,td):last-child{padding-right:0}
+#study .data tbody tr:last-child td{font-weight:700;font-size:clamp(.9rem,4.3vw,1.15rem)}
+#study #bank .controls{gap:10px}
+#study #bank .controls label{font-size:.86rem}
+#study .bench .controls{display:grid;gap:8px}
+#study .bench .seg,#study .bankfilters .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#study .bankfilters{display:grid;grid-template-columns:1fr 1fr;max-width:670px}
+#study .bankfilters .seg{grid-template-columns:1fr 1fr}
+#study .bench .seg button,#study .bankfilters button{padding:9px 3px;white-space:normal}
+#study .bench .detail{padding:0;gap:8px;border:0}
+#study .bench .vid{border:1px solid var(--line);border-radius:0}
+#study .bench #vidcap,#study .bench #dtext{font-size:.78rem;line-height:1.55}
+#study #dpills>div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0;gap:6px}
+#study #dpills b{font-weight:600}
+#study .bench .big{font-size:2.25rem}
+#study .bench .side{gap:14px}
+#study .bench .legend{gap:5px 14px}
+#study #bank .tchips button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:5px}
+@media(max-width:680px){
+ #study .bankfilters{grid-template-columns:1fr}
+ #study #bank .controls:first-of-type{display:grid;grid-template-columns:1fr auto}
+ #study #bank .controls label{grid-column:1/-1}
+ #study #ticketpicker{width:100%}
+ #study #bank .act{font-size:.8rem;padding:10px 6px}
+ #study .bench .seg button{font-size:clamp(.73rem,3.25vw,.85rem);padding:9px 1px}
+}
+#study #tbl{min-width:0;max-width:810px;font-variant-numeric:tabular-nums}
+#study #tbl :is(th,td):first-child{padding-left:0}
+#study #tbl .r{white-space:nowrap}
+@media(max-width:620px){
+ #study #tbl{font-size:clamp(.75rem,3.45vw,.9rem)}
+ #study #tbl :is(th,td){padding:9px 4px;letter-spacing:0;text-transform:none}
+ #study #tbl :is(th,td):last-child{display:none}
+ #study #tbl :is(th,td):nth-child(3){padding-right:0}
+}
+#study .lanes,#study .tcards{gap:20px}
+#study .tcards{display:block}
+#study .tcard{display:grid;grid-template-columns:160px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+#study .tcard h3{display:none}
+#study .tcard .eyebrow{align-self:center}
+#study .tcard p{margin:0}
+#study .legend{line-height:1.45}
+#study .chart{max-width:810px;display:grid;gap:10px}
+#study #startst{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+#study #startst button{min-width:0}
+#study #sw button{min-width:0}
+#study #ticketpicker{max-width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 8px;min-height:42px}
+#study .tchips button{min-height:35px}
+#study .decision{margin-bottom:8px}
+#study .decision+.note{margin-bottom:8px}
+#study .data th{letter-spacing:0;text-transform:none;font-size:.87rem}
+#study .stage .controls .seg[hidden]{display:none}
+@media(max-width:620px){#study .data th:nth-child(2){width:26%}#study .data th:first-child{width:24%}}
 
-<section class="panel" id="nov">
-  <div class="eyebrow">New · November 2026 update · Updated 2026-11-10</div>
-  <h2>What we learned in November</h2>
-  <p class="col">Three new results since the October page. Each test was written down before it ran, and both methods in every comparison ran on the same new starts.</p>
-  <div class="tcards">
-    <div class="tcard"><span class="badge win">Win · replicated</span><h3>Franka: the recipe from Can works here too</h3><p>We froze the selection recipe exactly as used on Can and applied it, unchanged, to all four Franka policies. It beat the same search's best single ticket on all four (1,000 new starts each): <b>+2.3, +12.7, +1.4 and +2.8</b> points, all significant after correcting for the 4 tests. Then we repeated the whole search twice more per policy: TicketBank won in <b>12 of 12</b> independent searches.</p></div>
-    <div class="tcard"><span class="badge tie">Tie · as designed</span><h3>robomimic Lift: the floor at the ceiling</h3><p>The best single ticket already solves almost every start, so there is nothing left to gain: TicketBank 95.3% vs 95.7%. A bank built <b>without</b> the best ticket as its default loses 13 points. That is why the best ticket always stays in the bank as the floor.</p></div>
-    <div class="tcard"><span class="badge tie">Reproduced · selection not confirmed</span><h3>LIBERO: Golden Ticket holds up on new layouts</h3><p>Our setup reproduces the Golden Ticket LIBERO numbers. On 50 new layouts per task, which the released tickets were never tuned on, they still beat fresh noise in all three suites, within 2 points of their scores on the authors' own seeds. A per-start selection pilot looked promising (+7 points), but a bigger pre-registered check on 250 new layouts found no gain, so selection does not help within a LIBERO task.</p></div>
+@media(max-width:840px){
+ #study .decision+.note{display:block}
+ #study #f2{min-width:900px}
+ #study #startst{grid-template-columns:repeat(2,1fr)}
+ #study .f2wrap,#study .f5wrap{overflow:auto}
+}
+@media(max-width:620px){
+ #study{gap:26px}
+ #study .data{font-size:clamp(.73rem,3.35vw,.86rem);table-layout:fixed}
+ #study .data th,#study .data td{padding:9px 2px;letter-spacing:0;text-transform:none;font-size:inherit}
+ #study .data th:first-child{width:20%}
+ #study .tcard{grid-template-columns:1fr}
+ #study .stage .vbar{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px}
+ #study .stage .vbar input{grid-row:1;grid-column:1/-1;width:100%;margin:0;height:32px}
+ #study .stage .vbar span{text-align:left!important}
+ #study .stage .seg button{padding:6px 8px;white-space:normal;font-size:.78rem}
+ #study .stage .vbar .seg button{min-width:42px}
+ #study .stage .controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ #study .stage .controls .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #study .stage .controls .seg[hidden]{display:none}
+ #study #starts{grid-template-columns:repeat(5,1fr)}
+ #study #starts button{padding:6px 2px}
+ #study .stage .hud .chip{font-size:.67rem}
+ #study .seg button{min-height:36px}
+}
+</style>
+<style>
+#start{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+@media(max-width:355px){#replay #cantitle{font-size:6.1vw}}
+#replay .choices #qstarts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#replay #qstarts button{white-space:normal;padding:9px 4px;line-height:1.3}
+#study #f2{min-width:980px;width:100%;display:block}
+#study .f2wrap{overflow-x:auto}
+#study #f2steps{display:flex;flex-wrap:wrap}
+#study #f2steps button{padding:9px 10px}
+#study .f2t{font-size:14px}
+#study .f2m{font-size:12px}
+#study #walk{display:grid;gap:12px;min-width:0}
+@media(max-width:959px){#replay .choices #qstarts{display:grid;width:100%}}
+@media(max-width:620px){#study #f2steps{display:grid;grid-template-columns:1fr .85fr 1fr 1.18fr;width:100%}#study #f2steps button:first-child{grid-column:1/-1}#study #f2steps button{padding:11px 1px;font-size:clamp(.74rem,3.6vw,.84rem);white-space:nowrap}}
+</style>
+<div id="study">
+<section id="method"><h2>How TicketBank makes its choice</h2>
+<p class="col">In each RoboMimic Can search, we tested six finalists on the same 320 development scenes. If choosing by scene failed to improve average success in development tests, the robot kept the best fixed ticket for every start. Otherwise, it switched only when another ticket’s estimated advantage exceeded a preset margin.</p>
+<div id="walk"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">    <button class="act" id="f2play">▶ Walk through</button>
+    <div class="seg" role="group" aria-label="Step" id="f2steps"><button data-s="0" aria-pressed="true">All</button><button data-s="1" aria-pressed="false">1 Search</button><button data-s="2" aria-pressed="false">2 Bank</button><button data-s="3" aria-pressed="false">3 Select</button><button data-s="4" aria-pressed="false">4 Roll out</button></div>
   </div>
-  <h3>Franka: does the win depend on one lucky search?</h3>
-  <p class="col">No. For each policy we ran three independent searches (the original and two new ones) and tested each on the same 1,000 starts. Success rate (%) of the search's best single ticket vs TicketBank built from that same search, at zero extra episodes:</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Policy</th><th>Search</th><th class="r">Best single ticket</th><th class="r">TicketBank</th><th class="r">Gain</th></tr></thead>
+  <div class="scroll f2wrap"><svg id="f2" class="f2" viewBox="0 0 1000 330" role="img" aria-label="TicketBank in four steps: a fresh-start search scores candidate tickets; every validated finalist is kept in a bank with its success table; before each episode a selector reads the start state and picks one ticket, falling back to the best single ticket; the chosen ticket is reused at every chunk." style="width:100%;height:auto;display:block">
+<defs>
+<marker id="f2a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2inkf"/></marker>
+<marker id="f2a-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2goldf"/></marker>
+<marker id="f2a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2bluef"/></marker>
+</defs>
+<g class="f2st" id="f2s1" transform="translate(18 0)">
+<rect x="0" y="8" width="220" height="314" rx="10" class="f2box"/>
+<text x="14" y="35" class="f2t" font-weight="600">1 · Search</text>
+<text x="14" y="54" class="f2m">16 rounds of testing</text>
+<circle cx="29.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="52.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="75.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="98.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="121.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="144.5" cy="82" r="6.5" class="f2goldf"/>
+<circle cx="167.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="190.5" cy="82" r="6.5" class="f2dot"/>
+<circle cx="29.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="52.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="75.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="98.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="121.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="144.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="167.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="190.5" cy="102" r="6.5" class="f2dot"/>
+<circle cx="29.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="52.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="75.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="98.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="121.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="144.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="167.5" cy="122" r="6.5" class="f2dot"/>
+<circle cx="190.5" cy="122" r="6.5" class="f2dot"/>
+<text x="14" y="150" class="f2s">24 candidates per round</text>
+<text x="14" y="167" class="f2s">20 new starts per round</text>
+<path d="M110 177 V196" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<rect x="20.5" y="204" width="24" height="16" rx="3" class="f2goldf"/>
+<rect x="51.5" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<rect x="82.5" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<rect x="113.5" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<rect x="144.5" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<rect x="175.5" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<text x="14" y="247" class="f2s">Test all six finalists on</text>
+<text x="14" y="264" class="f2s">the same 320 starts.</text>
+<rect x="14" y="286" width="10" height="10" rx="2" class="f2goldf"/>
+<text x="31" y="295" class="f2s">Best fixed ticket</text>
+</g>
+<g class="f2st" id="f2s2" transform="translate(266 0)">
+<rect x="0" y="8" width="220" height="314" rx="10" class="f2box"/>
+<text x="14" y="35" class="f2t" font-weight="600">2 · Bank</text>
+<text x="14" y="54" class="f2m">Keep all six finalists</text>
+<rect x="14" y="74" width="24" height="16" rx="3" class="f2goldf"/>
+<text x="51" y="86" class="f2s" text-anchor="middle">z₀</text>
+<rect x="67" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="74" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="81" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="88" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="95" y="75" width="5" height="14" rx="1" class="f2no"/>
+<rect x="102" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="109" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="116" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="123" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="130" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="137" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="144" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="151" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="158" y="75" width="5" height="14" rx="1" class="f2no"/>
+<rect x="165" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="172" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="179" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="186" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="193" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="200" y="75" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="14" y="100" width="24" height="16" rx="3" class="f2tile"/>
+<text x="51" y="112" class="f2s" text-anchor="middle">z₁</text>
+<rect x="67" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="74" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="81" y="101" width="5" height="14" rx="1" class="f2no"/>
+<rect x="88" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="95" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="102" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="109" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="116" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="123" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="130" y="101" width="5" height="14" rx="1" class="f2no"/>
+<rect x="137" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="144" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="151" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="158" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="165" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="172" y="101" width="5" height="14" rx="1" class="f2no"/>
+<rect x="179" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="186" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="193" y="101" width="5" height="14" rx="1" class="f2no"/>
+<rect x="200" y="101" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="14" y="126" width="24" height="16" rx="3" class="f2tile"/>
+<text x="51" y="138" class="f2s" text-anchor="middle">z₂</text>
+<rect x="67" y="127" width="5" height="14" rx="1" class="f2no"/>
+<rect x="74" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="81" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="88" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="95" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="102" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="109" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="116" y="127" width="5" height="14" rx="1" class="f2no"/>
+<rect x="123" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="130" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="137" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="144" y="127" width="5" height="14" rx="1" class="f2no"/>
+<rect x="151" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="158" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="165" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="172" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="179" y="127" width="5" height="14" rx="1" class="f2no"/>
+<rect x="186" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="193" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="200" y="127" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="14" y="152" width="24" height="16" rx="3" class="f2tile"/>
+<text x="51" y="164" class="f2s" text-anchor="middle">z₃</text>
+<rect x="67" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="74" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="81" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="88" y="153" width="5" height="14" rx="1" class="f2no"/>
+<rect x="95" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="102" y="153" width="5" height="14" rx="1" class="f2no"/>
+<rect x="109" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="116" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="123" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="130" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="137" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="144" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="151" y="153" width="5" height="14" rx="1" class="f2no"/>
+<rect x="158" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="165" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="172" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="179" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="186" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="193" y="153" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="200" y="153" width="5" height="14" rx="1" class="f2no"/>
+<rect x="14" y="178" width="24" height="16" rx="3" class="f2tile"/>
+<text x="51" y="190" class="f2s" text-anchor="middle">z₄</text>
+<rect x="67" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="74" y="179" width="5" height="14" rx="1" class="f2no"/>
+<rect x="81" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="88" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="95" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="102" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="109" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="116" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="123" y="179" width="5" height="14" rx="1" class="f2no"/>
+<rect x="130" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="137" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="144" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="151" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="158" y="179" width="5" height="14" rx="1" class="f2no"/>
+<rect x="165" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="172" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="179" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="186" y="179" width="5" height="14" rx="1" class="f2no"/>
+<rect x="193" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="200" y="179" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="14" y="204" width="24" height="16" rx="3" class="f2tile"/>
+<text x="51" y="216" class="f2s" text-anchor="middle">z₅</text>
+<rect x="67" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="74" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="81" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="88" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="95" y="205" width="5" height="14" rx="1" class="f2no"/>
+<rect x="102" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="109" y="205" width="5" height="14" rx="1" class="f2no"/>
+<rect x="116" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="123" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="130" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="137" y="205" width="5" height="14" rx="1" class="f2no"/>
+<rect x="144" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="151" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="158" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="165" y="205" width="5" height="14" rx="1" class="f2no"/>
+<rect x="172" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="179" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="186" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="193" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<rect x="200" y="205" width="5" height="14" rx="1" class="f2ok"/>
+<text x="14" y="247" class="f2s">Each column is one start.</text>
+<text x="14" y="264" class="f2s">Filled cells mark success.</text>
+<rect x="14" y="286" width="10" height="10" rx="2" class="f2goldf"/>
+<text x="31" y="295" class="f2s">z₀ = best fixed ticket</text>
+</g>
+<g class="f2st" id="f2s3" transform="translate(514 0)">
+<rect x="0" y="8" width="220" height="314" rx="10" class="f2box"/>
+<text x="14" y="35" class="f2t" font-weight="600">3 · Select</text>
+<text x="14" y="54" class="f2m">Choose once before moving</text>
+<rect x="14" y="68" width="192" height="42" rx="6" class="f2tile"/>
+<text x="110" y="85" class="f2s" text-anchor="middle" font-weight="600">Starting scene</text>
+<text x="110" y="101" class="f2m" text-anchor="middle">Can position and angle</text>
+<path d="M110 110 V126" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<text x="14" y="143" class="f2m">Success on similar starts</text>
+<text x="14" y="163" class="f2s">z₀</text>
+<rect x="38" y="153" width="98.6" height="10" rx="2" class="f2goldf f2grow"/>
+<text x="14" y="178" class="f2s">z₁</text>
+<rect x="38" y="168" width="69.7" height="10" rx="2" class="f2bar f2grow"/>
+<text x="14" y="193" class="f2s">z₂</text>
+<rect x="38" y="183" width="146.2" height="10" rx="2" class="f2bluef f2grow"/>
+<text x="14" y="208" class="f2s">z₃</text>
+<rect x="38" y="198" width="88.4" height="10" rx="2" class="f2bar f2grow"/>
+<text x="14" y="223" class="f2s">z₄</text>
+<rect x="38" y="213" width="56.1" height="10" rx="2" class="f2bar f2grow"/>
+<text x="14" y="238" class="f2s">z₅</text>
+<rect x="38" y="228" width="103.7" height="10" rx="2" class="f2bar f2grow"/>
+<text x="14" y="263" class="f2s" font-weight="600">Gain over z₀ > τ?</text>
+<text x="14" y="284" class="f2s">Yes → switch to the best</text>
+<text x="14" y="301" class="f2s">No  → keep z₀</text>
+</g>
+<g class="f2st" id="f2s4" transform="translate(762 0)">
+<rect x="0" y="8" width="220" height="314" rx="10" class="f2box"/>
+<text x="14" y="35" class="f2t" font-weight="600">4 · Roll out</text>
+<text x="14" y="54" class="f2m">DDIM, 8 steps, η = 0</text>
+<rect x="35" y="68" width="150" height="48" rx="6" class="f2tile"/>
+<text x="110" y="88" class="f2s" text-anchor="middle" font-weight="600">Observe</text>
+<text x="110" y="104" class="f2m" text-anchor="middle">Current scene</text>
+<rect x="35" y="141" width="150" height="48" rx="6" class="f2tile"/>
+<text x="110" y="161" class="f2s" text-anchor="middle" font-weight="600">Denoise ticket z</text>
+<text x="110" y="177" class="f2m" text-anchor="middle">Plan four actions</text>
+<rect x="35" y="214" width="150" height="48" rx="6" class="f2tile"/>
+<text x="110" y="234" class="f2s" text-anchor="middle" font-weight="600">Execute</text>
+<text x="110" y="250" class="f2m" text-anchor="middle">Four actions</text>
+<path d="M110 116 V138" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<path d="M110 189 V211" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<path d="M185 238 H205 V92 H188" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<rect x="8" y="155" width="20" height="20" rx="4" class="f2inkf"/>
+<text x="18" y="169" class="f2zi" text-anchor="middle" font-weight="600">z</text>
+<text x="110" y="285" class="f2s" text-anchor="middle">Reuse the chosen ticket.</text>
+<text x="110" y="302" class="f2s" text-anchor="middle">Update the actions.</text>
+</g>
+<path d="M240 165 h24" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<path d="M488 165 h24" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+<path d="M736 165 h24" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
+</svg></div>
+  <p class="swipe">Swipe sideways to see all four steps.</p>
+  <p class="col" id="f2cap" aria-live="polite" style="margin:0"></p></div></section>
+<section id="eqb"><h2>TicketBank results</h2>
+<section class="stack"><h3>Three ways to choose noise</h3>
+<p class="col">On 1,500 simulated Can starts, TicketBank chose from 64 tickets. Golden Ticket reused the best one (t34). The original policy drew fresh noise for each plan.</p>
+<div class="scroll"><table id="tbl" aria-label="Placement success on 1,500 held-out starts"><thead><tr><th>Method</th><th class="r">Success</th><th class="r">95% CI</th><th aria-hidden="true"></th></tr></thead><tbody><tr><th scope="row">TicketBank</th><td class="r"><b>96.5%</b></td><td class="r muted">95.4–97.3%</td><td aria-hidden="true"><div class="bar"><i style="width:96.47%;background:var(--blue)"></i></div></td></tr>
+<tr><th scope="row">Golden Ticket (fixed t34)</th><td class="r"><b>92.1%</b></td><td class="r muted">90.6–93.3%</td><td aria-hidden="true"><div class="bar"><i style="width:92.07%;background:var(--gold)"></i></div></td></tr>
+<tr><th scope="row">Fresh random noise</th><td class="r"><b>47.3%</b></td><td class="r muted">44.8–49.8%</td><td aria-hidden="true"><div class="bar"><i style="width:47.27%;background:var(--grey)"></i></div></td></tr>
+</tbody></table></div>
+<p class="col">TicketBank placed the can on 95 starts that t34 missed. The reverse happened on 29.</p>
+<p class="note">95% Wilson confidence intervals.</p></section>
+<h3>What does choosing by scene add?</h3>
+<p class="col"><strong>On 3,600 new starts, success rose from 89.1% to 91.4% (+2.3 percentage points).</strong> The 3,000- and 3,600-start tests used the same three banks of six tickets each. Within each bank, only the selection rule changed.</p>
+<table class="data" aria-label="Successful placements on held-out RoboMimic Can starts"><thead><tr><th scope="col">Test starts</th><th scope="col" class="blue">TicketBank</th><th scope="col" class="gold">Best fixed ticket</th><th scope="col">Gain in points</th></tr></thead><tbody>
+<tr><td>3,000</td><td>92.4%</td><td>90.5%</td><td>+1.9</td></tr>
+<tr><td>3,600</td><td>91.4%</td><td>89.1%</td><td>+2.3</td></tr>
+</tbody></table>
+<p class="col">Of the 3,600 starts, 100 succeeded only with TicketBank and 17 only with the fixed ticket. That gave TicketBank <b>83 extra placements</b>.</p>
+<p class="note">The 95% interval was +1.7 to +2.9 points across 1,200 starts per bank. Gains after new searches remain uncertain.</p>
+<section id="nov"><h3>How search finds tickets</h3>
+<p class="col">Each round used the most successful noise inputs to guide the next sample. We either varied the starting scenes or reused the same 20.</p>
+<p class="col">Each search used 9,600 construction episodes. We tested both rules on 1,000 matched starts per pair of banks, for 3,000 starts in all.</p>
+<div class="scroll"><table id="strategies">
+    <thead><tr><th>Starts per round</th><th class="r">Best fixed ticket</th><th class="r">TicketBank</th><th class="r">Gain (pp)</th></tr></thead>
     <tbody>
-      <tr><td>Policy 1</td><td>original</td><td class="r">86.5</td><td class="r blue">88.8</td><td class="r" style="color:var(--ok)">+2.3</td></tr>
-      <tr><td></td><td>new search 1</td><td class="r">88.3</td><td class="r blue">90.8</td><td class="r" style="color:var(--ok)">+2.5</td></tr>
-      <tr><td></td><td>new search 2</td><td class="r">85.0</td><td class="r blue">89.0</td><td class="r" style="color:var(--ok)">+4.0</td></tr>
-      <tr><td>Policy 2</td><td>original</td><td class="r">66.9</td><td class="r blue">79.6</td><td class="r" style="color:var(--ok)">+12.7</td></tr>
-      <tr><td></td><td>new search 1</td><td class="r">67.2</td><td class="r blue">76.9</td><td class="r" style="color:var(--ok)">+9.7</td></tr>
-      <tr><td></td><td>new search 2</td><td class="r">58.2</td><td class="r blue">68.2</td><td class="r" style="color:var(--ok)">+10.0</td></tr>
-      <tr><td>Policy 3</td><td>original</td><td class="r">83.5</td><td class="r blue">84.9</td><td class="r" style="color:var(--ok)">+1.4</td></tr>
-      <tr><td></td><td>new search 1</td><td class="r">77.2</td><td class="r blue">81.2</td><td class="r" style="color:var(--ok)">+4.0</td></tr>
-      <tr><td></td><td>new search 2</td><td class="r">84.8</td><td class="r blue">86.6</td><td class="r" style="color:var(--ok)">+1.8</td></tr>
-      <tr><td>Policy 4</td><td>original</td><td class="r">87.6</td><td class="r blue">90.4</td><td class="r" style="color:var(--ok)">+2.8</td></tr>
-      <tr><td></td><td>new search 1</td><td class="r">86.8</td><td class="r blue">88.5</td><td class="r" style="color:var(--ok)">+1.7</td></tr>
-      <tr><td></td><td>new search 2</td><td class="r">81.3</td><td class="r blue">90.4</td><td class="r" style="color:var(--ok)">+9.1</td></tr>
-    </tbody></table></div>
-  <p class="col muted" style="font-size:.88rem">Pooling the two new searches (2,000 paired starts per policy): +3.3, +9.9, +2.9 and +5.4 points, all p &lt; 10<sup>−8</sup>. The best single ticket swings a lot between searches (Policy 4: 81.3–87.6%); TicketBank swings less (88.5–90.4%). Re-running the fresh-noise and shipped-ticket comparisons gave the identical outcome on all 1,000 starts.</p>
-  <h3>LIBERO: released tickets vs fresh noise on 50 new layouts per task</h3>
-  <div class="scroll"><table style="min-width:0">
-    <thead><tr><th>Suite</th><th class="r">Released per-task ticket</th><th class="r">Fresh noise</th></tr></thead>
-    <tbody>
-      <tr><td>Goal</td><td class="r gold">93.6</td><td class="r">81.0</td></tr>
-      <tr><td>Object</td><td class="r gold">98.8</td><td class="r">93.8</td></tr>
-      <tr><td>Spatial</td><td class="r gold">92.4</td><td class="r">79.8</td></tr>
-    </tbody></table></div>
-  <p class="col muted" style="font-size:.88rem">Success rate (%). Repeating an identical LIBERO episode gives the same outcome only 88–95% of the time, even with deterministic GPU settings, so LIBERO results need more starts than Can or Franka.</p>
-  <h3>LIBERO: does picking a ticket per layout help?</h3>
-  <p class="col">We tried TicketBank's selection on two Goal tasks (150 practice layouts each). On one task the selector's practice check said "no gain", so it stayed off and kept the released ticket. On the other it switched on, and we tested it on 100 new layouts: <b class="blue">72%</b> with TicketBank's pick vs <b class="gold">65%</b> with the best single ticket (fresh noise: 54%). It rescued 14 layouts and lost 7. That is not enough to rule out luck (p = 0.095; we required below 0.05). So we ran a bigger check: the same selector, frozen, on <b>250 more new layouts</b>. Result: <b class="blue">66.0%</b> vs <b class="gold">65.6%</b>, with 25 layouts rescued and 24 lost. The pilot's gain was luck. Within one LIBERO task the layouts differ by only about a centimetre, which leaves the selector nothing to work with. This is why every claim on this page rests on a test on new starts.</p>
-  <div class="howto"><b class="h">What we learned about the method</b>The selector's own check (does cross-validation predict a gain?) is lenient when the development table is small: it often says yes even when the start carries no signal. We now also require a stricter check, which re-runs the whole selection inside an outer cross-validation. It would still have kept 15 to 17 of our 18 confirmed wins, depending on how the data are split. Every claim on this page rests on a test on new starts, written down before running, never on the check alone.</div>
-</section>
-
-<section class="panel" id="start">
-  <div class="eyebrow">Start here · no background needed</div>
-  <h2>The idea in plain words</h2>
-  <p class="col">A robot <b>policy</b> is the trained neural network that decides how the robot moves. The ones we use are <b>diffusion</b> or <b>flow</b> policies: every time they plan the next few moves, they start from a handful of <b>random numbers</b> (the <b>noise</b>) and turn them, step by step, into motor commands. Change the random numbers and you get a slightly different plan. Sometimes that difference decides whether the robot succeeds.</p>
-  <div class="pipe" role="img" aria-label="Diagram: the policy reads where things are, starts from noise, and outputs the next few robot moves; it repeats this until the episode ends.">
-    <div class="pbox"><span class="eyebrow">Input 1 · the start</span><span class="pt">Where things are</span><span class="ps">e.g. where the can sits and how it is turned, plus the robot's joint angles</span></div>
-    <div class="parr"><b>→</b>is read by</div>
-    <div class="pbox pol"><span class="eyebrow">The policy · frozen</span><span class="pt">Trained network, never retrained by us</span><span class="ps">turns <span class="blue">noise</span> into a short plan of moves</span>
-      <div class="pbox noise" style="margin-top:6px"><span class="eyebrow" style="color:var(--blue)">Input 2 · the noise</span><span class="pt">28 numbers on Can</span><span class="ps">normally fresh random numbers every time. A <b>ticket</b> fixes them.</span></div></div>
-    <div class="parr"><b>→</b>outputs</div>
-    <div class="pbox"><span class="eyebrow">Output</span><span class="pt">The next 4 moves</span><span class="ps">the robot does them, looks again, and plans the next 4 until the episode ends (one <b>episode</b> = one attempt at the task)</span></div>
+      <tr><td>New</td><td class="r"><b class="gold">90.5%</b></td><td class="r"><b class="blue">92.4%</b></td><td class="r">+1.9</td></tr>
+      <tr><td>Same 20</td><td class="r"><b class="gold">79.1%</b></td><td class="r"><b class="blue">82.8%</b></td><td class="r">+3.7</td></tr>
+    </tbody></table></div>  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:.6rem">
+    <div class="eyebrow">Placement success during search</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="f5play">▶ Replay both searches</button><button class="act ghost" id="f5seeds" aria-pressed="false">Show each seed</button></div>
+  </div><p class="col">Follow the gold curves during search. At right, compare fixed (gold) and scene-based choices (blue). Bars show 95% Wilson intervals. The dotted line marks fresh noise in the earlier study.</p>  <div class="scroll f5wrap"><svg id="f5" viewBox="0 0 720 330" role="img" aria-label="Success versus construction episodes for the two searches, with test results on new starts" style="width:100%;height:auto;display:block;touch-action:pan-x pan-y"></svg></div>
+  <p class="swipe">Swipe sideways to see the whole chart.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--gold)"></i>new-start search: its current ticket on 20 new starts each round</span>
+    <span><i class="dot" style="background:transparent;border:2px dashed var(--gold)"></i>same 20 starts each round</span>
+    <span><i class="dot" style="background:var(--blue)"></i>TicketBank (6 finalists)</span>
+  </div></section></section><section id="explore"><h2>Inside the earlier 64-ticket bank</h2>
+<p class="col">We tested all 64 tickets on 1,000 development scenes. Which misses by the best ticket, t34, could another ticket recover?</p>
+<section id="bank"><h3>Ticket coverage</h3>
+<p class="col">Rows represent tickets, columns represent scenes. A filled cell marks success. Select rows to see how many scenes <b>at least one</b> ticket solved. This measures coverage in hindsight.</p><div class="controls">    <button class="act" id="bplay">▶ Auto-add tickets</button>
+    <button class="act ghost" id="breset">Reset to t34</button><label><select id="ticketpicker" aria-label="Add or remove a ticket"></select></label></div><div class="controls bankfilters">
+    <div class="seg" role="group" aria-label="Sort columns"><button id="bs-diff" aria-pressed="true">Easy → hard</button><button id="bs-pos" aria-pressed="false">By position</button></div>
+    <div class="seg" role="group" aria-label="Rows"><button id="br-32" aria-pressed="true">32 searched</button><button id="br-64" aria-pressed="false">All 64 tickets</button></div>
   </div>
-  <p class="col">So who chooses those numbers? There are three options, and this whole project is about the difference between them. The percentages are the real results on <b>Can</b> (pick up a can, put it in the right bin) on 1,500 starts that were never used for building anything.</p>
-  <div class="lanes">
-    <div class="lane"><div class="eyebrow">Option A · fresh noise</div><div class="strip" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><i class="r5"></i><i class="r2"></i><i class="r1"></i><i class="r3"></i></div><p>New random numbers at every planning step. This is how the policy is normally used.</p><div class="k num">47.3%</div><p class="muted">success on Can</p></div>
-    <div class="lane gt"><div class="eyebrow gold">Option B · one Golden Ticket</div><div class="strip" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i></div><p>Search once for the best set of numbers, then use that same set for <b>every</b> start, forever. This is the Golden Ticket paper's idea. We call our best one <b class="gold">Can's best ticket</b> <span class="lid">t34</span>.</p><div class="k num gold">92.1%</div><p class="muted">success on Can</p></div>
-    <div class="lane tb"><div class="eyebrow blue">Option C · TicketBank (ours)</div><div class="strip" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="g"></i><i class="g"></i><i class="b2"></i><i class="g"></i><i class="b3"></i><i class="g"></i></div><p>Keep a small <b>bank</b> of tested tickets. Before each episode, look at the start and pick <b>one</b> ticket for the whole episode. The Golden Ticket stays in the bank and is the default (the <b>floor</b>).</p><div class="k num blue">96.5%</div><p class="muted">success on Can: failures drop from 119 to 53 out of 1,500</p></div>
-  </div>
-  <p class="col muted" style="font-size:.88rem">The colored squares stand for the noise used on 8 different starts: rainbow = new every time, all gold = always the same ticket, mostly gold with a few others = the bank switching only where another ticket is predicted to do better.</p>
-  <div class="howto"><b class="h">Names on this page</b>We call things by what they do, and each has one color. <b class="gold">Gold</b> is always the <b>best ticket</b>: one ticket for every start, Golden Ticket style. <b class="blue">Blue</b> is always <b>TicketBank's pick</b>. The four trained Franka robot brains are <b>Policy 1 to 4</b>. Small grey tags like <span class="lid">t34</span> are the short codes printed inside the replays and grids. All names are on one card in <a href="#names">section 2</a>.</div>
-</section>
-
-<section class="stack">
-  <div class="eyebrow">Real replay · recorded simulator episodes, played back in your browser</div>
-  <h2 id="v3title">Same start. Two tickets. Only one places the can.</h2>
-  <div class="howto"><b class="h">How to watch this</b><ol>
-    <li>Both robots start from <b>exactly the same</b> scene. Only the ticket (the fixed noise) differs.</li>
-    <li>The <b class="blue">solid robot</b> uses the ticket TicketBank picked for this start. The <b class="gold">see-through gold robot</b> (the "ghost") uses <b>Can's best ticket</b>; the replay labels it <span class="lid">t34</span>.</li>
-    <li>The chips in the top-left corner say which ticket each robot uses and whether it has succeeded yet.</li>
-    <li>"Eight tickets, one start" shows eight different tickets on one scene: same policy, same start, different behaviour.</li>
-  </ol></div>
-  <div class="stage">
-    <div id="v3" class="v3"><div class="hud" id="hud"></div><div class="v3msg" id="v3msg" hidden>3D view needs WebGL, which this browser has turned off.</div>
-      <div class="cams" role="group" aria-label="Camera"><button id="cam-0">3/4</button><button id="cam-1">Front</button><button id="cam-2">Top</button></div></div>
-    <div class="vbar">
-      <button id="play" class="pbtn" aria-label="Pause">❚❚</button>
-      <input id="scrub" type="range" min="0" max="300" value="0" step="1" aria-label="Time">
-      <span id="clock" class="mono num" style="min-width:5.5ch;text-align:right">0.0 s</span>
-      <div class="seg" role="group" aria-label="Speed"><button id="sp-1" aria-pressed="true">1×</button><button id="sp-2" aria-pressed="false">2×</button></div>
-    </div>
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Scene"><button id="mode-duel" aria-pressed="true">Two tickets, one start</button><button id="mode-fan" aria-pressed="false">Eight tickets, one start</button></div>
-      <div class="seg" role="group" aria-label="Start" id="starts"></div>
-    </div>
-    <p class="muted" id="v3cap" style="font-size:.88rem;max-width:80ch"></p>
-  </div>
-</section>
-
-<section class="stack">
-  <div class="eyebrow">Live result · Can, 1,500 fresh starts</div>
-  <h2>Click a start to watch its real episode</h2>
-  <div class="howto"><b class="h">How to read the map</b><ol>
-    <li>Each dot is one <b>start</b>: where the can was placed on the table at the beginning of one test episode. There are 1,500, and none was used to build the bank.</li>
-    <li>The top buttons switch the method: <b>One ticket for all</b> (Can's best ticket everywhere), <b>TicketBank picks</b>, or <b>Fresh noise</b>. The big number on the right is that method's success rate.</li>
-    <li><b>Color by</b> changes what the dots show: success or failure, which ticket was picked, or where TicketBank <b>rescued</b> a start (the best ticket failed, the bank's pick succeeded) or <b>lost</b> one (the reverse).</li>
-    <li>Ringed dots have a recorded replay. Click one to watch it in the small viewer.</li>
-  </ol></div>
-  <div class="bench">
+  <div class="heatwrap"><canvas id="heat2" aria-label="Ticket by start success matrix"></canvas><div class="toast" id="toast" hidden></div></div>
+  <div class="bankgrid">
     <div class="stack" style="min-width:0">
+      <div><div class="eyebrow">Development starts covered</div><div class="big" id="covn" style="color:var(--blue)">91.9%</div>
+        <div class="muted num" id="covsub" style="font-size:.85rem"></div></div>
+      <canvas id="curve2" aria-label="Coverage against bank size"></canvas>
+      <p class="note">The blue curve uses all 64 candidates. Auto-add uses visible rows. Both add the ticket covering the most new scenes. The dashed line shows actual success on 1,500 test starts.</p>
+      <div class="tchips" id="tchips"></div>
+    </div>
+    <div class="stack" style="min-width:0">
+      <canvas id="bmap" aria-label="Development starts by position and ticket coverage"></canvas>
+      <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Covered</span><span><i class="dot" style="background:var(--bad)"></i>Only other tickets succeeded</span><span><i class="dot" style="background:var(--grey)"></i>No ticket succeeded</span></div>
+    </div>
+  </div></section><section><h3>Outcomes by starting position</h3>
+<p class="col">Select a dot to compare outcomes at that starting position. Ringed dots include saved replays. A separate rule using the nearest development scene succeeded on 94.6% of these 1,500 starts.</p>
+<div class="bench">    <div class="stack" style="min-width:0">
       <div class="controls">
         <div class="seg" role="group" aria-label="Policy">
-          <button id="m-B" aria-pressed="false">One ticket for all</button>
-          <button id="m-A" aria-pressed="true">TicketBank picks</button>
+          <button id="m-B" aria-pressed="false">Fixed t34</button>
+          <button id="m-A" aria-pressed="true">TicketBank</button>
           <button id="m-C" aria-pressed="false">Fresh noise</button>
         </div>
         <div class="seg" role="group" aria-label="Color by">
           <button id="c-out" aria-pressed="true">Outcome</button>
-          <button id="c-tix" aria-pressed="false">Chosen ticket</button>
-          <button id="c-diff" aria-pressed="false">Rescued vs lost</button>
+          <button id="c-tix" aria-pressed="false">Ticket choice</button>
+          <button id="c-diff" aria-pressed="false">Wins / losses</button>
         </div>
       </div>
       <canvas id="map" height="420" aria-label="Map of can start positions"></canvas>
@@ -481,516 +916,61 @@ window.addEventListener("load",async function(){
         <div class="muted num" id="rateSub" style="font-size:.85rem"></div>
       </div>
       <div class="detail" id="detail">
-        <div class="vid"><canvas id="mini" width="320" height="240"></canvas><div id="mini3d" class="mini3d" hidden><div class="hud mhud" id="minihud"></div></div><span id="vidcap"></span></div>
-        <div id="dtext" class="muted">Click a dot on the map.</div>
-        <div class="row3" id="dpills"></div>
+        <div class="vid"><canvas id="mini" width="320" height="240"></canvas><div id="mini3d" class="mini3d" hidden><div class="hud mhud" id="minihud"></div></div></div><span id="vidcap" class="muted"></span>
+        
+        <div id="dpills" aria-live="polite"></div><div id="dtext" class="muted"></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="stack">
-  <div class="eyebrow">What is a ticket?</div>
-  <h2>28 numbers, fixed before the episode starts</h2>
-  <p class="col">The policy denoises an action chunk of 4 steps × 7 action numbers (per step: how to move and turn the hand, and whether to close the gripper). A ticket is the starting noise for that chunk, reused at every replan. Each tile shows one ticket's 28 values and its success rate on the 1,000 training starts. The gold tile is Can's best ticket <span class="lid">t34</span>, which is also the floor. Click a tile to see on the map where TicketBank chooses it.</p>
-  <div class="swatches" id="sw"></div>
-</section>
-
-<section class="stack" id="names">
-  <div class="eyebrow">Section 2 · names</div>
-  <h2>The only names you need</h2>
-  <p class="col">This page calls everything by what it <b>does</b>, with one name and one color per thing. Our lab notebook uses short codes instead. You only need those to read the labels inside the replays and grids, so the page shows each code in a small grey tag, like <span class="lid">t34</span>.</p>
-  <div class="scroll"><table class="names">
-    <thead><tr><th>This page says</th><th>What it is</th><th>Code in figures &amp; notes</th></tr></thead>
+  </div></section>
+<details class="faq extra"><summary>Inspect the 64 noise inputs</summary><div class="inside"><section><h3>Noise inputs for the 64 tickets</h3><p class="col">Each tile shows four actions with seven noise values each, the development success rate and the number of test starts assigned to that ticket. Select a ticket to highlight its starts on the map.</p>  <div class="swatches" id="sw"></div></section></div></details><div id="paths" hidden><div><section class="clip"><h3 id="v3title">Can placement with two tickets</h3>
+<p class="col">Compare the solid arm’s choice with the gold arm’s fixed ticket (t34) on a selected test start. Switch to eight tickets to see how the gripper paths diverge on one development start.</p><div class="stage">    <div id="v3" class="v3"><div class="hud" id="hud"></div><div class="v3msg" id="v3msg" hidden>3D view needs WebGL, which this browser has turned off.</div>
+      <div class="cams" role="group" aria-label="Camera"><button id="cam-0">Angled</button><button id="cam-1">Front</button><button id="cam-2">Top</button></div></div>
+    <div class="vbar">
+      <button id="play" class="pbtn" aria-label="Pause">❚❚</button>
+      <input id="scrub" type="range" min="0" max="300" value="0" step="1" aria-label="Time">
+      <span id="clock" class="mono num" style="min-width:5.5ch;text-align:right">0.0 s</span>
+      <div class="seg" role="group" aria-label="Speed"><button id="sp-1" aria-pressed="true">1×</button><button id="sp-2" aria-pressed="false">2×</button></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Scene"><button id="mode-duel" aria-pressed="true">Two tickets</button><button id="mode-fan" aria-pressed="false">Eight tickets</button></div>
+      <div class="seg" role="group" aria-label="Start" id="starts"></div>
+    </div>
+    <p class="muted" id="v3cap" style="font-size:.88rem;max-width:80ch"></p>
+  </div></section></div></div></section><section id="tasks"><h2>Other simulated tasks</h2>
+<p class="col">In simulation, selection helped at all four Franka checkpoints. Transport showed no clear gain, and the LIBERO pilot gain did not hold up.</p>
+<details class="faq extra" id="franka"><summary>Franka · holding a cube</summary><div class="inside">
+<p class="col">At the final step, the cube had to be more than 20 cm above its starting height and less than 1 cm from the gripper’s pinch point. TicketBank gained <b>2.90 to 9.85 percentage points</b> across four checkpoints.</p><h3>Final hold by search</h3><p class="col">Each checkpoint had three searches with 1,000 shared test starts. We refit the rule per search. Averaging searches 2 and 3 gave gains of 3.25, 9.85, 2.90 and 5.40 points for checkpoints 1001–1004. We resampled starts jointly across those two searches.</p>  <div class="scroll"><table id="holds" aria-label="Final hold success by checkpoint and search">
+    <thead><tr><th scope="col">Checkpoint<br> / search</th><th class="r">Fixed (%)</th><th class="r">TicketBank (%)</th><th class="r">Gain (pp)</th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="3">Tickets · a ticket is one fixed set of noise numbers</td></tr>
-      <tr><td><i class="dot" style="background:var(--gold)"></i><b>Best ticket</b></td><td>The single ticket that succeeds most often on practice starts: our strongest Golden Ticket. TicketBank uses it unless another ticket looks clearly better (it is the <b>floor</b>).</td><td>Can: <span class="lid">t34</span><br>Transport: <span class="lid">g16_9</span></td></tr>
-      <tr><td><i class="dot" style="background:var(--blue)"></i><b>TicketBank's pick</b></td><td>The bank ticket the selector chose for one start. The Can bank holds 64 tickets, numbered 00 to 63.</td><td><span class="lid">t00</span> … <span class="lid">t63</span><br><span class="lid">t41</span> = ticket 41</td></tr>
-      <tr><td><i class="dot" style="outline:2px solid var(--gold)"></i><b>Authors' ticket</b></td><td>The ticket the Golden Ticket authors released. It only exists for Franka Policies 2, 3 and 4.</td><td><span class="lid">golden</span></td></tr>
-      <tr><td><i class="dot" style="background:var(--grey)"></i><b>GT-recipe ticket</b></td><td>The best Transport ticket from the Golden Ticket paper's own search recipe, which re-uses the same 20 starts every round. About 59%, vs. 72% for the best ticket.</td><td><span class="lid">g20_17</span></td></tr>
-      <tr class="grp"><td colspan="3">Trained policies · the robot's brain, never retrained by us</td></tr>
-      <tr><td><b>Policy 1, 2, 3, 4</b></td><td>The four Franka cube-lift policies shipped with the Golden Ticket code. Same task and data, different training seed.</td><td><span class="lid">ck1001</span> … <span class="lid">ck1004</span></td></tr>
-      <tr class="grp"><td colspan="3">Tests</td></tr>
-      <tr><td><b>Final Can test</b></td><td>1,500 brand-new Can starts, rules written down before running. Gives the map and the headline numbers.</td><td><span class="lid">Gate 3</span></td></tr>
-      <tr><td><b>Can practice data</b></td><td>64 tickets × 1,000 practice starts, used to build the bank and train the selector. The "Build your own bank" grid.</td><td><span class="lid">E-09</span></td></tr>
-      <tr><td><b>Equal-compute test</b></td><td>Bank vs. single-ticket search with the same episode budget, then confirmed on 3,000 new starts.</td><td><span class="lid">Gate 4</span> <span class="lid">E-32</span> <span class="lid">E-33</span></td></tr>
-      <tr><td><b>Fixed-hammer Transport test</b></td><td>1,000 Transport starts with the hammer's hidden size held fixed.</td><td><span class="lid">E-29</span></td></tr>
-      <tr><td><b>Square test</b></td><td>600 Square starts: every fixed ticket vs. fresh noise.</td><td><span class="lid">E-18</span></td></tr>
-      <tr class="grp"><td colspan="3">Numbers</td></tr>
-      <tr><td><b>pp</b></td><td>percentage points: 92.1% → 96.5% is +4.4 pp.</td><td></td></tr>
-      <tr><td><b>p</b></td><td>the chance of a gap this big if both methods were really equal. Tiny p = not luck.</td><td></td></tr>
-      <tr><td><b>[95.4, 97.3]</b></td><td>a 95% interval: the plausible range for the true success rate.</td><td></td></tr>
-      <tr><td><b>z₀, τ</b></td><td>in the method diagram: z₀ = the best ticket (the floor); τ (tau) = how much better another ticket must look before the selector leaves it.</td><td></td></tr>
-    </tbody></table></div>
-  <details class="faq"><summary>For readers of our lab notes: how the short codes are built</summary>
-  <div class="anat">
-    <div class="acard">
-      <div class="alab" aria-label="t 34"><span class="c1">t</span><span class="c2">34</span></div>
-      <div class="aparts"><div><b class="c1">t</b> = <b>ticket</b>: one fixed set of noise numbers</div><div><b class="c2">34</b> = its row number in the Can bank (00 to 63)</div></div>
-      <div class="tgrid" id="tgrid" role="img" aria-label="The 64 tickets of the Can bank: t00 to t31 are random draws, t32 to t63 were found by search; t34 is the best single ticket; t37, t41 and t42 are the tickets the selector picks most often."></div>
-      <div class="legend"><span><i class="dot" style="background:var(--line)"></i>t00–t31: random draws</span><span><i class="dot" style="background:var(--blue-soft);outline:1px solid var(--blue)"></i>t32–t63: found by search</span><span><i class="dot" style="background:var(--gold)"></i>t34: best single ticket = the floor</span><span><i class="dot" style="outline:2px solid var(--ink)"></i>t41, t37, t42: picked most often</span></div>
-      <p>On the 1,500 test starts the selector picked t41 394 times, t37 183 times and t42 131 times; 26 different tickets were used overall. <b>Numbers restart in every bank:</b> Franka's t05 is a different ticket from Can's t05. On Franka the bank is t00–t30 (random draws) plus "golden", the ticket the Golden Ticket authors released.</p>
-    </div>
-    <div class="acard">
-      <div class="alab" aria-label="g 16 underscore 9"><span class="c1">g16</span><span style="border-color:transparent">_</span><span class="c2">9</span></div>
-      <div class="aparts"><div><b class="c1">g16</b> = <b>generation</b> (search round) 16</div><div><b class="c2">9</b> = candidate number 9 in that round</div></div>
-      <div><div class="eyebrow" style="margin-bottom:4px">Rounds of the search</div><div class="rgrid" id="rgrid" aria-hidden="true"></div></div>
-      <div><div class="eyebrow" style="margin-bottom:4px">25 candidates tried in round 16</div><div class="rgrid" id="cgrid" aria-hidden="true"></div></div>
-      <p>A search works in rounds: it tries 25 candidate tickets, keeps what worked, and tries 25 new ones nearby. <b class="mono">g16_9</b> is our best Transport ticket (72.0% on 1,000 starts), so it is the Transport <b>floor</b>. <b class="mono">g20_17</b> is round 20, candidate 17 of a Golden-Ticket-style search; it reaches about 59% on the same starts.</p>
-    </div>
-    <div class="acard">
-      <div class="alab" aria-label="ck 1002"><span class="c1">ck</span><span class="c2">1002</span></div>
-      <div class="aparts"><div><b class="c1">ck</b> = <b>checkpoint</b>: one saved, trained policy</div><div><b class="c2">1002</b> = the random seed of its training run</div></div>
-      <p>The Golden Ticket code ships four Franka cube-lifting policies, <span class="mono">fm_seed_1001</span> to <span class="mono">fm_seed_1004</span>; we call them ck1001–ck1004. They learned the same task from the same data, yet behave very differently: with fresh noise they succeed 3% to 23% of the time. The authors released a golden ticket for ck1002, ck1003 and ck1004, not for ck1001.</p>
-    </div>
-    <div class="acard">
-      <div class="alab" aria-label="E 29, Gate 3"><span class="c1">E-29</span>&nbsp;<span class="c3">Gate 3</span></div>
-      <div class="aparts"><div><b class="c1">E-</b> = <b>experiment</b> number in our notebook (E-01 … E-33). <b>T-</b> numbers are to-do items.</div><div><b class="c3">Gate</b> = a decision point: the test, the pass mark and the stop rule were written down <b>before</b> running it</div></div>
-      <p><span class="mono">E-09</span> Can bank (64 tickets × 1,000 starts) · <span class="mono">Gate 3</span> the pre-registered Can test (1,500 new starts) · <span class="mono">Gate 4 / E-32</span> bank vs search at equal compute · <span class="mono">E-33</span> its confirmation on 3,000 new starts · <span class="mono">E-18</span> Square, 600 starts · <span class="mono">E-20</span> Square specialists · <span class="mono">E-29</span> Transport with the hammer held fixed (1,000 starts).</p>
-    </div>
-  </div>
-  <p class="muted" style="font-size:.85rem;margin:12px 0">Numbers restart in every bank: Franka's <span class="lid">t05</span> is a different ticket from Can's <span class="lid">t05</span>.</p>
-  </details>
-</section>
-
-<section class="panel" id="gt">
-  <div class="eyebrow">Section 3 · background</div>
-  <h2>What the Golden Ticket paper did, and what it left open</h2>
-  <p class="col">The paper is <i>You've Got a Golden Ticket: Improving Generative Robot Policies With a Single Noise Vector</i> (Patil et al., 2026, arXiv 2603.15757). Its recipe has three steps, and it never changes the policy's weights:</p>
-  <ol class="rules">
-    <li><b>Try many noises</b>Draw candidate tickets and score each one by how often the robot succeeds from a set of starts. They use random search, or CEM (the cross-entropy method: try a batch, keep the best, sample the next batch around them).</li>
-    <li><b>Keep the best one</b>The winner is the <b>golden ticket</b>: one set of numbers.</li>
-    <li><b>Use it everywhere</b>Every episode, from every start, uses that same ticket at every planning step.</li>
-  </ol>
-  <div class="cards">
-    <div class="card"><div class="eyebrow">Tasks improved</div><div class="k">46 of 51</div><p>in the paper's latest version, across four test suites: Franka cube picking, robomimic, LIBERO (a vision-and-language robot model, SmolVLA) and DexMimicGen.</p></div>
-    <div class="card"><div class="eyebrow">Franka cube picking</div><div class="k">38.5% → 96%</div><p>base policy vs. their best tickets, on the paper's own success score (more on scores in <a href="#franka">section 6</a>).</p></div>
-    <div class="card"><div class="eyebrow">robomimic Square</div><div class="k">52.2% → 42.6%</div><p>Their ticket did <b>worse</b> than fresh noise here. We found the same (section "Where it does not help").</p></div>
-  </div>
-  <h3 style="margin-top:.6rem">The open question</h3>
-  <p class="col">One ticket has to serve every start. On Can, even Can's best ticket fails on 81 of 1,000 practice starts, and for 78 of those, some <b>other</b> tested ticket succeeds. A Golden Ticket can never collect that, because it never switches. TicketBank asks: <b>can we pick the right ticket for each start, before the robot moves, and still keep what makes a ticket good</b>: fixed, tested in advance, and exactly repeatable?</p>
-  <p class="col muted" style="font-size:.88rem">What we reuse from them: their code and trained policies, the same deterministic sampler (DDIM, 8 steps, η = 0), and, as a cross-check, their own evaluation code.</p>
-</section>
-
-<section class="stack" id="tasks">
-  <div class="eyebrow">Section 4 · test tracks</div>
-  <h2>Why Franka and robomimic?</h2>
-  <p class="col">We test where the Golden Ticket paper tested, with the same trained policies, so that "beats the Golden Ticket" means the same thing for both. <b>robomimic</b> is a widely used benchmark of simulated robot tasks (Mandlekar et al., 2021); the Golden Ticket paper uses its public diffusion policies (from DPPO). <b>Franka</b> is the first and smallest testbed in the Golden Ticket code. Each card says what the robot must do, what a ticket is there, and the result.</p>
-  <div class="tcards">
-    <div class="tcard"><div class="eyebrow">Franka · cube lift</div><h3>Lift a cube and hold it</h3>
-      <dl><dt>Robot</dt><dd>one simulated Franka Panda arm</dd><dt>Why</dt><dd>ships 4 trained policies and the authors' own golden tickets, so we can test against them directly; cheap enough for 500 test starts per policy</dd><dt>Policy</dt><dd>flow matching, sees numbers (no camera)</dd><dt>Ticket</dt><dd>32 numbers (8 steps × 4)</dd><dt>Start</dt><dd>where the cube is placed</dd></dl>
-      <span class="badge win">Wins on 2 of 4 policies, ties on 2</span></div>
-    <div class="tcard"><div class="eyebrow">robomimic · Can</div><h3>Put the can in the right bin</h3>
-      <dl><dt>Robot</dt><dd>one arm, pick and place, up to 300 steps</dd><dt>Why</dt><dd>a Golden Ticket task, and a clean one: the same start and ticket always give exactly the same episode</dd><dt>Policy</dt><dd>diffusion (DPPO), DDIM 8 steps</dd><dt>Ticket</dt><dd>28 numbers (4 steps × 7)</dd><dt>Start</dt><dd>can position and rotation, robot joints</dd></dl>
-      <span class="badge win">Win: 92.1% → 96.5%</span></div>
-    <div class="tcard"><div class="eyebrow">robomimic · Square</div><h3>Fit a square nut onto a peg</h3>
-      <dl><dt>Robot</dt><dd>one arm, needs precise alignment</dd><dt>Why</dt><dd>a Golden Ticket task where their own ticket lost to fresh noise</dd><dt>Policy</dt><dd>diffusion (DPPO)</dd><dt>Start</dt><dd>where the nut is and which way it faces</dd></dl>
-      <span class="badge no">No: fresh noise 50.7% beats every fixed ticket (best 18.0%)</span></div>
-    <div class="tcard"><div class="eyebrow">robomimic · Transport</div><h3>Two arms pass a hammer</h3>
-      <dl><dt>Robot</dt><dd>two arms move a hammer from one box to another, up to 800 steps; the hardest task</dd><dt>Why</dt><dd>a Golden Ticket task with long episodes, where small differences add up</dd><dt>Policy</dt><dd>diffusion (DPPO)</dd><dt>Ticket</dt><dd>112 numbers (8 steps × 14, two arms)</dd><dt>Start</dt><dd>object poses, including the hammer</dd></dl>
-      <span class="badge tie">Tie: TicketBank keeps the best ticket (72.0%)</span></div>
-    <div class="tcard"><div class="eyebrow">Next · LIBERO</div><h3>A robot that follows instructions</h3>
-      <dl><dt>Robot</dt><dd>one arm, many household tasks given in words, seen through cameras</dd><dt>Why</dt><dd>the Golden Ticket paper's vision-language test (SmolVLA)</dd><dt>Status</dt><dd>experiment plan written; not run yet</dd></dl>
-      <span class="badge next">Planned</span></div>
-  </div>
-</section>
-
-<section class="panel" id="compare">
-  <div class="eyebrow">Section 5 · the comparison</div>
-  <h2>How we compare TicketBank with the Golden Ticket</h2>
-  <p class="col">Every result on this page puts methods side by side on the same starts. These are the opponents, from weakest to strongest:</p>
-  <div class="lanes">
-    <div class="lane"><div class="eyebrow">Fresh noise</div><p>The policy used normally: new random noise every time. Shows how much any ticket helps at all.</p></div>
-    <div class="lane gt"><div class="eyebrow gold">The authors' golden ticket</div><p>The exact ticket the Golden Ticket authors released. It exists only for Franka Policies 2, 3 and 4, so that is the only place it appears.</p></div>
-    <div class="lane gt"><div class="eyebrow gold">Best single ticket (the real opponent)</div><p>The best ticket a Golden-Ticket-style search found on the same data as the bank: Can's best ticket and Transport's best ticket. This is the Golden Ticket rebuilt as strong as we could make it, and it is also TicketBank's floor. <b>When this page says "beat the Golden Ticket", it means beating this.</b></p></div>
-  </div>
-  <p class="col">We first made that opponent stronger. The Golden Ticket search scores candidates on the same 20 starts every round, and it overfits them. Scoring on <b>new starts every round</b> found better single tickets at the same cost: 90.5% vs. 79.1% on Can and 65.9% vs. 57.8% on Transport. TicketBank then had to beat the stronger ticket.</p>
-  <h3 style="margin-top:.4rem">Six rules that keep the comparison fair</h3>
-  <ol class="rules">
-    <li><b>Same starts</b>Every method runs on exactly the same test starts, so the comparison is start by start ("paired").</li>
-    <li><b>Never-seen starts</b>Test starts come from registered seeds that were never used to search, build the bank or train the selector.</li>
-    <li><b>Same compute</b>Every simulator episode is counted. Equal-compute tests give each method the same budget, about 9,600 episodes on Can.</li>
-    <li><b>Written down first</b>The test, the pass mark and the stop rule are frozen before running ("pre-registered"), and each test gets one look.</li>
-    <li><b>The floor rule</b>TicketBank only leaves the best single ticket when the practice data predict a gain. Otherwise it simply is the Golden Ticket.</li>
-    <li><b>Exact repeats</b>Re-running the same start with the same ticket must give the same result. We checked this on Can, Franka and Transport before trusting their numbers.</li>
-  </ol>
-  <div class="honest"><b>Comparing with the numbers printed in the Golden Ticket paper.</b> Our Transport success rates (about 60–72%) are far above the paper's table (10.7% → 18.8%). We do <b>not</b> count that as a win: the checkpoint version or evaluation details may differ, and that is unresolved. When we scored our Transport tickets with the authors' own evaluation code, they got 62.7% and 69.3%, and the two evaluators agreed on 96–98% of episodes. Only head-to-head results on the same starts are claims.</div>
-</section>
-
-<section class="panel" id="method">
-  <div class="eyebrow">Method · four steps</div>
-  <h2>From one Golden Ticket to a bank of them</h2>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <button class="act" id="f2play">▶ Walk through</button>
-    <div class="seg" role="group" aria-label="Step" id="f2steps"><button data-s="0" aria-pressed="true">All</button><button data-s="1" aria-pressed="false">1 Search</button><button data-s="2" aria-pressed="false">2 Bank</button><button data-s="3" aria-pressed="false">3 Select</button><button data-s="4" aria-pressed="false">4 Roll out</button></div>
-  </div>
-  <div class="scroll f2wrap"><svg id="f2" class="f2" viewBox="0 0 1000 330" role="img" aria-label="TicketBank in four steps: a Golden-Ticket-style search scores candidate tickets; every validated finalist is kept in a bank with its success table; before each episode a selector reads the start state and picks one ticket, falling back to the best single ticket; the chosen ticket is reused at every chunk." style="width:100%;height:auto;display:block">
-<defs>
-<marker id="f2a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2inkf"/></marker>
-<marker id="f2a-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2goldf"/></marker>
-<marker id="f2a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f2bluef"/></marker>
-</defs>
-<g class="f2st" id="f2s1">
-<rect x="16" y="8" width="220" height="314" rx="12" class="f2box"/>
-<text x="30" y="34" class="f2t" font-weight="600">1 · SEARCH</text>
-<text x="30" y="52" class="f2m">Golden-Ticket-style CEM</text>
-<circle cx="48" cy="80" r="6.5" class="f2dot"/>
-<circle cx="71" cy="80" r="6.5" class="f2dot"/>
-<circle cx="94" cy="80" r="6.5" class="f2dot"/>
-<circle cx="117" cy="80" r="6.5" class="f2dot"/>
-<circle cx="140" cy="80" r="6.5" class="f2dot"/>
-<circle cx="163" cy="80" r="6.5" class="f2goldf"/>
-<circle cx="186" cy="80" r="6.5" class="f2dot"/>
-<circle cx="209" cy="80" r="6.5" class="f2dot"/>
-<circle cx="48" cy="99" r="6.5" class="f2dot"/>
-<circle cx="71" cy="99" r="6.5" class="f2dot"/>
-<circle cx="94" cy="99" r="6.5" class="f2dot"/>
-<circle cx="117" cy="99" r="6.5" class="f2dot"/>
-<circle cx="140" cy="99" r="6.5" class="f2dot"/>
-<circle cx="163" cy="99" r="6.5" class="f2dot"/>
-<circle cx="186" cy="99" r="6.5" class="f2dot"/>
-<circle cx="209" cy="99" r="6.5" class="f2dot"/>
-<circle cx="48" cy="118" r="6.5" class="f2dot"/>
-<circle cx="71" cy="118" r="6.5" class="f2dot"/>
-<circle cx="94" cy="118" r="6.5" class="f2dot"/>
-<circle cx="117" cy="118" r="6.5" class="f2dot"/>
-<circle cx="140" cy="118" r="6.5" class="f2dot"/>
-<circle cx="163" cy="118" r="6.5" class="f2dot"/>
-<circle cx="186" cy="118" r="6.5" class="f2dot"/>
-<circle cx="209" cy="118" r="6.5" class="f2dot"/>
-<text x="30" y="145" class="f2s">24 candidates per round,</text>
-<text x="30" y="161" class="f2s">each scored on 20 fresh starts</text>
-<line x1="126" y1="170" x2="126" y2="194" class="f2ln" marker-end="url(#f2a-ink)"/>
-<text x="136" y="187" class="f2m">× 16 rounds</text>
-<rect x="44" y="202" width="24" height="16" rx="3" class="f2goldf"/>
-<rect x="75" y="202" width="24" height="16" rx="3" class="f2tile"/>
-<rect x="106" y="202" width="24" height="16" rx="3" class="f2tile"/>
-<rect x="137" y="202" width="24" height="16" rx="3" class="f2tile"/>
-<rect x="168" y="202" width="24" height="16" rx="3" class="f2tile"/>
-<rect x="199" y="202" width="24" height="16" rx="3" class="f2tile"/>
-<text x="30" y="238" class="f2s">6 finalists, each run on</text>
-<text x="30" y="254" class="f2s">320 development starts</text>
-<rect x="30" y="272" width="10" height="10" rx="2" class="f2goldf"/>
-<text x="46" y="281" class="f2s">a single-ticket search</text>
-<text x="46" y="297" class="f2s">deploys only the best one</text>
-</g>
-<g class="f2st" id="f2s2">
-<rect x="262" y="8" width="220" height="314" rx="12" class="f2box"/>
-<text x="276" y="34" class="f2t" font-weight="600">2 · BANK</text>
-<text x="276" y="52" class="f2m">keep every tested finalist</text>
-<rect x="276" y="74" width="24" height="16" rx="3" class="f2goldf"/>
-<text x="306" y="86" class="f2m">z₀</text>
-<rect x="328.0" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="335.4" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="342.8" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="350.2" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="357.6" y="75" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="365.0" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="372.4" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="379.8" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="387.2" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="394.6" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="402.0" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="409.4" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="416.8" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="424.2" y="75" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="431.6" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="439.0" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="446.4" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="453.8" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="461.2" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="468.6" y="75" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="276" y="101" width="24" height="16" rx="3" class="f2tile"/>
-<text x="306" y="113" class="f2m">z₁</text>
-<rect x="328.0" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="335.4" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="342.8" y="102" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="350.2" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="357.6" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="365.0" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="372.4" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="379.8" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="387.2" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="394.6" y="102" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="402.0" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="409.4" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="416.8" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="424.2" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="431.6" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="439.0" y="102" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="446.4" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="453.8" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="461.2" y="102" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="468.6" y="102" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="276" y="128" width="24" height="16" rx="3" class="f2tile"/>
-<text x="306" y="140" class="f2m">z₂</text>
-<rect x="328.0" y="129" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="335.4" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="342.8" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="350.2" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="357.6" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="365.0" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="372.4" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="379.8" y="129" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="387.2" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="394.6" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="402.0" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="409.4" y="129" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="416.8" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="424.2" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="431.6" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="439.0" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="446.4" y="129" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="453.8" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="461.2" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="468.6" y="129" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="276" y="155" width="24" height="16" rx="3" class="f2tile"/>
-<text x="306" y="167" class="f2m">z₃</text>
-<rect x="328.0" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="335.4" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="342.8" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="350.2" y="156" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="357.6" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="365.0" y="156" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="372.4" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="379.8" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="387.2" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="394.6" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="402.0" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="409.4" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="416.8" y="156" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="424.2" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="431.6" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="439.0" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="446.4" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="453.8" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="461.2" y="156" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="468.6" y="156" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="276" y="182" width="24" height="16" rx="3" class="f2tile"/>
-<text x="306" y="194" class="f2m">z₄</text>
-<rect x="328.0" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="335.4" y="183" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="342.8" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="350.2" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="357.6" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="365.0" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="372.4" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="379.8" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="387.2" y="183" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="394.6" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="402.0" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="409.4" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="416.8" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="424.2" y="183" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="431.6" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="439.0" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="446.4" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="453.8" y="183" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="461.2" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="468.6" y="183" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="276" y="209" width="24" height="16" rx="3" class="f2tile"/>
-<text x="306" y="221" class="f2m">z₅</text>
-<rect x="328.0" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="335.4" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="342.8" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="350.2" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="357.6" y="210" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="365.0" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="372.4" y="210" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="379.8" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="387.2" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="394.6" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="402.0" y="210" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="409.4" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="416.8" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="424.2" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="431.6" y="210" width="5.4" height="14" rx="1" class="f2no"/>
-<rect x="439.0" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="446.4" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="453.8" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="461.2" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<rect x="468.6" y="210" width="5.4" height="14" rx="1" class="f2ok"/>
-<text x="276" y="254" class="f2s">D[k, j] = 1 if ticket k solved</text>
-<text x="276" y="270" class="f2s">development start j</text>
-<rect x="276" y="284" width="10" height="10" rx="2" class="f2goldf"/>
-<text x="292" y="293" class="f2s">z₀ = best single ticket = the floor</text>
-<text x="276" y="312" class="f2m">0 extra episodes</text>
-</g>
-<g class="f2st" id="f2s3">
-<rect x="508" y="8" width="240" height="314" rx="12" class="f2box"/>
-<text x="522" y="34" class="f2t" font-weight="600">3 · SELECT</text>
-<text x="522" y="52" class="f2m">once, before the robot moves</text>
-<rect x="522" y="66" width="212" height="44" rx="8" class="f2tile"/>
-<text x="534" y="84" class="f2s" font-weight="600">start state x (at reset)</text>
-<text x="534" y="101" class="f2m">can x, y, yaw · robot joints</text>
-<line x1="628" y1="110" x2="628" y2="128" class="f2ln" marker-end="url(#f2a-ink)"/>
-<text x="522" y="144" class="f2m">predicted success p_k(x), example start</text>
-<text x="522" y="164" class="f2m">z₀</text>
-<rect x="546" y="154" width="98.6" height="10" rx="2" class="f2goldf f2grow"/>
-<text x="522" y="179" class="f2m">z₁</text>
-<rect x="546" y="169" width="69.7" height="10" rx="2" class="f2bar f2grow"/>
-<text x="522" y="194" class="f2m">z₂</text>
-<rect x="546" y="184" width="146.2" height="10" rx="2" class="f2bluef f2grow"/>
-<text x="522" y="209" class="f2m">z₃</text>
-<rect x="546" y="199" width="88.4" height="10" rx="2" class="f2bar f2grow"/>
-<text x="522" y="224" class="f2m">z₄</text>
-<rect x="546" y="214" width="56.1" height="10" rx="2" class="f2bar f2grow"/>
-<text x="522" y="239" class="f2m">z₅</text>
-<rect x="546" y="229" width="103.7" height="10" rx="2" class="f2bar f2grow"/>
-<text x="522" y="262" class="f2s" font-weight="600">best − p₀ > τ ?</text>
-<path d="M620,258 H758 V158 H776" fill="none" class="f2blue" marker-end="url(#f2a-blue)"/>
-<text x="628" y="252" class="f2s">yes: run the best ticket</text>
-<path d="M620,268 H766 V170 H776" fill="none" class="f2gold" stroke-dasharray="5 4" marker-end="url(#f2a-gold)"/>
-<text x="628" y="286" class="f2s">no: run z₀ (floor)</text>
-</g>
-<g class="f2st" id="f2s4">
-<rect x="774" y="8" width="210" height="314" rx="12" class="f2box"/>
-<text x="788" y="34" class="f2t" font-weight="600">4 · ROLL OUT</text>
-<text x="788" y="52" class="f2m">DDIM, 8 steps, η = 0</text>
-<rect x="802" y="66" width="148" height="40" rx="8" class="f2tile"/>
-<text x="876.0" y="83" class="f2s" text-anchor="middle" font-weight="600">observation</text>
-<text x="876.0" y="99" class="f2m" text-anchor="middle">at chunk t</text>
-<rect x="802" y="136" width="148" height="52" rx="8" class="f2tile"/>
-<text x="876.0" y="153" class="f2s" text-anchor="middle" font-weight="600">policy denoises z</text>
-<text x="876.0" y="169" class="f2m" text-anchor="middle">into 4 actions</text>
-<rect x="802" y="218" width="148" height="40" rx="8" class="f2tile"/>
-<text x="876.0" y="235" class="f2s" text-anchor="middle" font-weight="600">robot executes</text>
-<text x="876.0" y="251" class="f2m" text-anchor="middle">the 4 actions</text>
-<line x1="876.0" y1="106" x2="876.0" y2="134" class="f2ln" marker-end="url(#f2a-ink)"/>
-<line x1="876.0" y1="188" x2="876.0" y2="216" class="f2ln" marker-end="url(#f2a-ink)"/>
-<path d="M950,238 H962 V86 H952" class="f2ln" fill="none" marker-end="url(#f2a-ink)"/>
-<text x="972" y="162" class="f2m" text-anchor="middle" transform="rotate(90 972 162)">next chunk</text>
-<rect x="778" y="154" width="20" height="20" rx="4" class="f2bluef"/>
-<text x="788" y="168" class="f2zi" text-anchor="middle" font-weight="700">z</text>
-<text x="802" y="286" class="f2s">the same z at every chunk:</text>
-<text x="802" y="302" class="f2s">(start, ticket) → same episode</text>
-</g>
-<line x1="237" y1="160" x2="261" y2="160" class="f2ln" marker-end="url(#f2a-ink)"/>
-<line x1="483" y1="160" x2="507" y2="160" class="f2ln" marker-end="url(#f2a-ink)"/>
-</svg></div>
-  <p class="swipe">Swipe sideways to see all four steps.</p>
-  <p class="col" id="f2cap" aria-live="polite" style="margin:0"></p>
-</section>
-
-<section class="panel" id="bank">
-  <div class="eyebrow">Interactive · real outcomes of 64 tickets on 1,000 training starts</div>
-  <h2>Build your own bank</h2>
-  <p class="col">Each row is a ticket and each column is a start. A filled cell means that ticket placed the can from that start. Your bank begins with Can's best ticket (row t34), which covers 91.9% of starts. Click any row to add that ticket and watch the starts it rescues light up. Or press play and let a greedy search build the bank one ticket at a time.</p>
-  <div class="howto"><b class="h">How to read the grid</b><ol>
-    <li><b>Rows</b> = tickets, labelled t32–t63 (the searched ones; add the 32 random draws with the button). <b>Columns</b> = 1,000 practice starts.</li>
-    <li>A <b>filled cell</b> = that ticket succeeded from that start. An empty cell = it failed.</li>
-    <li>The big blue number counts starts where <b>at least one</b> ticket in your bank succeeds. Starts on the right of the grid (sorted easy → hard) are the ones only a few tickets can solve.</li>
-    <li>The table map on the right shows the same starts by where the can was: blue = your bank covers it, red = not yet but some ticket could, grey = no ticket solves it.</li>
-  </ol></div>
-  <div class="controls">
-    <button class="act" id="bplay">▶ Let greedy build it</button>
-    <button class="act ghost" id="breset">Reset to best ticket</button>
-    <div class="seg" role="group" aria-label="Sort columns"><button id="bs-diff" aria-pressed="true">Sort: easy → hard</button><button id="bs-pos" aria-pressed="false">Sort: across the table</button></div>
-    <div class="seg" role="group" aria-label="Rows"><button id="br-32" aria-pressed="true">Searched tickets</button><button id="br-64" aria-pressed="false">+ 32 random draws</button></div>
-  </div>
-  <div class="heatwrap"><canvas id="heat2" aria-label="Ticket by start success matrix"></canvas><div class="toast" id="toast" hidden></div></div>
-  <div class="bankgrid">
-    <div class="stack" style="min-width:0">
-      <div><div class="eyebrow">Starts your bank covers</div><div class="big" id="covn" style="color:var(--blue)">91.9%</div>
-        <div class="muted num" id="covsub" style="font-size:.85rem"></div></div>
-      <div class="tchips" id="tchips"></div>
-      <canvas id="curve2" aria-label="Coverage against bank size"></canvas>
-    </div>
-    <div class="stack" style="min-width:0">
-      <canvas id="bmap" aria-label="Training starts on the table, covered or not"></canvas>
-      <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>covered by your bank</span><span><i class="dot" style="background:var(--bad)"></i>not covered, but some ticket can do it</span><span><i class="dot" style="background:var(--grey)"></i>no ticket solves it</span></div>
-    </div>
-  </div>
-  <p class="muted" style="font-size:.85rem">Coverage counts a start as solved when any ticket in your bank solves it. That assumes a perfect chooser, so it is an upper bound. The frozen selector, choosing from the full bank, actually reached 96.5% on 1,500 new starts (dashed line).</p>
-</section>
-
-<section class="stack">
-  <div class="eyebrow">Main result · Can · 1,500 fresh starts, same starts for every arm</div>
-  <div class="scroll"><table id="tbl"></table></div>
-  <p class="muted" style="font-size:.85rem">TicketBank vs one ticket: 95 starts rescued and 29 lost (exact McNemar test, one-sided as pre-registered: p = 1.1 × 10⁻⁹). Intervals are 95% Wilson.</p>
-</section>
-
-<section class="panel">
-  <div class="eyebrow">Equal compute · Can · 3 seeds × 1,000 new starts each</div>
-  <h2>The search already pays for the bank</h2>
-  <p class="col">Each arm starts from random noise with the same budget of about 9,600 simulator episodes. A single-ticket search keeps only its best ticket. TicketBank keeps the six finalists that search already tested, and picks one per start. That costs zero extra episodes.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Method (same episodes)</th><th class="r">Seed 0</th><th class="r">Seed 1</th><th class="r">Seed 2</th><th class="r">Pooled</th></tr></thead>
+      <tr><th scope="row">1001 / 1</th><td class="r">86.5</td><td class="r blue">88.8</td><td class="r" style="color:var(--ok)">+2.3</td></tr>
+      <tr><th scope="row">1001 / 2</th><td class="r">88.3</td><td class="r blue">90.8</td><td class="r" style="color:var(--ok)">+2.5</td></tr>
+      <tr><th scope="row">1001 / 3</th><td class="r">85.0</td><td class="r blue">89.0</td><td class="r" style="color:var(--ok)">+4.0</td></tr>
+      <tr><th scope="row">1002 / 1</th><td class="r">66.9</td><td class="r blue">79.6</td><td class="r" style="color:var(--ok)">+12.7</td></tr>
+      <tr><th scope="row">1002 / 2</th><td class="r">67.2</td><td class="r blue">76.9</td><td class="r" style="color:var(--ok)">+9.7</td></tr>
+      <tr><th scope="row">1002 / 3</th><td class="r">58.2</td><td class="r blue">68.2</td><td class="r" style="color:var(--ok)">+10.0</td></tr>
+      <tr><th scope="row">1003 / 1</th><td class="r">83.5</td><td class="r blue">84.9</td><td class="r" style="color:var(--ok)">+1.4</td></tr>
+      <tr><th scope="row">1003 / 2</th><td class="r">77.2</td><td class="r blue">81.2</td><td class="r" style="color:var(--ok)">+4.0</td></tr>
+      <tr><th scope="row">1003 / 3</th><td class="r">84.8</td><td class="r blue">86.6</td><td class="r" style="color:var(--ok)">+1.8</td></tr>
+      <tr><th scope="row">1004 / 1</th><td class="r">87.6</td><td class="r blue">90.4</td><td class="r" style="color:var(--ok)">+2.8</td></tr>
+      <tr><th scope="row">1004 / 2</th><td class="r">86.8</td><td class="r blue">88.5</td><td class="r" style="color:var(--ok)">+1.7</td></tr>
+      <tr><th scope="row">1004 / 3</th><td class="r">81.3</td><td class="r blue">90.4</td><td class="r" style="color:var(--ok)">+9.1</td></tr>
+    </tbody></table></div><h3>Earlier test · 500 starts per policy</h3><p class="col">This separate test used 32 tickets and 100 development starts. A robot could reach the reward threshold and still drop the cube. Compare the final hold with the looser reward score.</p><p class="swipe">Swipe across the next two tables for all columns.</p>  <div class="scroll"><table>
+    <thead><tr><th>Policy</th><th class="r">Fresh noise</th><th class="r">Authors' golden ticket</th><th>Best single ticket</th><th>TicketBank</th><th>Change</th></tr></thead>
     <tbody>
-      <tr><td>TicketBank: finalists of the same search, picked per start</td><td class="r">91.0%</td><td class="r">92.0%</td><td class="r">92.4%</td><td class="r"><b class="blue">91.8%</b></td></tr>
-      <tr><td>Single-ticket search (new starts every round)</td><td class="r">88.3%</td><td class="r">89.7%</td><td class="r">90.4%</td><td class="r"><b class="gold">89.5%</b></td></tr>
-      <tr><td>Search for specialist tickets instead</td><td class="r">81.2%</td><td class="r">68.1%</td><td class="r">85.9%</td><td class="r">78.4%</td></tr>
-    </tbody></table></div>
-  <p class="muted" style="font-size:.85rem">TicketBank vs single ticket: +2.3 pp, 83 starts rescued and 13 lost, two-sided exact McNemar p = 1.2 × 10⁻¹³; it wins on every seed. Searching for specialists was our pre-registered main bet, and it lost (−11.1 pp). Specialists are strong only in narrow regions, so every wrong pick costs more than the specialists gain.</p>
-  <h3 style="margin-top:1.6rem">Confirmed on 3,000 brand-new starts, and on a Golden-Ticket-style search</h3>
-  <p class="col">We then froze those exact tickets and selectors and pre-registered one question: does the bank still win on starts nobody has seen? We also ran a second search the way Golden-Ticket search works, re-scoring the same 20 starts every round, and harvested its finalists the same way.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Search (9,600 episodes each)</th><th class="r">Best single ticket</th><th class="r">TicketBank (its 6 finalists)</th><th class="r">Gain, free</th></tr></thead>
-    <tbody>
-      <tr><td>New starts every round (ours)</td><td class="r"><b class="gold">90.5%</b></td><td class="r"><b class="blue">92.4%</b></td><td class="r">+1.9 pp</td></tr>
-      <tr><td>Same 20 starts every round (Golden-Ticket style)</td><td class="r"><b class="gold">79.1%</b></td><td class="r"><b class="blue">82.8%</b></td><td class="r">+3.7 pp</td></tr>
-    </tbody></table></div>
-  <p class="muted" style="font-size:.85rem">Pre-registered primary: +1.9 pp, 78 starts rescued and 21 lost, one-sided exact McNemar p = 3.4 × 10⁻⁹, positive on every seed. Harvesting the Golden-Ticket-style search: +3.7 pp (149 vs 39, Holm-corrected p = 2.4 × 10⁻¹⁶). That search is our re-implementation of the idea, not the original code. It overfits its 20 starts: it scores 85–90% on them, but its ticket succeeds on only 79% of new starts.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:.6rem">
-    <div class="eyebrow">Success vs compute · hover the curves</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="f5play">▶ Replay both searches</button><button class="act ghost" id="f5seeds" aria-pressed="false">Show each seed</button></div>
-  </div>
-  <div class="howto"><b class="h">How to read the chart</b><ol>
-    <li><b>Left to right</b> = simulator episodes spent building tickets (the cost). <b>Up</b> = success rate.</li>
-    <li>The <b class="gold">solid gold</b> curve is our search, scored on new starts each round (an honest estimate). The <b class="gold">dashed gold</b> curve is the Golden-Ticket-style search scored on its own 20 starts, which flatters it.</li>
-    <li>The marks at the far right are the final test on 3,000 new starts: gold = the single ticket each search kept, <b class="blue">blue</b> = TicketBank built from that same search's finalists, for free.</li>
-  </ol></div>
-  <div class="scroll f5wrap"><svg id="f5" viewBox="0 0 720 330" role="img" aria-label="Success versus construction episodes for the two searches, with test results on new starts" style="width:100%;height:auto;display:block;touch-action:pan-x pan-y"></svg></div>
-  <p class="swipe">Swipe sideways to see the whole chart.</p>
-  <div class="legend">
-    <span><i class="dot" style="background:var(--gold)"></i>new-start search: its current ticket on 20 new starts each round</span>
-    <span><i class="dot" style="background:transparent;border:2px dashed var(--gold)"></i>Golden-Ticket-style search: on its own 20 starts (in-sample, optimistic)</span>
-    <span><i class="dot" style="background:var(--blue)"></i>TicketBank (6 finalists, free)</span>
-  </div>
-  <p class="muted" style="font-size:.85rem">Right side: the pre-registered test on 3,000 new starts. Circles = new-start search, squares = Golden-Ticket-style search; bars are 95% Wilson intervals. The dashed curve's last point (88%) against its square (79%) is the overfitting.</p>
-</section>
-
-<section class="panel" id="franka">
-  <div class="eyebrow">Section 6 · Franka cube lift · 500 new starts per policy · pre-registered</div>
-  <h2>On two of four Franka policies, the bank adds 20+ points</h2>
-  <p class="col">For each of the four trained policies (Policy 1 to 4) we scored 32 tickets on 100 practice starts, built a bank keyed on <b>where the cube starts</b>, froze everything, and tested once on 500 new starts. Success here means the cube is <b>still lifted and in the gripper at the end</b> of the 300-step episode.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Policy</th><th class="r">Fresh noise</th><th class="r">Authors' golden ticket</th><th>Best single ticket</th><th>TicketBank</th><th>Verdict</th></tr></thead>
-    <tbody>
-      <tr><td>Policy 1 <span class="lid">ck1001</span></td><td class="r">3.4%</td><td class="r muted">none released</td><td><span class="num">60.8%</span><div class="bar"><i style="width:60.8%;background:var(--gold)"></i></div></td><td><span class="num">62.4%</span><div class="bar"><i style="width:62.4%;background:var(--blue)"></i></div></td><td><span class="badge tie">tie</span></td></tr>
+      <tr><td>Policy 1 <span class="lid">ck1001</span></td><td class="r">3.4%</td><td class="r muted">none released</td><td><span class="num">60.8%</span><div class="bar"><i style="width:60.8%;background:var(--gold)"></i></div></td><td><span class="num">62.4%</span><div class="bar"><i style="width:62.4%;background:var(--blue)"></i></div></td><td><span class="badge tie">+1.6 pp</span></td></tr>
       <tr><td>Policy 2 <span class="lid">ck1002</span></td><td class="r">8.6%</td><td class="r">4.0%</td><td><span class="num">43.2%</span><div class="bar"><i style="width:43.2%;background:var(--gold)"></i></div></td><td><b class="num blue">69.0%</b><div class="bar"><i style="width:69%;background:var(--blue)"></i></div></td><td><span class="badge win">+25.8 pp</span></td></tr>
-      <tr><td>Policy 3 <span class="lid">ck1003</span></td><td class="r">9.8%</td><td class="r">85.2%</td><td><span class="num">85.2%</span><div class="bar"><i style="width:85.2%;background:var(--gold)"></i></div></td><td><span class="num">85.6%</span><div class="bar"><i style="width:85.6%;background:var(--blue)"></i></div></td><td><span class="badge tie">tie</span></td></tr>
+      <tr><td>Policy 3 <span class="lid">ck1003</span></td><td class="r">9.8%</td><td class="r">85.2%</td><td><span class="num">85.2%</span><div class="bar"><i style="width:85.2%;background:var(--gold)"></i></div></td><td><span class="num">85.6%</span><div class="bar"><i style="width:85.6%;background:var(--blue)"></i></div></td><td><span class="badge tie">+0.4 pp</span></td></tr>
       <tr><td>Policy 4 <span class="lid">ck1004</span></td><td class="r">22.8%</td><td class="r">34.4%</td><td><span class="num">46.8%</span><div class="bar"><i style="width:46.8%;background:var(--gold)"></i></div></td><td><b class="num blue">67.6%</b><div class="bar"><i style="width:67.6%;background:var(--blue)"></i></div></td><td><span class="badge win">+20.8 pp</span></td></tr>
-    </tbody></table></div>
-  <p class="muted" style="font-size:.85rem">Wins: 144 starts rescued vs. 15 lost on Policy 2, 120 vs. 16 on Policy 4 (exact McNemar, Holm-corrected over the 4 policies: p = 5 × 10⁻²⁷ and 2 × 10⁻²⁰). Control: the same bank with its practice outcomes shuffled between starts falls to 31.6% and 42.4%, so the gain comes from reading the start, not from having more tickets.</p>
-  <div class="honest"><b>Which success score? This changes the comparison with the authors' tickets.</b> The Golden Ticket code counts an episode as a success when its total reward reaches 100. That score can be met even if the cube is not held at the end. On that looser score the authors' tickets are already near perfect, and TicketBank does <b>not</b> beat them:
-    <div class="scroll" style="margin-top:8px"><table style="min-width:420px">
+    </tbody></table></div><div class="compact">    <div class="scroll" style="margin-top:8px"><table style="min-width:420px">
       <thead><tr><th>Looser score (reward ≥ 100)</th><th class="r">Policy 1</th><th class="r">Policy 2</th><th class="r">Policy 3</th><th class="r">Policy 4</th></tr></thead>
       <tbody><tr><td>Authors' golden ticket</td><td class="r muted">none</td><td class="r">95.8%</td><td class="r">96.0%</td><td class="r">98.8%</td></tr>
       <tr><td>Best single ticket (strict-score search)</td><td class="r">99.4%</td><td class="r">74.4%</td><td class="r">96.0%</td><td class="r">76.2%</td></tr>
-      <tr><td>TicketBank</td><td class="r">95.8%</td><td class="r">95.8%</td><td class="r">96.2%</td><td class="r">95.0%</td></tr></tbody></table></div>
-    We chose the strict score before testing, because it is what the policies were trained to do: every training demonstration ends holding the cube up. Our tickets were searched for the strict score and the authors' tickets for theirs. So the fair Franka comparison is TicketBank against the best single ticket <b>under the same score</b> (the main table), not against the authors' ticket.</div>
-</section>
-
-<section class="stack">
-  <div class="eyebrow">Where it does not help, and why</div>
-  <h2>Choosing per start requires starts that predict the outcome</h2>
-  <div class="cards">
-    <div class="card"><div class="eyebrow">Transport</div><div class="k">24%</div><p>of repeated successes came out exactly the same. Each simulator process builds the hammer with a random, hidden head size.</p></div>
-    <div class="card"><div class="eyebrow">Transport, seeded</div><div class="k">108/108</div><p>repeats were bit-identical once construction was seeded, so the evaluation itself is sound.</p></div>
-    <div class="card"><div class="eyebrow">Transport, fixed hammer</div><div class="k">−0.78 pp</div><p>Even with the hammer fixed, per-start choice did not beat one ticket (p = 0.76). The start state barely predicts which ticket wins.</p></div>
-    <div class="card"><div class="eyebrow">Square</div><div class="k">fresh &gt; GT</div><p>Fresh noise already beats a fixed Golden Ticket, so a bank has no reliable floor to build on.</p></div>
-  </div>
-  <div class="stage" id="trstage" style="margin-top:1rem">
-    <div class="eyebrow">Real replay · fixed-hammer Transport test</div>
-    <h3 id="trtitle">The winner exists. You just cannot see it coming.</h3>
-    <div class="howto"><b class="h">How to watch this</b><ol>
-      <li>Two arms must pass a hammer from one box to the other. Each start button is one test start.</li>
-      <li>The <b>solid robots</b> use <b>Transport's best ticket</b>, labelled <span class="lid">g16_9</span> in the replay. The <b class="gold">gold ghosts</b> use the <b>GT-recipe ticket</b>, labelled <span class="lid">g20_17</span>.</li>
-      <li>On some starts one ticket wins, on others the other. But nothing visible at the start tells you which, so a selector cannot learn to choose, and TicketBank keeps the floor.</li>
-    </ol></div>
-    <div id="v3t" class="v3"><div class="hud" id="hudt"></div><div class="v3msg" id="v3tmsg" hidden>3D view needs WebGL, which this browser has turned off.</div>
-      <div class="cams" role="group" aria-label="Camera"><button id="camt-0">3/4</button><button id="camt-1">Side</button><button id="camt-2">Top</button></div></div>
+      <tr><td>TicketBank</td><td class="r">95.8%</td><td class="r">95.8%</td><td class="r">96.2%</td><td class="r">95.0%</td></tr></tbody></table></div></div></div></details>
+<details class="faq extra" id="robomimic"><summary>RoboMimic · Lift, Transport and Square</summary><div class="inside"><h3>Lift · raising a cube</h3>
+<p class="col">TicketBank kept the best fixed ticket on all 300 starts. Both runs lifted the cube <b>286 times (95.3%)</b>. Each succeeded on five starts where the other failed. Cube size could vary even with the same reset seed.</p>
+<section id="trstage" class="stage clip"><h3 id="trtitle">Transport · two-arm handoff</h3>
+<p class="col">Watch two arms clear a bin and pass a hammer into it. Both pairs use fixed tickets. The solid pair uses the strongest ticket (g16_9). The gold pair uses g20_17, found by repeatedly testing the same 20 starts. Hammer size stays fixed.</p>
+<div id="v3t" class="v3"><div class="hud" id="hudt"></div><div class="v3msg" id="v3tmsg" hidden>3D view needs WebGL, which this browser has turned off.</div>      <div class="cams" role="group" aria-label="Camera"><button id="camt-0">Angled</button><button id="camt-1">Side</button><button id="camt-2">Top</button></div></div>
     <div class="vbar">
       <button id="playt" class="pbtn" aria-label="Pause">❚❚</button>
       <input id="scrubt" type="range" min="0" max="800" value="0" step="1" aria-label="Time">
@@ -998,87 +978,33 @@ window.addEventListener("load",async function(){
       <div class="seg" role="group" aria-label="Speed"><button id="spt-1" aria-pressed="false">1×</button><button id="spt-2" aria-pressed="true">2×</button></div>
     </div>
     <div class="seg" role="group" aria-label="Start" id="startst"></div>
-    <p class="muted" id="v3tcap" style="font-size:.88rem;max-width:80ch"></p>
-  </div>
-  <div class="stage" id="sqstage" style="margin-top:1rem">
-    <div class="eyebrow">Square test · 600 starts · drawn from the logs</div>
-    <h3>On Square, the Golden Ticket only works when the nut faces one way</h3>
-    <div class="howto"><b class="h">How to read the dial</b><ol>
-      <li>The square in the middle is the nut, seen from above. Its direction at the start is the angle around the circle.</li>
-      <li>Each <b>petal</b> is a 60° slice of directions: gold = how often the Golden Ticket succeeds there, grey = how often fresh noise succeeds. Longer petal = higher success.</li>
-      <li>Each <b>tick</b> on the outer ring is one of the 600 starts; a long tick means the chosen method solved it. Drag around the dial to read any slice.</li>
-    </ol></div>
-    <div class="sqgrid">
-      <svg id="sqd" viewBox="0 0 400 400" role="img" aria-label="Success rate by nut direction, Golden Ticket against fresh noise, for 600 Square starts" style="width:100%;max-width:440px;height:auto;display:block;touch-action:pan-y"></svg>
+    <p class="muted" id="v3tcap" aria-live="polite" style="font-size:.88rem;max-width:80ch"></p>
+  <p class="col">In a separate test of three tickets on 1,000 poses, alternatives solved 109 of the strongest ticket’s 280 misses. On held-out poses, the selector showed <b>no detectable advantage</b> over each training split’s best fixed ticket (−0.78 points, p = 0.76).</p>
+  </section><section class="stage" id="sqstage"><h3>Square · nut orientation</h3>
+<p class="col">The arm fits a square nut onto a peg. Across 600 matched starts, fresh noise at each plan succeeded <b>50.7%</b> of the time (304 placements) versus <b>18.0%</b> (108) for one fixed ticket.</p>
+<p class="col">Drag the dial. Longer petals mean higher success within each 60° sector. Long outer ticks mark successful starts.</p>
+<div class="sqgrid">      <svg id="sqd" viewBox="-12 -12 424 424" role="img" aria-label="Success rate by nut direction, fixed ticket against fresh noise, for 600 Square starts" style="width:100%;max-width:440px;height:auto;display:block;touch-action:pan-y"></svg>
       <div style="display:flex;flex-direction:column;gap:12px">
-        <div><div class="eyebrow" style="margin-bottom:6px">Ring shows the starts solved by</div>
-          <div class="seg" role="group" aria-label="Ring shows" id="sqarm"><button data-a="g" aria-pressed="true">Golden Ticket</button><button data-a="b" aria-pressed="false">Fresh noise</button></div></div>
+        <div><div class="eyebrow" style="margin-bottom:6px">Show successful starts for</div>
+          <div class="seg" role="group" aria-label="Ring shows" id="sqarm"><button data-a="g" aria-pressed="true">Fixed ticket</button><button data-a="b" aria-pressed="false">Fresh noise</button></div></div>
         <div><div class="eyebrow" id="sqsec">Nut facing 270–330°</div>
-          <div class="sqread"><span><i class="dot" style="background:var(--gold)"></i>Golden Ticket</span><b class="num" id="sqg">–</b></div>
+          <div class="sqread"><span><i class="dot" style="background:var(--gold)"></i>Fixed ticket</span><b class="num" id="sqg">–</b></div>
           <div class="sqread"><span><i class="dot" style="background:var(--grey)"></i>Fresh noise</span><b class="num" id="sqb">–</b></div>
           <p class="muted num" id="sqn" style="font-size:.85rem;margin:.3rem 0 0"></p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="sqplay">▶ Turn the nut</button></div>
-        <p class="muted" style="font-size:.85rem;margin:0">Hover or drag around the dial to pick a direction.</p>
+        
       </div>
     </div>
     <p class="muted" id="sqcap" style="font-size:.88rem;max-width:80ch;margin:0"></p>
-  </div>
-</section>
-
-<section class="stack" id="faq">
-  <div class="eyebrow">Section 7 · questions people ask</div>
-  <h2>Straight answers</h2>
-  <details class="faq" open><summary>So did TicketBank beat the Golden Ticket?</summary><p>Where the start predicts which ticket wins, yes. On <b>Can</b>: 96.5% vs. 92.1% on 1,500 new starts, and a free version (built only from the finalists a search already tested) wins by +1.9 pp on 3,000 more. On <b>Franka</b>: +25.8 and +20.8 pp on two of four policies, a tie on the other two (strict score; see section 6 for the looser score). On <b>Transport</b>: a tie, because TicketBank falls back to the Golden Ticket by design. On <b>Square</b>: no fixed ticket works, including the Golden Ticket; fresh noise wins.</p></details>
-  <details class="faq"><summary>Could the wins be luck?</summary><p>Very unlikely. The test starts were never seen before, the test and pass mark were written down before running, each test was looked at once, and the p-values are tiny (10⁻⁹ on Can). A control that shuffles which start each practice result belongs to loses the gain, so the selector really is reading the start.</p></details>
-  <details class="faq"><summary>Why not just change the noise at every step, or learn it?</summary><p>That is possible (for example DSRL learns the noise), but then every episode runs numbers nobody has tested. TicketBank keeps the Golden Ticket's main strength: each episode runs one fixed ticket that was tested beforehand, the choice is known before the robot moves, and any failure can be replayed exactly from its start and ticket.</p></details>
-  <details class="faq"><summary>Why does it work on Can but not on Transport?</summary><p>A bank needs two things: different starts must be won by different tickets, and the start must tell you which. Can has both. Transport has only the first. The start does tell us where the policy will struggle (when the hammer lies flipped, the best ticket succeeds about 47% of the time instead of 88%), but none of the 47 other tickets we tried there does better than the floor.</p></details>
-  <details class="faq"><summary>What does "pre-registered" mean?</summary><p>Before running a test we write down, and freeze, what will be compared, on which starts, what counts as a win, and when to stop. Then we run it once. This stops us from moving the goalposts after seeing the results.</p></details>
-  <details class="faq"><summary>Why are some of our numbers different from the Golden Ticket paper?</summary><p>Two reasons. On Franka we score with a stricter rule (cube still held at the end). On Transport our rates are much higher than their table, and the cause is not settled (checkpoint version or evaluation details). That is why we compare only head to head on the same starts, and cross-checked our evaluator with theirs.</p></details>
-</section>
-
-<section class="panel" id="glossary">
-  <div class="eyebrow">Section 8 · glossary</div>
-  <h2>Every term on this page, in one line</h2>
-  <dl class="gl">
-    <div><dt>Policy</dt> <dd>the trained network that moves the robot. Ours are frozen.</dd></div>
-    <div><dt>Diffusion / flow policy</dt> <dd>a policy that builds its plan by turning random noise into actions.</dd></div>
-    <div><dt>Noise</dt> <dd>the random numbers the policy starts each plan from.</dd></div>
-    <div><dt>Fresh noise</dt> <dd>new random noise every time: the normal way to run the policy.</dd></div>
-    <div><dt>Ticket</dt> <dd>one fixed set of noise numbers, reused at every plan of an episode.</dd></div>
-    <div><dt>Golden Ticket</dt> <dd>the single best ticket, used for every start.</dd></div>
-    <div><dt>Best single ticket</dt> <dd>the best ticket found on the same data as the bank; our strongest Golden Ticket.</dd></div>
-    <div><dt>Floor (z₀)</dt> <dd>the best single ticket inside the bank; the default choice.</dd></div>
-    <div><dt>Bank</dt> <dd>a small set of tested tickets plus a record of which starts each one solved.</dd></div>
-    <div><dt>Selector</dt> <dd>the rule that looks at a start and picks one ticket from the bank.</dd></div>
-    <div><dt>Key</dt> <dd>what the selector looks at: object position and rotation, robot joints.</dd></div>
-    <div><dt>Episode</dt> <dd>one attempt at the task, from start to success or time-out.</dd></div>
-    <div><dt>Start</dt> <dd>where everything is at the beginning of an episode, set by a seed.</dd></div>
-    <div><dt>Seed</dt> <dd>a number that fixes the simulator's random choices, so a start can be recreated exactly.</dd></div>
-    <div><dt>Practice (development) starts</dt> <dd>starts used to build the bank and train the selector.</dd></div>
-    <div><dt>Test starts</dt> <dd>new starts, never used for building, kept for the final check.</dd></div>
-    <div><dt>Rescued / lost</dt> <dd>starts only TicketBank solved / only the single ticket solved.</dd></div>
-    <div><dt>Oracle</dt> <dd>picking the best ticket per start after seeing the results; an upper limit, not a method.</dd></div>
-    <div><dt>Harvest</dt> <dd>keeping the finalists a normal ticket search already tested; costs zero extra episodes.</dd></div>
-    <div><dt>CEM</dt> <dd>cross-entropy method: try a batch of candidates, keep the best, sample the next batch near them.</dd></div>
-    <div><dt>Generation / round (g)</dt> <dd>one batch of candidates in a search.</dd></div>
-    <div><dt>Candidate</dt> <dd>one ticket tried in a round of the search.</dd></div>
-    <div><dt>Finalist</dt> <dd>a top candidate that the search re-tests on more starts before choosing.</dd></div>
-    <div><dt>Checkpoint (ck)</dt> <dd>one saved trained policy; Policies 1 to 4 are checkpoints.</dd></div>
-    <div><dt>Compute / budget</dt> <dd>how many simulator episodes a method spends to get built.</dd></div>
-    <div><dt>pp</dt> <dd>percentage points: the plain difference between two percentages.</dd></div>
-    <div><dt>p-value</dt> <dd>how likely a gap this big would be if both methods were equal.</dd></div>
-    <div><dt>McNemar test</dt> <dd>a test that compares two methods using only the starts where they disagree.</dd></div>
-    <div><dt>Wilson interval</dt> <dd>the plausible range for a true success rate (95%).</dd></div>
-    <div><dt>Holm correction</dt> <dd>an adjustment to p-values when several tests are run at once.</dd></div>
-    <div><dt>Pre-registered</dt> <dd>test and pass mark written down and frozen before running.</dd></div>
-    <div><dt>Paired</dt> <dd>every method runs on exactly the same starts.</dd></div>
-    <div><dt>AUC</dt> <dd>how well a score separates two groups: 0.5 = guessing, 1 = perfect.</dd></div>
-    <div><dt>DDIM, 8 steps, η = 0</dt> <dd>the sampler setting that makes the policy deterministic: same start + same ticket = same actions.</dd></div>
-    <div><dt>τ (tau)</dt> <dd>the minimum predicted gain before the selector leaves the floor.</dd></div>
-    <div><dt>Short codes</dt> <dd>lab-notebook IDs such as t34, g16_9, ck1002, E-29; all listed in <a href="#names">section 2</a>.</dd></div>
-  </dl>
-</section>
-
+    <p class="col">A separate development test favored fresh noise in all six sectors. Under the study’s stopping rule, the planned 1,000-start test of ticket selection did not run.</p></section></div></details>
+<details class="faq extra" id="libero"><summary>LIBERO · following instructions</summary><div class="inside"><p class="col">On Goal task 3, TicketBank used object positions to choose between two tickets. On 250 new layouts it succeeded <b>66.0%</b> of the time versus <b>65.6%</b> for the released ticket. It gained 25 successes and lost 24. The result fell short of the confirmation criterion.</p><h3>30 tasks · 50 new layouts per task</h3><p class="col">This separate test used one released ticket per task and fresh noise as the baseline. In 50 of 1,500 pairs the simulator states differed. We do not know whether those differences affected the outcomes.</p>  <div class="scroll"><table style="min-width:0">
+    <thead><tr><th>Suite</th><th class="r">Released per-task ticket</th><th class="r">Fresh noise</th></tr></thead>
+    <tbody>
+      <tr><td>Goal</td><td class="r gold">93.6%</td><td class="r">81.0%</td></tr>
+      <tr><td>Object</td><td class="r gold">98.8%</td><td class="r">93.8%</td></tr>
+      <tr><td>Spatial</td><td class="r gold">92.4%</td><td class="r">79.8%</td></tr>
+    </tbody></table></div></div></details>
+</section></div>
 <script>
 // Decoder visuals (v19): the 64-ticket Can bank and the round/candidate naming of g16_9
 (()=>{const tg=document.getElementById("tgrid");if(!tg)return;const top={34:"f",41:"u",37:"u",42:"u"};
@@ -1091,16 +1017,51 @@ document.getElementById("cgrid").innerHTML=Array.from({length:25},(_,i)=>`<span 
 </div>
 <div id="tip" hidden></div>
 <script>
+function showChartTip(tip,event,text){
+  tip.textContent=text;tip.hidden=false;
+  tip.style.left="8px";tip.style.top="8px";
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  const x=event.clientX,y=event.clientY;
+  tip.style.left=Math.max(8,Math.min(x+12,document.documentElement.clientWidth-w-8))+"px";
+  tip.style.top=Math.max(8,y+h+20>innerHeight?y-h-12:y+12)+"px";
+}
+</script>
+<script>
 // F2 method walk-through: highlights one step at a time (schematic figure, generated by figs/f2gen.py)
 (()=>{const sv=document.getElementById("f2");if(!sv)return;const cap=document.getElementById("f2cap"),btns=[...document.querySelectorAll("#f2steps button")];
-const TXT=["TicketBank in four steps. Schematic: the success table and the bars show the idea, not data. Our main Can result uses a larger bank built the same way, 64 tickets scored on 1,000 starts.",
-"1 · Search. A Golden-Ticket-style search (CEM) scores 24 candidate tickets per round on 20 fresh starts, for 16 rounds, then runs its 6 finalists on 320 development starts. A single-ticket search deploys only the best finalist.",
-"2 · Bank. TicketBank keeps all 6 finalists and their success table, at zero extra episodes. The best single ticket z₀ stays in the bank as the floor.",
-"3 · Select. Before the robot moves, a selector reads the start state (the can's position and yaw, the robot's joints) and predicts each ticket's success. It switches away from z₀ only if the predicted gain beats a threshold τ; otherwise it runs z₀.",
-"4 · Roll out. The chosen ticket is the starting noise at every chunk. With DDIM (8 steps, η = 0) the same start and ticket always give the same episode, so every run is predictable and can be replayed exactly."];
-let timer=null;
-function show(s){sv.classList.toggle("step",s>0);for(let i=1;i<=4;i++)document.getElementById("f2s"+i).classList.toggle("on",i===s);
-  btns.forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===s));cap.textContent=TXT[s]}
+const TXT=["Choose a step or play the walkthrough. The grid and bars illustrate how the rule works.",
+"1 · Search. Each of 16 rounds scores 24 candidates on 20 new starts. Six finalists then try the same 320 starts.",
+"2 · Bank. Each column records which finalists succeeded on one development start. The best fixed ticket, z₀, has the highest average.",
+"3 · Select. Find past scenes with similar can positions and angles. Switch only if the best alternative beats the fixed ticket’s success rate on those starts by more than the margin τ.",
+"4 · Roll out. The policy reuses the chosen ticket z for every four-action plan. New observations can change the actions."];
+let timer=null,manual=false;
+const track=sv.parentElement;
+function show(s,center=true){manual=false;sv.classList.toggle("step",s>0);for(let i=1;i<=4;i++)document.getElementById("f2s"+i).classList.toggle("on",i===s);
+  btns.forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===s));cap.textContent=TXT[s];
+  const rail=sv.parentElement;
+  if(center&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=s?Math.max(0,(s-.5)*sv.clientWidth/4-rail.clientWidth/2):0;}
+// A horizontal swipe takes control from the timed walkthrough.
+function takeOver(){
+  if(!sv.classList.contains("step"))return;
+  clearTimeout(timer);manual=true;
+}
+let startX,startY;
+track.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+track.addEventListener("touchmove",e=>{
+  const dx=Math.abs(e.touches[0].clientX-startX);
+  if(dx>6&&dx>Math.abs(e.touches[0].clientY-startY))takeOver();
+},{passive:true});
+track.addEventListener("wheel",e=>{if(e.deltaX||e.shiftKey)takeOver()},{passive:true});
+let settle;
+track.addEventListener("scroll",()=>{
+  if(!manual)return;
+  clearTimeout(settle);
+  settle=setTimeout(()=>{
+    if(!manual)return;
+    const mid=track.scrollLeft+track.clientWidth/2;
+    show(Math.min(4,1+Math.floor(mid*4/sv.clientWidth)));
+  },140);
+},{passive:true});
 btns.forEach(b=>b.addEventListener("click",()=>{clearTimeout(timer);show(+b.dataset.s)}));
 document.getElementById("f2play").addEventListener("click",()=>{clearTimeout(timer);let s=1;const go=()=>{show(s);s++;if(s<=5)timer=setTimeout(s===5?()=>show(0):go,s===5?4200:4200)};go()});
 show(0)})();
@@ -1132,18 +1093,17 @@ function draw(){sv.textContent="";const ink=css("--ink"),mut=css("--muted"),line
   const S=SEC[s],pc=x=>Math.round(100*x/S.n)+"%";
   document.getElementById("sqsec").textContent=`Nut facing ${S.lo}–${S.hi||360}°`;
   document.getElementById("sqg").textContent=pc(S.g);document.getElementById("sqb").textContent=pc(S.b);
-  document.getElementById("sqn").textContent=`${S.n} starts in this direction · solved by the Golden Ticket ${S.g}, by fresh noise ${S.b}`}
-function aim(ev){const b=sv.getBoundingClientRect(),x=(ev.clientX-b.left)*400/b.width-C,y=C-(ev.clientY-b.top)*400/b.height;
+  document.getElementById("sqn").textContent=S.n+" starts · Fixed "+S.g+" · Fresh "+S.b}
+function aim(ev){const point=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(sv.getScreenCTM().inverse()),x=point.x-C,y=C-point.y;
   if(Math.hypot(x,y)<20)return;cancelAnimationFrame(anim);ang=((Math.atan2(y,x)/P)+360)%360;draw();const S=SEC[secOf(ang)];
-  tip.hidden=false;tip.style.left=ev.clientX+12+"px";tip.style.top=ev.clientY+12+"px";
-  tip.textContent=`${S.lo}–${S.hi||360}° · Golden Ticket ${S.g}/${S.n} · fresh noise ${S.b}/${S.n}`}
+  showChartTip(tip,ev,`${S.lo}–${S.hi||360}° · fixed ticket ${S.g}/${S.n} · fresh noise ${S.b}/${S.n}`)}
 sv.addEventListener("pointermove",aim);sv.addEventListener("pointerdown",aim);sv.addEventListener("pointerleave",()=>tip.hidden=true);
 document.querySelectorAll("#sqarm button").forEach(b=>b.addEventListener("click",()=>{arm=b.dataset.a;
   document.querySelectorAll("#sqarm button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
 document.getElementById("sqplay").addEventListener("click",()=>{cancelAnimationFrame(anim);const t0=performance.now(),a0=ang,D=matchMedia("(prefers-reduced-motion: reduce)").matches?1:6000;
   const step=t=>{const f=Math.min(1,(t-t0)/D);ang=(a0+360*f)%360;draw();if(f<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
 const tot=k=>OK[k].filter(Boolean).length,w=SEC.filter(S=>S.b>S.g).length;
-document.getElementById("sqcap").textContent=`Each tick on the ring is one of ${Y.length} starts, placed at its nut direction; a long tick means the selected arm solved it. Petals show the success rate in each 60° sector (rings at 25, 50, 75 and 100%). Overall: fresh noise ${(100*tot("b")/Y.length).toFixed(1)}%, Golden Ticket ${(100*tot("g")/Y.length).toFixed(1)}%. The Golden Ticket only ties fresh noise in one sector (270–330°) and loses in the other ${w}. A pre-registered follow-up (E-20) searched one specialist ticket per sector; on 450 held-out starts, fresh noise still won every sector. With no ticket that beats fresh noise, a bank has no reliable floor to build on.`;
+document.getElementById("sqcap").textContent="The fixed ticket led in just one sector, 270–330°, with 47 placements versus 45 for fresh noise.";
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 draw()})();
 </script>
@@ -1154,7 +1114,7 @@ const FR=[[0,45,70,90,70,55,55,90,70,90,90,90,80,95,80,85],[10,20,15,30,15,45,80
 GT=[[5,5,35,55,60,80,85,70,85,70,75,90,90,90,90,90],[0,10,5,35,30,25,40,70,70,70,75,85,70,85,85,85],[10,45,20,20,20,15,25,25,30,65,65,55,75,75,90,90]],
 mean=a=>a[0].map((_,i)=>(a[0][i]+a[1][i]+a[2][i])/3),FM=mean(FR),GM=mean(GT),
 END=[{x:9600,v:.9053,k:"o",c:"--gold",n:"best single ticket, new-start search",d:"2,716 / 3,000"},{x:9600,v:.9243,k:"o",c:"--blue",n:"TicketBank on its 6 finalists",d:"+1.9 pp, p = 3.4×10⁻⁹"},
-{x:9600,v:.7913,k:"s",c:"--gold",n:"best single ticket, Golden-Ticket-style search",d:"2,374 / 3,000"},{x:9600,v:.828,k:"s",c:"--blue",n:"TicketBank on its 6 finalists",d:"+3.7 pp, Holm p = 2.4×10⁻¹⁶"}];
+{x:9600,v:.7913,k:"s",c:"--gold",n:"best single ticket, fixed-panel search",d:"2,374 / 3,000"},{x:9600,v:.828,k:"s",c:"--blue",n:"TicketBank on its 6 finalists",d:"+3.7 pp, Holm p = 2.4×10⁻¹⁶"}];
 const L=48,R=520,T=14,B=290,X=e=>L+(R-L)*e/9600,Y=v=>B-(B-T)*v/100,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let seeds=false,prog=1,anim=null,hov=-1;
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
@@ -1168,7 +1128,7 @@ function draw(){sv.textContent="";const ink=css("--ink"),mut=css("--muted"),line
   el("line",{x1:X(7680),x2:X(7680),y1:T,y2:B,stroke:line,"stroke-dasharray":"2 3"});
   el("text",{x:X(7680)-6,y:B-8,"text-anchor":"end","font-size":10.5,fill:mut}).textContent="search ends · finalists validated →";
   el("line",{x1:L,x2:R,y1:Y(47.3),y2:Y(47.3),stroke:mut,"stroke-dasharray":"1 3","stroke-width":1.5});
-  el("text",{x:X(4300),y:Y(47.3)+15,"font-size":10.5,fill:mut}).textContent="fresh noise every episode 47.3%";
+  el("text",{x:X(4300),y:Y(47.3)+15,"font-size":10.5,fill:mut}).textContent="earlier fresh noise 47.3%";
   el("line",{x1:560,x2:560,y1:T,y2:B,stroke:line});el("text",{x:620,y:B+18,"text-anchor":"middle","font-size":11,fill:mut}).textContent="new starts";
   const n=prog*16;
   if(seeds){for(const s of FR)el("path",{d:path(s,n),fill:"none",stroke:gold,"stroke-width":1,opacity:.35});for(const s of GT)el("path",{d:path(s,n),fill:"none",stroke:gold,"stroke-width":1,opacity:.3,"stroke-dasharray":"4 3"})}
@@ -1179,13 +1139,12 @@ function draw(){sv.textContent="";const ink=css("--ink"),mut=css("--muted"),line
   if(prog>=1)END.forEach((p,i)=>{const cx=p.c==="--gold"?600:640,[lo,hi]=wil(p.v,3000),c=css(p.c);el("line",{x1:cx,x2:cx,y1:Y(lo),y2:Y(hi),stroke:c,"stroke-width":2});
     const m=p.k==="o"?el("circle",{cx,cy:Y(100*p.v),r:6,fill:c,stroke:panel,"stroke-width":2}):el("rect",{x:cx-6,y:Y(100*p.v)-6,width:12,height:12,rx:2,fill:c,stroke:panel,"stroke-width":2});
     const hit=el("rect",{x:cx-10,y:Y(100*p.v)-14,width:20,height:28,fill:"transparent",style:"cursor:pointer"});
-    hit.addEventListener("pointermove",ev=>{tip.hidden=false;tip.style.left=ev.clientX+12+"px";tip.style.top=ev.clientY+12+"px";tip.textContent=`${p.n}: ${(100*p.v).toFixed(1)}% on 3,000 new starts · ${p.d}`;ev.stopPropagation()});
+    hit.addEventListener("pointermove",ev=>{showChartTip(tip,ev,`${p.n}: ${(100*p.v).toFixed(1)}% on 3,000 new starts · ${p.d}`);ev.stopPropagation()});
     hit.addEventListener("pointerleave",()=>tip.hidden=true)});
   if(prog>=1)END.forEach(p=>{const g=p.c==="--gold";el("text",{x:g?589:651,y:Y(100*p.v)+4,"text-anchor":g?"end":"start","font-size":11.5,fill:ink,"font-weight":600}).textContent=(100*p.v).toFixed(1)});}
 sv.addEventListener("pointermove",ev=>{const b=sv.getBoundingClientRect(),x=(ev.clientX-b.left)*720/b.width;if(x<L-10||x>R+10||prog<1){if(hov!==-1){hov=-1;tip.hidden=true;draw()}return}
   const i=Math.max(0,Math.min(15,Math.round((x-L)/(R-L)*9600/480)));if(i!==hov){hov=i;draw()}
-  tip.hidden=false;tip.style.left=ev.clientX+12+"px";tip.style.top=ev.clientY+12+"px";
-  tip.textContent=`round ${i+1} · ${(i*480).toLocaleString()} episodes spent · new-start search ${FM[i].toFixed(0)}% on new starts (seeds ${FR.map(s=>s[i]).join("/")}) · GT-style ${GM[i].toFixed(0)}% on its own starts (${GT.map(s=>s[i]).join("/")})`});
+  showChartTip(tip,ev,`round ${i+1} · ${(i*480).toLocaleString()} episodes spent · new-start search ${FM[i].toFixed(0)}% on new starts (seeds ${FR.map(s=>s[i]).join("/")}) · fixed-panel ${GM[i].toFixed(0)}% on its own starts (${GT.map(s=>s[i]).join("/")})`)});
 sv.addEventListener("pointerleave",()=>{hov=-1;tip.hidden=true;draw()});
 document.getElementById("f5seeds").addEventListener("click",e=>{seeds=!seeds;e.currentTarget.setAttribute("aria-pressed",seeds);e.currentTarget.textContent=seeds?"Hide seeds":"Show each seed";draw()});
 document.getElementById("f5play").addEventListener("click",()=>{cancelAnimationFrame(anim);const t0=performance.now(),D=matchMedia("(prefers-reduced-motion: reduce)").matches?1:3200;
@@ -1204,24 +1163,25 @@ const PAL=["#2563c9","#d9480f","#2f9e44","#ae3ec9","#0c8599","#e8590c","#5c7cfa"
 const tc={}; Object.entries(T.reduce((a,r)=>(a[r.t]=(a[r.t]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,8).forEach(([t],i)=>tc[t]=PAL[i]);
 let mode="A", color="out", sel=null, focusT=null;
 const rate=k=>T.reduce((s,r)=>s+r[k],0)/T.length;
-const label={A:"TicketBank picks",B:"One ticket for all (Can's best ticket)",C:"Fresh noise every episode"};
+const label={A:"TicketBank",B:"Best fixed ticket (t34)",C:"Fresh random noise"};
 function fit(c,h){const d=devicePixelRatio||1,w=c.clientWidth;c.width=w*d;c.height=h*d;c.style.height=h+"px";const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return [g,w,h]}
 // map: horizontal = can y, vertical = can x (metres), equal aspect
 const X0=-0.03,X1=0.23,Y0=-0.43,Y1=-0.07; let geo=null;
 function drawMap(){
-  const c=document.getElementById("map"), H=Math.min(420,Math.max(260,c.clientWidth*0.72)); const [g,w,h]=fit(c,H);
-  const pad=34, s=Math.min((w-pad-10)/(Y1-Y0),(h-pad-10)/(X1-X0)); const ox=pad+((w-pad-10)-s*(Y1-Y0))/2, oy=10;
+  const c=document.getElementById("map"), H=Math.min(420,Math.max(208,c.clientWidth*0.72)); const [g,w,h]=fit(c,H);
+  const pad=46, s=Math.min((w-pad-10)/(Y1-Y0),(h-pad-10)/(X1-X0)); const ox=pad+((w-pad-10)-s*(Y1-Y0))/2, oy=10;
   geo={s,ox,oy}; const P=r=>[ox+(r.y-Y0)*s, oy+(X1-r.x)*s];
   g.fillStyle=css("--bg"); g.fillRect(ox,oy,s*(Y1-Y0),s*(X1-X0));
   g.strokeStyle=css("--line"); g.lineWidth=1; g.strokeRect(ox,oy,s*(Y1-Y0),s*(X1-X0));
   g.fillStyle=css("--muted"); g.font="11px "+css("--mono");
   for(let v=-0.4;v<=-0.08;v+=0.1){const xx=ox+(v-Y0)*s;g.fillText(v.toFixed(1),xx-10,oy+s*(X1-X0)+14)}
-  for(let v=0;v<=0.21;v+=0.1){const yy=oy+(X1-v)*s;g.fillText(v.toFixed(1),2,yy+4)}
-  g.fillText("can y (m)",ox+s*(Y1-Y0)-64,oy+s*(X1-X0)+28);
-  const ok=css("--ok"),bad=css("--bad"),grey=css("--grey"),blue=css("--blue"),gold=css("--gold");
+  for(let v=0;v<=0.21;v+=0.1){const yy=oy+(X1-v)*s;g.fillText(v.toFixed(1),ox-25,yy+4)}
+  g.save();g.textAlign="center";g.fillText("y (m)",ox+s*(Y1-Y0)/2,oy+s*(X1-X0)+29);
+  g.translate(ox-35,oy+s*(X1-X0)/2);g.rotate(-Math.PI/2);g.fillText("x (m)",0,0);g.restore();
+  const ok=css("--blue"),bad=css("--bad"),grey=css("--grey"),blue=css("--blue"),gold=css("--gold");
   for(const r of T){
-    const [px,py]=P(r); let f, rad=3.2, a=1;
-    if(color==="out") f=r[mode]?ok:bad;
+    const [px,py]=P(r); let f, rad=w<430?1.85:2.8, a=1;
+    if(color==="out"){f=r[mode]?ok:bad;if(r[mode])a=.67}
     else if(color==="tix"){f=tc[r.t]||grey}
     else {if(r.A&&!r.B)f=blue; else if(!r.A&&r.B)f=gold; else {f=grey;a=.25}}
     if(focusT!==null&&r.t!==focusT){a=.12}
@@ -1230,39 +1190,38 @@ function drawMap(){
     else {g.arc(px,py,rad,0,7);g.fill()}
   }
   g.globalAlpha=1; g.strokeStyle=css("--ink"); g.lineWidth=1;
-  for(const r of T){if(!TB_REPLAYS.has(r.p)||(focusT!==null&&r.t!==focusT))continue;const [px,py]=P(r);g.globalAlpha=.55;g.beginPath();g.arc(px,py,5.6,0,7);g.stroke()}
+  for(const r of T){if(!TB_REPLAYS.has(r.p)||(focusT!==null&&r.t!==focusT))continue;const [px,py]=P(r);g.globalAlpha=.47;g.beginPath();g.arc(px,py,w<430?3.8:5,0,7);g.stroke()}
   g.globalAlpha=1;
-  if(sel){const [px,py]=P(sel);g.strokeStyle=css("--ink");g.lineWidth=2;g.beginPath();g.arc(px,py,8,0,7);g.stroke()}
+  if(sel){const [px,py]=P(sel);g.beginPath();g.arc(px,py,8,0,7);g.strokeStyle=css("--bg");g.lineWidth=5;g.stroke();g.strokeStyle=css("--ink");g.lineWidth=2;g.stroke()}
   legend();
 }
 function legend(){
   const L=document.getElementById("legend"); let h="";
-  if(color==="out") h=`<span><i class="dot" style="background:var(--ok)"></i>success</span><span><i class="dot" style="background:var(--bad)"></i>failure (×)</span>`;
+  if(color==="out") h='<span><i class="dot" style="background:var(--blue)"></i>Placed</span><span><b style="color:var(--bad)">×</b> Missed</span>';
   else if(color==="tix") h=Object.entries(tc).map(([t,c])=>`<span><i class="dot" style="background:${c}"></i>t${String(t).padStart(2,"0")}</span>`).join("")+`<span><i class="dot" style="background:var(--grey)"></i>other tickets</span>`;
-  else h=`<span><i class="dot" style="background:var(--blue)"></i>rescued by TicketBank (95)</span><span><i class="dot" style="background:var(--gold)"></i>lost vs one ticket (29)</span><span><i class="dot" style="background:var(--grey);opacity:.4"></i>same outcome</span>`;
-  h+=`<span>◯ ring = real 3D replay available</span>`;
-  if(focusT!==null) h+=`<span class="mono">showing only starts given t${String(focusT).padStart(2,"0")} · <a href="#" id="clr" style="color:var(--blue)">show all</a></span>`;
+  else h=`<span><i class="dot" style="background:var(--blue)"></i>TicketBank alone placed it (95)</span><span><i class="dot" style="background:var(--gold)"></i>Only t34 placed it (29)</span><span><i class="dot" style="background:var(--grey);opacity:.4"></i>Same outcome</span>`;
+  h+=`<span>○ Saved replay</span>`;
+  if(focusT!==null) h+=`<span class="mono">highlighting starts assigned to t${String(focusT).padStart(2,"0")} · <a href="#" id="clr" style="color:var(--blue)">show all</a></span>`;
   L.innerHTML=h; const c=document.getElementById("clr"); if(c) c.onclick=e=>{e.preventDefault();focusT=null;syncSw();drawMap()};
 }
-let shown=rate("A")*100;
 function setRate(){
-  const target=rate(mode)*100, from=shown, t0=performance.now(), el=document.getElementById("rate");
-  document.getElementById("rateLabel").textContent=label[mode];
-  const n=T.reduce((s,r)=>s+r[mode],0); document.getElementById("rateSub").textContent=`${n.toLocaleString()} of 1,500 starts succeed`;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.style.color=mode==="A"?css("--blue"):mode==="B"?css("--gold"):css("--muted");
-  (function step(t){const k=reduce?1:Math.min(1,(t-t0)/500), v=from+(target-from)*(1-Math.pow(1-k,3)); el.textContent=v.toFixed(1)+"%"; shown=v; if(k<1)requestAnimationFrame(step)})(t0);
+  const diff=color==="diff", key=color==="tix"?"A":mode;
+  document.getElementById("rateLabel").textContent=diff?"TicketBank vs fixed t34":label[key]+" · success";
+  document.getElementById("rate").textContent=diff?"+66 placements":(rate(key)*100).toFixed(1)+"%";
+  const n=T.reduce((s,r)=>s+r[key],0);
+  document.getElementById("rateSub").textContent=diff?"95 wins and 29 losses in 1,500 starts":n.toLocaleString()+" of 1,500 test starts";
 }
 function detail(r){
   const t=String(r.t).padStart(2,"0");
-  document.getElementById("dtext").innerHTML=`<span class="mono">start #${r.p}</span><br>can at x = ${r.x.toFixed(3)} m, y = ${r.y.toFixed(3)} m, yaw ${(r.yaw*180/Math.PI).toFixed(0)}°<br>TicketBank chose <b class="mono">t${t}</b>${r.t===GB?" (Can's best ticket, the floor)":""}.`;
-  const pill=(n,v)=>`<div class="pill ${v?"ok":"bad"}">${n} ${v?"✓":"✗"}</div>`;
-  document.getElementById("dpills").innerHTML=pill("Bank",r.A)+pill("Best ticket",r.B)+pill("Fresh",r.C);
+  document.getElementById("dtext").textContent="Start "+r.p+" · yaw "+Math.round(r.yaw*180/Math.PI)+"°";
+  document.getElementById("dtext").append(document.createElement("br"),"x "+r.x.toFixed(3)+" m · y "+r.y.toFixed(3)+" m");
+  const row=(name,ok)=>"<div><span>"+name+"</span><b>"+(ok?"Placed":"Missed")+"</b></div>";
+  document.getElementById("dpills").innerHTML=row("TicketBank (t"+t+")",r.A)+row("Best fixed ticket (t34)",r.B)+row("Fresh random noise",r.C);
   drawMini(r);
   window._selDot=r; if(window.TB_showDot) window.TB_showDot(r);
 }
 function drawMini(r){
-  const c=document.getElementById("mini"); const d=devicePixelRatio||1; const w=c.clientWidth||320,h=w*0.75; c.width=w*d;c.height=h*d;c.style.width="100%";c.style.height=h+"px";
+  const c=document.getElementById("mini"); const d=devicePixelRatio||1; const w=c.parentElement.clientWidth||320,h=w*0.75; c.width=w*d;c.height=h*d;c.style.width="100%";c.style.height=h+"px";
   const g=c.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
   // top-down sketch: source bin (start region) on the left, target bins on the right
   const bx=w*.06,by=h*.12,bw=w*.46,bh=h*.76; g.strokeStyle=css("--line"); g.lineWidth=2; g.strokeRect(bx,by,bw,bh);
@@ -1270,29 +1229,36 @@ function drawMini(r){
   g.fillStyle=css("--muted"); g.font="10px "+css("--mono"); g.fillText("start bin",bx+4,by-4); g.fillText("target bins",w*.6,h*.18);
   if(!r) return;
   const px=bx+(r.y-Y0)/(Y1-Y0)*bw, py=by+(X1-r.x)/(X1-X0)*bh;
-  g.fillStyle=r[mode]?css("--ok"):css("--bad"); g.beginPath(); g.arc(px,py,9,0,7); g.fill();
+  g.fillStyle=css("--blue"); g.beginPath(); g.arc(px,py,9,0,7); g.fill();
   g.strokeStyle=css("--ink"); g.lineWidth=2; g.beginPath(); g.moveTo(px,py); g.lineTo(px+14*Math.cos(r.yaw),py-14*Math.sin(r.yaw)); g.stroke();
-  if(r[mode]){g.setLineDash([4,4]);g.strokeStyle=css("--muted");g.beginPath();g.moveTo(px,py);g.quadraticCurveTo((px+w*.7)/2,h*.05,w*.68+((r.p%2))*w*.17,h*.34+((r.p>>1)%2)*h*.28);g.stroke();g.setLineDash([])}
+  
 }
 const mapC=document.getElementById("map");
 function nearest(e){const b=mapC.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=144;
   for(const r of T){if(focusT!==null&&r.t!==focusT)continue;const px=geo.ox+(r.y-Y0)*geo.s,py=geo.oy+(X1-r.x)*geo.s,d=(px-mx)**2+(py-my)**2;if(d<bd){bd=d;best=r}}return best}
 mapC.addEventListener("click",e=>{const r=nearest(e);if(r){sel=r;detail(r);drawMap()}});
 const tip=document.getElementById("tip");
-mapC.addEventListener("mousemove",e=>{const r=nearest(e);if(r){tip.hidden=false;tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px";tip.textContent=`#${r.p} · t${String(r.t).padStart(2,"0")} · ${r[mode]?"success":"fail"}`;mapC.style.cursor="pointer"}else{tip.hidden=true;mapC.style.cursor="default"}});
+mapC.addEventListener("mousemove",e=>{const r=nearest(e);if(r){showChartTip(tip,e,"Start "+r.p+" · "+(color==="tix"?"TicketBank chose t"+String(r.t).padStart(2,"0"):color==="diff"?(r.A===r.B?"Same outcome":r.A?"TicketBank only":"t34 only"):label[mode]+(r[mode]?" placed":" missed")));mapC.style.cursor="pointer"}else tip.hidden=true});
 mapC.addEventListener("mouseleave",()=>tip.hidden=true);
-["A","B","C"].forEach(k=>document.getElementById("m-"+k).onclick=()=>{mode=k;["A","B","C"].forEach(j=>document.getElementById("m-"+j).setAttribute("aria-pressed",j===k));setRate();drawMap();if(sel)detail(sel)});
-[["out","c-out"],["tix","c-tix"],["diff","c-diff"]].forEach(([k,id])=>document.getElementById(id).onclick=()=>{color=k;["c-out","c-tix","c-diff"].forEach(j=>document.getElementById(j).setAttribute("aria-pressed",j===id));drawMap()});
+function mapView(view){
+  color=view;
+  ["A","B","C"].forEach(k=>document.getElementById("m-"+k).setAttribute("aria-pressed",color==="out"&&mode===k));
+  ["out","diff","tix"].forEach(k=>document.getElementById("c-"+k).setAttribute("aria-pressed",color===k));
+  setRate();drawMap();
+}
+["A","B","C"].forEach(k=>document.getElementById("m-"+k).onclick=()=>{mode=k;mapView("out")});
+["out","diff","tix"].forEach(k=>document.getElementById("c-"+k).onclick=()=>mapView(k));
 
 // ticket swatches: 28 values as 4 x 7 grid, diverging blue/gold
 const used=T.reduce((a,r)=>(a[r.t]=(a[r.t]||0)+1,a),{});
-const order=[...Array(NT).keys()].filter(i=>i>=32||used[i]).sort((a,b)=>(a===GB?-1:b===GB?1:(used[b]||0)-(used[a]||0)));
+const order=[...Array(NT).keys()].sort((a,b)=>(a===GB?-1:b===GB?1:(used[b]||0)-(used[a]||0)));
 const swEl=document.getElementById("sw");
 function swatch(i){const c=document.createElement("canvas");c.width=7;c.height=4;c.style.width="100%";c.style.aspectRatio="7/4";const g=c.getContext("2d"),v=DATA.P[i];
   for(let k=0;k<28;k++){const z=Math.max(-2.5,Math.min(2.5,v[k]))/2.5;g.fillStyle=z>=0?`rgba(37,99,201,${Math.abs(z)})`:`rgba(184,134,11,${Math.abs(z)})`;g.fillRect(k%7,Math.floor(k/7),1,1)}return c}
 for(const i of order){const b=document.createElement("button");b.className="sw"+(i===GB?" gt":"");b.setAttribute("aria-pressed","false");b.dataset.t=i;
-  const sr=M[i].reduce((s,v)=>s+v,0)/NP;b.appendChild(swatch(i));const l=document.createElement("div");l.innerHTML=`t${String(i).padStart(2,"0")} · ${(sr*100).toFixed(1)}%<br>${used[i]||0} picks`;b.appendChild(l);
-  b.onclick=()=>{focusT=focusT===i?null:i;syncSw();if(color==="diff")color="out";drawMap();document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"})};swEl.appendChild(b)}
+  const sr=M[i].reduce((s,v)=>s+v,0)/NP;b.appendChild(swatch(i));const l=document.createElement("div");l.innerHTML=`t${String(i).padStart(2,"0")} · ${(sr*100).toFixed(1)}%<br>${used[i]||0} ${used[i]===1?"pick":"picks"}`;b.appendChild(l);
+  if(!used[i]){b.disabled=true;b.title="No test starts assigned"}
+  b.onclick=()=>{focusT=focusT===i?null:i;syncSw();drawMap();document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"})};swEl.appendChild(b)}
 function syncSw(){swEl.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===focusT))}
 
 // build-a-bank lab: heatmap rows toggle tickets; rescued starts flash in the matrix and on the table map
@@ -1308,7 +1274,7 @@ function coveredBy(bank){const c=new Uint8Array(NP);for(const t of bank)for(let 
 const covOf=bank=>coveredBy(bank).reduce((s,v)=>s+v,0)/NP;
 BK.shown=covOf(BK.bank);
 // greedy reference curve over all 64 tickets, starting from the best single ticket
-const GREEDY=(()=>{const out=[],pick=[];let c=new Uint8Array(NP);for(let k=0;k<12;k++){let bt=-1,bg=-1;
+const GREEDY=(()=>{const out=[],pick=[];let c=new Uint8Array(NP);for(let k=0;k<NT;k++){let bt=-1,bg=-1;
   for(let t=0;t<NT;t++){if(pick.includes(t))continue;let g=0;for(let j=0;j<NP;j++)if(!c[j]&&M[t][j])g++;if(g>bg||(g===bg&&SUCC[t]>SUCC[bt])){bg=g;bt=t}}
   pick.push(bt);for(let j=0;j<NP;j++)if(M[bt][j])c[j]=1;out.push({t:bt,v:c.reduce((s,v)=>s+v,0)/NP})}return out})();
 
@@ -1319,13 +1285,13 @@ function setBank(next,why){
   BK.bank=next;
   if(why)toast(n?`${why} rescues ${n} start${n>1?"s":""}`:`${why} adds no new starts`);
   chips();kick()}
-function toggle(t){
+function toggle(t){if(t===GB)return;
   if(BK.bank.includes(t)){if(BK.bank.length===1)return;setBank(BK.bank.filter(x=>x!==t));toast(`${tid(t)} removed`)}
   else setBank([...BK.bank,t],"+ "+tid(t))}
 function greedyStep(){const c=coveredBy(BK.bank);let bt=-1,bg=0;
   for(const t of rowsVis()){if(BK.bank.includes(t))continue;let g=0;for(let j=0;j<NP;j++)if(!c[j]&&M[t][j])g++;if(g>bg){bg=g;bt=t}}
   if(bt<0)return false;setBank([...BK.bank,bt],"greedy + "+tid(bt));return BK.bank.length<10}
-function stopPlay(){clearInterval(BK.play);BK.play=null;document.getElementById("bplay").textContent="▶ Let greedy build it"}
+function stopPlay(){clearInterval(BK.play);BK.play=null;document.getElementById("bplay").textContent="▶ Auto-add tickets"}
 document.getElementById("bplay").onclick=()=>{
   if(BK.play){stopPlay();return}
   setBank([GB]);document.getElementById("bplay").textContent="❚❚ Stop";
@@ -1335,12 +1301,19 @@ function seg(ids,on){ids.forEach(id=>document.getElementById(id).setAttribute("a
 function resort(s){BK.sort=s;seg(["bs-diff","bs-pos"],s==="diff"?"bs-diff":"bs-pos");BK.x0=BK.x.slice();BK.tx=targetX();BK.ts=still?1:0;kick()}
 document.getElementById("bs-diff").onclick=()=>resort("diff");
 document.getElementById("bs-pos").onclick=()=>resort("pos");
-function rows(all){BK.all=all;seg(["br-32","br-64"],all?"br-64":"br-32");if(!all)setBank(BK.bank.filter(t=>t>=32||t===GB));bankDraw()}
+function rows(all){BK.all=all;refreshPicker();seg(["br-32","br-64"],all?"br-64":"br-32");if(!all)setBank(BK.bank.filter(t=>t>=32||t===GB));bankDraw()}
 document.getElementById("br-32").onclick=()=>rows(false);
 document.getElementById("br-64").onclick=()=>rows(true);
-function chips(){
+const picker=document.getElementById("ticketpicker");
+function refreshPicker(){
+  picker.replaceChildren(new Option("Select a ticket…",""));
+  rowsVis().filter(t=>t!==GB).forEach(t=>picker.add(new Option((BK.bank.includes(t)?"Remove ":"Add ")+tid(t),String(t))));
+}
+picker.addEventListener("change",()=>{if(picker.value!==""){stopPlay();toggle(Number(picker.value))}});
+refreshPicker();
+function chips(){refreshPicker();
   const el=document.getElementById("tchips");
-  el.innerHTML=BK.bank.map(t=>`<button class="${t===GB?"gt":""}" data-t="${t}" title="${t===GB?"the floor ticket stays":"remove"}">${tid(t)} · ${(SUCC[t]*100).toFixed(0)}%${t===GB?"":" ✕"}</button>`).join("");
+  el.innerHTML=BK.bank.map(t=>`<button class="${t===GB?"gt":""}" data-t="${t}" title="${t===GB?"the best fixed ticket stays":"remove"}">${tid(t)} · ${(SUCC[t]*100).toFixed(1)}%${t===GB?"":" ✕"}</button>`).join("");
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggle(+b.dataset.t))}
 
 let geoH=null,geoM=null,running=false,lastT=0;
@@ -1355,7 +1328,7 @@ function tick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;let busy=false;
 
 function bankDraw(){drawHeat2();drawBmap();drawCurve2();
   const c=covOf(BK.bank);document.getElementById("covn").textContent=(BK.shown*100).toFixed(1)+"%";
-  document.getElementById("covsub").textContent=`${BK.bank.length} ticket${BK.bank.length>1?"s":""} · ${Math.round(c*NP)} of 1,000 starts · any ticket at all: 99.9%`}
+  document.getElementById("covsub").textContent=`${BK.bank.length} ticket${BK.bank.length>1?"s":""} · ${Math.round(c*NP)} of 1,000 starts · all 64 tickets together cover 99.9%`}
 
 function drawHeat2(){
   const c=document.getElementById("heat2"),R=rowsVis(),rh=BK.all?5:9,top=4,L=44,strip=16;
@@ -1386,9 +1359,9 @@ function drawBmap(){
   g.fillStyle=css("--bg");g.fillRect(ox,oy,s*(Y1b-Y0b),s*(X1b-X0b));g.strokeStyle=css("--line");g.strokeRect(ox,oy,s*(Y1b-Y0b),s*(X1b-X0b));
   g.fillStyle=css("--muted");g.font="10px "+css("--mono");
   for(let v=-0.4;v<=-0.08;v+=0.1)g.fillText("−"+Math.abs(v).toFixed(1),ox+(v-Y0b)*s-11,oy+s*(X1b-X0b)+13);
-  g.fillText("can y (m) · each dot is one training start",ox,oy+s*(X1b-X0b)+26);
+  g.fillText("y (m)",ox+s*(Y1b-Y0b)/2-15,oy+s*(X1b-X0b)+26);
   g.textAlign="right";for(let v=0;v<=0.21;v+=0.1)g.fillText(v.toFixed(1),ox-5,oy+(X1b-v)*s+4);g.textAlign="left";
-  g.save();g.translate(ox-34,oy+s*(X1b-X0b)/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText("can x (m)",0,0);g.restore();
+  g.save();g.translate(ox-34,oy+s*(X1b-X0b)/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText("x (m)",0,0);g.restore();
   const cov=coveredBy(BK.bank),blue=css("--blue"),bad=css("--bad"),grey=css("--grey"),ok=css("--ok");
   for(let j=0;j<NP;j++){const [x,y]=P(j);
     if(cov[j]){g.fillStyle=blue;g.globalAlpha=.75;g.beginPath();g.arc(x,y,2.6,0,7);g.fill()}
@@ -1399,17 +1372,17 @@ function drawBmap(){
 
 function drawCurve2(){
   const c=document.getElementById("curve2");const [g,w,h]=fit(c,190);
-  const L=40,R=w-10,T=12,B=h-26,y=v=>B-(v-0.9)/(1.0-0.9)*(B-T),x=k=>L+(k-1)/11*(R-L);
+  const L=40,R=w-10,T=12,B=h-26,y=v=>B-(v-0.9)/(1.0-0.9)*(B-T),limit=Math.max(12,Math.ceil(BK.bank.length/4)*4),x=k=>L+(k-1)/(limit-1)*(R-L);
   g.font="10px "+css("--mono");g.strokeStyle=css("--line");g.fillStyle=css("--muted");g.lineWidth=1;
   for(const v of [0.9,0.95,1.0]){g.beginPath();g.moveTo(L,y(v));g.lineTo(R,y(v));g.stroke();g.fillText((v*100).toFixed(0)+"%",4,y(v)+3)}
-  for(const k of [1,4,8,12])g.fillText(k,x(k)-3,B+13);g.fillText("tickets in the bank",R-112,B+24);
+  for(const k of [1,Math.round(limit/3),Math.round(2*limit/3),limit])g.fillText(k,x(k)-3,B+13);g.fillText("tickets in the bank",R-112,B+24);
   g.setLineDash([4,4]);g.strokeStyle=css("--ink");g.beginPath();g.moveTo(L,y(.9647));g.lineTo(R,y(.9647));g.stroke();g.setLineDash([]);
-  g.fillStyle=css("--ink");g.fillText("real selector, new starts 96.5%",R-196,y(.9647)+12);
-  g.strokeStyle=css("--blue");g.lineWidth=2;g.beginPath();GREEDY.forEach((p,i)=>i?g.lineTo(x(i+1),y(p.v)):g.moveTo(x(1),y(p.v)));g.stroke();
-  g.fillStyle=css("--blue");g.fillText("greedy",x(12)-36,y(GREEDY[11].v)-6);
-  const K=Math.min(12,BK.bank.length),v=Math.max(.9,BK.shown);
+  g.fillStyle=css("--ink");g.fillText("test success 96.5%",R-117,y(.9647)+12);
+  g.strokeStyle=css("--blue");g.lineWidth=2;g.beginPath();GREEDY.slice(0,limit).forEach((p,i)=>i?g.lineTo(x(i+1),y(p.v)):g.moveTo(x(1),y(p.v)));g.stroke();
+  
+  const K=BK.bank.length,v=Math.max(.9,BK.shown);
   g.fillStyle=css("--gold");g.beginPath();g.arc(x(K),y(v),6,0,7);g.fill();g.strokeStyle=css("--panel");g.lineWidth=2;g.stroke();
-  g.fillStyle=css("--ink");g.font="600 11px "+css("--body");g.fillText("your bank",Math.min(x(K)+9,R-60),y(v)+4)}
+  g.fillStyle=css("--ink");g.font="600 11px "+css("--body");g.fillText(K+" selected",Math.min(x(K)+10,R-76),y(v)+(v>.98?20:4))}
 
 const h2=document.getElementById("heat2"),bm=document.getElementById("bmap");
 function heatHit(e){if(!geoH)return null;const b=h2.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,G=geoH;
@@ -1417,24 +1390,18 @@ function heatHit(e){if(!geoH)return null;const b=h2.getBoundingClientRect(),mx=e
   if(mx>G.L){const f=(mx-G.L)/(G.w-G.L);let bd=1e9;const o=colOrder();const j=o[Math.max(0,Math.min(NP-1,Math.floor(f*NP)))];col=j;}
   return {row:ri>=0&&ri<G.R.length?G.R[ri]:null,ri,col}}
 h2.addEventListener("mousemove",e=>{const r=heatHit(e);if(!r)return;BK.hr=r.row===null?-1:r.ri;BK.hc=r.col;
-  if(r.row!==null&&r.col>=0){tip.hidden=false;tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px";
-    tip.textContent=`${tid(r.row)} · start #${40000+r.col} · ${M[r.row][r.col]?"success":"fail"} · click to ${BK.bank.includes(r.row)?"remove":"add"}`}else tip.hidden=true;
+  if(r.row!==null&&r.col>=0){showChartTip(tip,e,`${tid(r.row)} · start #${40000+r.col} · ${M[r.row][r.col]?"success":"fail"} · ${r.row===GB?"best fixed ticket":BK.bank.includes(r.row)?"click to remove":"click to add"}`)}else tip.hidden=true;
   bankDraw()});
 h2.addEventListener("mouseleave",()=>{tip.hidden=true;BK.hr=-1;BK.hc=-1;bankDraw()});
 h2.addEventListener("click",e=>{const r=heatHit(e);if(r&&r.row!==null){stopPlay();toggle(r.row)}});
 bm.addEventListener("mousemove",e=>{if(!geoM)return;const b=bm.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=100;
   for(let j=0;j<NP;j++){const [x,y]=geoM.P(j),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=j}}
-  BK.hc=best;if(best>=0){const n=CNT[best],ins=BK.bank.filter(t=>M[t][best]).map(tid);tip.hidden=false;tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px";
-    tip.textContent=`start #${40000+best} · solved by ${n} of 64 tickets${ins.length?" · in your bank: "+ins.join(", "):" · none in your bank"}`}else tip.hidden=true;bankDraw()});
+  BK.hc=best;if(best>=0){const n=CNT[best],ins=BK.bank.filter(t=>M[t][best]).map(tid);showChartTip(tip,e,`start #${40000+best} · solved by ${n} of 64 tickets${ins.length?" · in your bank: "+ins.join(", "):" · none in your bank"}`)}else tip.hidden=true;bankDraw()});
 bm.addEventListener("mouseleave",()=>{tip.hidden=true;BK.hc=-1;bankDraw()});
 chips();
 
 
-// table
-(function(){const a=DATA.a,rows=[["TicketBank (selector, GT ticket as floor)","A","var(--blue)"],["Simple nearest-start chooser","D","var(--grey)"],["Can's best ticket (Golden-Ticket style)","B","var(--gold)"],["Fresh noise every episode","C","var(--grey)"]];
-  let h=`<thead><tr><th>Method</th><th class="r">Success</th><th class="r">95% CI</th><th style="width:30%"></th></tr></thead><tbody>`;
-  for(const [n,k,c] of rows){const r=a.rates[k],w=a.wilson[k];h+=`<tr><td>${n}</td><td class="r"><b>${(r*100).toFixed(1)}%</b></td><td class="r muted">${(w[0]*100).toFixed(1)}–${(w[1]*100).toFixed(1)}</td><td><div class="bar"><i style="width:${r*100}%;background:${c}"></i></div></td></tr>`}
-  document.getElementById("tbl").innerHTML=h+"</tbody>"})();
+
 
 function all(){drawMap();bankDraw();drawMini(sel)}
 setRate(); all();
@@ -1508,7 +1475,9 @@ function Viewer(box,presets,onFrame,ds,ext){ds=ds||CAN;const C=ds.C,DYN=ds.DYN,n
   V.set=list=>{V.inst.forEach(I=>scene.remove(I.g));V.inst=list.map(s=>s.real?make(s.ep,real,s.col,true):make(s.ep,ghost(new THREE.Color(s.col),s.op),s.col,false));
     V.f=0;V.hold=0;V.end=Math.max(...V.inst.map(I=>I.ep.n))-1;V.frame()};
   V.frame=()=>{V.inst.forEach(I=>pose(I,V.f));onFrame&&onFrame(V)};
-  V.view=i=>{const p=presets[i];cam.position.set(C.x+p[0],C.y+p[1],C.z+p[2]);ctl.target.copy(C);ctl.update()};
+  V.view=i=>{const p=presets[i];cam.position.set(C.x+p[0],C.y+p[1],C.z+p[2]);ctl.target.copy(C);ctl.update();
+    box.querySelectorAll(".cams button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j))};
+  ctl.addEventListener("start",()=>box.querySelectorAll(".cams button").forEach(b=>b.setAttribute("aria-pressed","false")));
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
   new ResizeObserver(size).observe(box);new IntersectionObserver(es=>{V.visible=es[0].isIntersecting}).observe(box);
   let last=performance.now();
@@ -1518,7 +1487,7 @@ function Viewer(box,presets,onFrame,ds,ext){ds=ds||CAN;const C=ds.C,DYN=ds.DYN,n
     requestAnimationFrame(loop)})(last);
   size();V.view(0);return V}
 
-const status=(I,f)=>f>=I.ep.n-1?(I.ep.ok?`<b style="color:var(--ok)">✓ placed · ${sec(I.ep.n)}</b>`:`<b style="color:var(--bad)">✗ not placed · ${sec(I.ep.n)}</b>`):`<span class="muted">running</span>`;
+const status=(I,f)=>f>=I.ep.n-1?(I.ep.ok?`<b style="color:var(--ok)">✓ placed · ${sec(I.ep.n-1)}</b>`:`<b style="color:var(--bad)">✗ not placed · ${sec(I.ep.n-1)}</b>`):``;
 
 // hero viewer
 const hud=document.getElementById("hud"),scrub=document.getElementById("scrub"),clock=document.getElementById("clock"),cap=document.getElementById("v3cap"),ttl=document.getElementById("v3title");
@@ -1534,12 +1503,11 @@ if(!H){fail();return}
 function build(){
   if(mode==="duel"){const d=DUEL[di];
     H.set([{ep:CAN.EP[d.p+":"+d.a],real:true,col:css("--blue")},{ep:CAN.EP[d.p+":34"],col:css("--gold"),op:.45}]);
-    ttl.textContent=d.lost?"An honest loss: here the bank's pick fails.":"Same start. Two tickets. Only one places the can.";
-    cap.innerHTML=d.lost?`Start #${d.p}. TicketBank chose t${d.a} and failed, while the single best ticket t34 (gold ghost) succeeded. This happens on 29 of 1,500 test starts. The reverse happens on 95.`
-      :`Start #${d.p} from the Gate 3 test. The solid robot uses the ticket TicketBank chose (t${d.a}). The gold ghost uses the single best ticket, t34, on the exact same start. Both are real recorded episodes, and each outcome matches the logged result.`;
+    ttl.textContent="Can placement with two tickets";
+    cap.textContent=`Start #${d.p} · TicketBank (t${d.a}) ${d.lost?"missed":"placed the can"}. The fixed ticket (t34) ${d.lost?"placed the can":"missed"}.`;
   }else{H.set(FAN.t.map(t=>{const e=CAN.EP[FAN.p+":"+t];return {ep:e,col:css(e.ok?"--blue":"--bad"),op:e.ok?.3:.24}}));
-    ttl.textContent="One start, eight tickets: the noise is the steering wheel.";
-    cap.innerHTML=`Start #${FAN.p} from the training bank. Same policy weights, same start, eight different 28-number tickets. Four place the can (blue) and four never do (red). The lines trace the gripper.`}
+    ttl.textContent="Eight gripper paths from one start";
+    cap.innerHTML=`Start #${FAN.p} from the training bank. Same policy weights, same start, eight different 28-number tickets. Four place the can (blue) and four miss (red). The lines trace the gripper.`}
   scrub.max=H.end;starts()}
 function starts(){const el=document.getElementById("starts");el.hidden=mode!=="duel";
   el.innerHTML=DUEL.map((d,i)=>`<button aria-pressed="${i===di}" data-i="${i}">${d.lost?"A loss":"Start "+"ABCD"[i]}</button>`).join("");
@@ -1557,16 +1525,17 @@ const mbox=document.getElementById("mini3d"),mhud=document.getElementById("minih
 let M=null,token=0;
 async function showDot(r){
   const my=++token, cap=document.getElementById("vidcap");
-  if(!r||!window.TB_REPLAYS||!window.TB_REPLAYS.has(r.p)){mbox.hidden=true;sketch.hidden=false;cap.textContent=r?`start #${r.p} · no 3D replay recorded for this start`:"";return}
+  mbox.hidden=true;sketch.hidden=false;
+  if(!r||!window.TB_REPLAYS||!window.TB_REPLAYS.has(r.p)){cap.textContent=r?`Starting position only · no saved replay`:"";return}
   cap.textContent=`loading replay of start #${r.p}…`;
-  let j;try{j=await (await fetch(`replays/${r.p}.json`)).json()}catch(e){cap.textContent="Replay failed to load. Click the dot again to retry.";return}
+  let j;try{j=await (await fetch(`replays/${r.p}.json`)).json()}catch(e){if(my!==token)return;cap.textContent="Replay failed to load. Click the dot again to retry.";return}
   if(my!==token)return;
   sketch.hidden=true;mbox.hidden=false;
   if(!M)M=Viewer(mbox,[[2.2,-1.85,1.0],[2.8,0,.45],[.0001,0,2.9]],V=>{mhud.innerHTML=V.inst.map((I,i)=>`<div class="chip"><i style="background:var(--${i?"gold":"blue"})"></i>${i?"t34":"pick t"+String(I.ep.t).padStart(2,"0")} ${status(I,V.f)}</div>`).join("")});
-  if(!M){mbox.hidden=true;sketch.hidden=false;return}
+  if(!M){mbox.hidden=true;sketch.hidden=false;cap.textContent="Starting position only · 3D view unavailable";return}
   const eps=j.eps.map(e=>({...e,D:unq(e.q)})),pick=eps.find(e=>e.t===r.t)||eps[0],gb=eps.find(e=>e.t===34&&e!==pick);
   const list=[{ep:pick,real:true,col:css("--blue")}];if(gb)list.push({ep:gb,col:css("--gold"),op:.45});
-  M.set(list);cap.textContent=`real replay · start #${r.p}${gb?" · gold ghost = t34":" · TicketBank picked t34 here"}`}
+  M.set(list);cap.textContent=`Saved replay · ${gb?"Gold shows t34":"TicketBank chose t34"}`}
 window.TB_showDot=showDot;
 if(window._selDot)showDot(window._selDot);
 
@@ -1574,7 +1543,7 @@ if(window._selDot)showDot(window._selDot);
 (function(){if(!R3T)return;const box=document.getElementById("v3t");if(!box)return;
   const T=DS(R3T,d=>{const B=n=>{const i=R3T.bodies.indexOf(n);return [d.ST[i*7],d.ST[i*7+1],d.ST[i*7+2]]},a=B("transport_start_bin_root"),b=B("transport_target_bin_root");
     return new THREE.Vector3((a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(a[2],b[2])+.15)},R3T.eef);
-  const LBL={floor:"floor ticket g16_9 (best single)",g20_17:"ticket g20_17"};
+  const LBL={floor:"g16_9",g20_17:"g20_17"};
   const DU=[...new Set(R3T.eps.map(e=>e.pose))].map(p=>{const f=T.EP[p+":floor"],g=T.EP[p+":g20_17"];return f&&g?{p,f,g}:null}).filter(Boolean)
     .sort((x,y)=>(y.f.ok-x.f.ok)||(x.p-y.p));
   if(!DU.length)return;
@@ -1584,9 +1553,16 @@ if(window._selDot)showDot(window._selDot);
   if(!V){document.getElementById("v3tmsg").hidden=false;return}
   V.speed=2;let di=0;
   function build(){const d=DU[di];V.set([{ep:d.f,real:true,col:css("--blue")},{ep:d.g,col:css("--gold"),op:.4}]);scrub.max=V.end;
-    const w=d.f.ok?"the floor ticket":"g20_17";
-    cap.innerHTML=`Start #${d.p} from the fixed-hammer Transport test (E-29). Two robots hand the hammer across; the solid robots use the floor ticket g16_9, the gold ghosts use g20_17. Here ${w} delivers and the other does not. Over 1,000 starts, the floor wins alone on 201 and g20_17 wins alone on 72, so a perfect chooser would gain 7.2 points. But no selector we trained could tell those 72 starts apart from the rest (−0.78 pp, p = 0.76). Both are real recorded episodes and each outcome matches the logged result.`;
-    const el=document.getElementById("startst");el.innerHTML=DU.map((x,i)=>`<button aria-pressed="${i===di}" data-i="${i}">${x.f.ok?"Floor wins":"g20_17 wins"} · #${x.p}</button>`).join("");
+    cap.textContent="Start "+d.p+" · Only the "+(d.f.ok?"solid pair (g16_9)":"gold pair (g20_17)")+" delivered the hammer.";
+    const el=document.getElementById("startst");
+    el.replaceChildren(...DU.map((x,i)=>{
+      const b=document.createElement("button");
+      b.textContent=String.fromCharCode(65+i)+" · "+(x.f.ok?"Solid wins":"Gold wins");
+      b.dataset.i=i;b.title="Start "+x.p;
+      b.setAttribute("aria-label",b.textContent+", start "+x.p);
+      b.setAttribute("aria-pressed",i===di);
+      return b;
+    }));
     el.querySelectorAll("button").forEach(b=>b.onclick=()=>{di=+b.dataset.i;build()})}
   [0,1,2].forEach(i=>document.getElementById("camt-"+i).onclick=()=>V.view(i));
   const pb=document.getElementById("playt"),setPlay=v=>{V.playing=v;pb.textContent=v?"❚❚":"▶";pb.setAttribute("aria-label",v?"Pause":"Play")};
@@ -1595,6 +1571,18 @@ if(window._selDot)showDot(window._selDot);
   [1,2].forEach(s=>document.getElementById("spt-"+s).onclick=()=>{V.speed=s;[1,2].forEach(j=>document.getElementById("spt-"+j).setAttribute("aria-pressed",j===s))});
   build()})();
 })();
+</script>
+<script>
+function revealSection(){
+ const target=document.getElementById(location.hash.slice(1));
+ document.getElementById("paths").hidden=!target?.closest("#paths");
+ if(!target)return;
+ for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ requestAnimationFrame(()=>target.scrollIntoView());
+}
+document.addEventListener('toggle',e=>{if(e.target.matches('details[open]'))requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))},true);
+window.addEventListener('hashchange',revealSection);
+window.addEventListener('load',revealSection);
 </script>
 
 
