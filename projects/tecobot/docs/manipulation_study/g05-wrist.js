@@ -24,7 +24,7 @@ async function showWrist() {
   const poses = new Float32Array(bytes);
   const wrist = meta.bodies.find(body => body.name === "gripper_base");
   if (!root || !wrist || poses.length !== meta.track.rows * meta.track.stride_f32)
-    throw new Error("G05 wrist or saved pose is missing");
+    throw new Error("gripper wrist or saved pose is missing");
 
   // Phase 8 flattens the rigid bodies under its MuJoCo-to-Y-up root.
   // Each body receives its saved world pose once, at the initial sample.
@@ -58,13 +58,13 @@ async function showWrist() {
   scene.add(key);
 
   const bounds = new THREE.Box3().setFromObject(root);
-  if (bounds.isEmpty()) throw new Error("G05 wrist mesh is missing");
+  if (bounds.isEmpty()) throw new Error("gripper wrist mesh is missing");
   const {center, radius} = bounds.getBoundingSphere(new THREE.Sphere());
   const host = document.getElementById("view");
   const renderer = new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute("aria-label", "G05 wrist. Arrow keys pan. Use the zoom and reset buttons above.");
+  renderer.domElement.setAttribute("aria-label", "gripper wrist. Arrow keys pan. Use the zoom and reset buttons above.");
   host.append(renderer.domElement);
   const camera = new THREE.PerspectiveCamera(37, 1, .005, 10);
   const controls = new OrbitControls(camera, renderer.domElement);

@@ -118,12 +118,18 @@ gripper.addEventListener("change", () => {
 const task = document.querySelector("#task");
 const video = document.querySelector("#task-video");
 const taskCaption = document.querySelector("#task-caption");
-const captionTrack = video.querySelector("track");
+const captionTrack = document.createElement("track");
+captionTrack.kind = "captions";
+captionTrack.srclang = "en";
+captionTrack.label = "English";
 task.addEventListener("change", () => {
   const [option] = task.selectedOptions;
   video.pause();
   captionTrack.remove();
-  if (option.dataset.captions) video.append(captionTrack);
+  if (option.dataset.captions) {
+    captionTrack.src = option.dataset.captions;
+    video.append(captionTrack);
+  }
   video.src = option.value;
   video.poster = option.dataset.poster;
   video.setAttribute("aria-label", option.textContent);

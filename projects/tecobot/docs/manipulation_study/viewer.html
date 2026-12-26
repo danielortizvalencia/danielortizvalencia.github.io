@@ -42,7 +42,7 @@ function draw(){frame=0;const mesh=models[model.selectedIndex];if(!mesh)return;
    gl.uniform2f(uniform('scale'),focal*h/w,focal);
  }
  gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);
- status(mesh.xml+'   ·   Drag to rotate   ·   Scroll to zoom');document.body.dataset.rendered=String(model.selectedIndex)}
+ status('Drag to rotate   ·   Scroll to zoom');document.body.dataset.rendered=String(model.selectedIndex)}
 async function loadMesh(data,i){try{const bytes=Uint8Array.from(atob(data.mesh),x=>x.charCodeAt(0));const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const vao=gl.createVertexArray();gl.bindVertexArray(vao);
  const v=new Float32Array(raw,0,data.n*6),f=new Uint32Array(raw,data.n*24);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
