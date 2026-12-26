@@ -102,15 +102,21 @@
     </article>
 
     <article class="entry">
-      <span class="entry-thumb">
-        <img src="assets/thumbs/tecobot-pilot-render.jpg" alt="TeCoRobot pilot simulation with the soft arm bending toward an orange target" loading="lazy" width="1000" height="625" />
-      </span>
+      <figure style="max-width:320px">
+        <a href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer" style="display:block">
+          <span class="entry-thumb">
+            <img src="projects/tecobot/portfolio/g05_showcase/rebuild/workbench_media/poster.webp" alt="TeCoBot above a wooden block and a target ring" loading="lazy" style="transform:scale(1.6); transform-origin:50% 54%" />
+          </span>
+          <span class="entry-links" style="color:var(--orange-deep); font-weight:600">Explore both demos</span>
+        </a>
+        <figcaption class="entry-authors">Simulation · Watch the drawer open, then see the gripper grasp, lift, and release a block.</figcaption>
+      </figure>
       <div>
-        <span class="entry-tag">Soft Robotics</span>
-        <span class="entry-title entry-title--plain">TeCoRobot: learned control for a soft manipulator</span>
+        <a class="entry-title" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer">TeCoBot: a soft tensegrity arm driven by three cables</a>
         <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span>, advised by Dr. Zhao</div>
         <div class="entry-venue">Colorado State University, 2026, in progress</div>
-        <p class="entry-blurb">I am the computing side of a mechanical robotics lab, taking a soft manipulator toward a vision-language-action policy. Preliminary design review complete; currently building the inverse kinematics.</p>
+        <p class="entry-blurb">In two MuJoCo demos, TeCoBot opens and closes an empty drawer and transfers one wooden block. SmolVLM used an overhead RGB image to choose the approach to the block. Both demos use prescribed arm motion.</p>
+        <p class="entry-blurb">Next, I’ll validate direct cable control in simulation, then test whether camera feedback helps TeCoBot adjust its grasp and recover from errors. Autonomous task completion and hardware validation remain future work.</p>
       </div>
     </article>
 
