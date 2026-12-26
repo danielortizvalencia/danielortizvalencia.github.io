@@ -37,12 +37,12 @@ const metrics = [
 ];
 
 function configurePage() {
-  document.title = "TeCoBot G05 · Recorded empty-drawer replay";
-  document.querySelector(".eyebrow").textContent = "TeCoBot G05 · MuJoCo drawer";
+  document.title = "TeCoBot · Recorded empty-drawer replay";
+  document.querySelector(".eyebrow").textContent = "TeCoBot · MuJoCo drawer";
   document.querySelector(".intro").textContent =
     "Explore the verified empty-drawer cycle. Prescribed arm motion drives simulated gripper contact and the passive drawer.";
   document.querySelector(".environments [aria-current]").removeAttribute("aria-current");
-  document.querySelector(".environments a:last-child").setAttribute("aria-current","page");
+  document.querySelector(".environments a[href='?scene=drawer']").setAttribute("aria-current","page");
   document.querySelector(".replay-layout").closest("section").setAttribute("aria-label","Recorded 3D drawer replay");
   const strip = document.getElementById("event-strip");
   strip.classList.add("drawer-events");
