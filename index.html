@@ -122,37 +122,20 @@
 
 
     <article class="entry">
-      <a class="entry-thumb" href="papers/fsds-fusion/" aria-label="Read: Incremental LiDAR-Camera Sensor Fusion">
+      <a class="entry-thumb" href="papers/formula-student-driverless/" aria-label="Read Formula Student Driverless Simulator">
         <video autoplay src="assets/papers/videos/fsds-fusion/fsds-demo.mp4" muted loop playsinline preload="metadata" width="920" height="518"></video>
       </a>
       <div>
-        <span class="entry-tag">Perception</span>
-        <a class="entry-title" href="papers/fsds-fusion/">Incremental LiDAR-Camera Sensor Fusion for Reactive Cone Following in the Formula Student Driverless Simulator</a>
+        <span class="entry-tag">Perception &amp; Control</span>
+        <a class="entry-title" href="papers/formula-student-driverless/">Formula Student Driverless Simulator</a>
         <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span>, RAM Racing Driverless</div>
-        <div class="entry-venue">Formula Student Driverless Simulator, 2026</div>
+        <div class="entry-venue">Colorado State University, 2026</div>
         <div class="entry-links">
-          <a href="papers/fsds-fusion/">Website</a><span class="sep">/</span>
-          <a href="assets/papers/fsds-fusion.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">/</span>
-          <span class="muted">arXiv soon</span>
+          <a href="papers/formula-student-driverless/">Website</a><span class="sep">/</span>
+          <a href="assets/papers/fsds-fusion.pdf" target="_blank" rel="noopener">Fusion PDF</a><span class="sep">/</span>
+          <a href="assets/papers/fsds-rl-sac-ppo.pdf" target="_blank" rel="noopener">Steering PDF</a>
         </div>
-        <p class="entry-blurb">A LiDAR-only controller completes laps but weaves on every straight, because it cannot tell blue cones from yellow. Fusing a YOLOv5 detector with LiDAR depth brings both sensors into agreement at 6 cm and removes the oscillation.</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <a class="entry-thumb" href="papers/rl-sac-ppo/" aria-label="Read: Reinforcement Learning for Steering Control">
-        <img src="assets/papers/videos/rl-sac-ppo/hero-poster.jpg" alt="The FSAE car driving a cone-lined track in simulation" loading="lazy" />
-      </a>
-      <div>
-        <span class="entry-tag">Reinforcement Learning</span>
-        <a class="entry-title" href="papers/rl-sac-ppo/">Reinforcement Learning for Steering Control in the Formula Student Driverless Simulator: Structural Failure Modes of Soft Actor-Critic and the Case for PPO</a>
-        <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
-        <div class="entry-venue">Electrical &amp; Computer Engineering, Colorado State University, 2026</div>
-        <div class="entry-links">
-          <a href="papers/rl-sac-ppo/">Website</a><span class="sep">/</span>
-          <a href="assets/papers/fsds-rl-sac-ppo.pdf" target="_blank" rel="noopener">PDF</a>
-        </div>
-        <p class="entry-blurb">Six training runs of Soft Actor-Critic, all six collapsed. The failures trace to three structural properties of the algorithm rather than to tuning, and PPO removes all three by construction.</p>
+        <p class="entry-blurb">A proportional controller using LiDAR–camera fusion reduced weaving on straights. In a separate study, I used ground-truth cone positions from the simulator to train steering policies with SAC and PPO.</p>
       </div>
     </article>
 
