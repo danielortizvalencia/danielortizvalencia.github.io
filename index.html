@@ -33,6 +33,15 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><filter id="ticket-highlights" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.0 0.014 0.0244 0.0337 0.0424 0.0507 0.0587 0.0664 0.0739 0.0812 0.0883 0.0953 0.1022 0.109 0.1156 0.1222 0.1287 0.135 0.1414 0.1476 0.1538 0.1599 0.166 0.172 0.178 0.1839 0.1898 0.1956 0.2014 0.2072 0.2129 0.2186 0.2243 0.23 0.2356 0.2412 0.2469 0.2525 0.2582 0.2638 0.2695 0.2752 0.281 0.2868 0.2927 0.2987 0.3048 0.311 0.3173 0.3238 0.3305 0.3375 0.3447 0.3522 0.3601 0.3686 0.3779 0.3884 0.4009 0.4166 0.4379 0.4691 0.5177 0.5969 0.73"/>
+      <feFuncG type="table" tableValues="0.0 0.014 0.0244 0.0337 0.0424 0.0507 0.0587 0.0664 0.0739 0.0812 0.0883 0.0953 0.1022 0.109 0.1156 0.1222 0.1287 0.135 0.1414 0.1476 0.1538 0.1599 0.166 0.172 0.178 0.1839 0.1898 0.1956 0.2014 0.2072 0.2129 0.2186 0.2243 0.23 0.2356 0.2412 0.2469 0.2525 0.2582 0.2638 0.2695 0.2752 0.281 0.2868 0.2927 0.2987 0.3048 0.311 0.3173 0.3238 0.3305 0.3375 0.3447 0.3522 0.3601 0.3686 0.3779 0.3884 0.4009 0.4166 0.4379 0.4691 0.5177 0.5969 0.73"/>
+      <feFuncB type="table" tableValues="0.0 0.014 0.0244 0.0337 0.0424 0.0507 0.0587 0.0664 0.0739 0.0812 0.0883 0.0953 0.1022 0.109 0.1156 0.1222 0.1287 0.135 0.1414 0.1476 0.1538 0.1599 0.166 0.172 0.178 0.1839 0.1898 0.1956 0.2014 0.2072 0.2129 0.2186 0.2243 0.23 0.2356 0.2412 0.2469 0.2525 0.2582 0.2638 0.2695 0.2752 0.281 0.2868 0.2927 0.2987 0.3048 0.311 0.3173 0.3238 0.3305 0.3375 0.3447 0.3522 0.3601 0.3686 0.3779 0.3884 0.4009 0.4166 0.4379 0.4691 0.5177 0.5969 0.73"/>
+    </feComponentTransfer>
+  </filter></defs>
+</svg>
 
 <header class="site-header">
   <div class="site-header-inner">
@@ -77,8 +86,8 @@
     <h2 class="section-title">Research</h2>
 
     <article class="entry">
-      <a class="entry-thumb" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer" aria-label="Watch TeCoBot open a drawer in simulation">
-        <video src="projects/tecobot/working/setups/g05_showcase_drawer_v1/runs/014_guarded_cycle/replay/synchronized.mp4" muted loop playsinline preload="metadata" width="960" height="360" style="object-position:right center; transform:scale(1.21); transform-origin:right center"></video>
+      <a class="entry-thumb" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=workbench" aria-label="Explore the TeCoBot block transfer in the 360-degree workbench">
+        <video id="workbench-preview" src="projects/tecobot/portfolio/g05_showcase/rebuild/workbench_media/workbench_film.mp4#t=30" poster="projects/tecobot/portfolio/g05_showcase/rebuild/workbench_media/poster.webp" muted playsinline preload="metadata" style="transform:scale(1.68); transform-origin:50% 46%"></video>
       </a>
       <div>
         <a class="entry-title" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer">TeCoBot: a soft tensegrity arm driven by three cables</a>
@@ -91,7 +100,7 @@
 
     <article class="entry">
       <a class="entry-thumb" href="papers/ticketbank/" aria-label="Open TicketBank and compare the two simulated runs">
-        <video muted loop playsinline preload="none" poster="assets/thumbs/ticketbank-sorting-replay.jpg" width="1000" height="625" data-preview="papers/ticketbank/can-paired.mp4" style="object-position:left center; transform:scale(1.2); transform-origin:left bottom"></video>
+        <video muted loop playsinline preload="none" poster="assets/thumbs/ticketbank-sorting-replay.jpg" width="1000" height="625" data-preview="papers/ticketbank/can-paired.mp4" style="filter:url(#ticket-highlights); object-position:left center; transform:scale(1.2); transform-origin:left bottom"></video>
       </a>
       <div>
         <a class="entry-title" href="papers/ticketbank/">TicketBank: location-targeted noise search for frozen diffusion policies</a>
@@ -225,6 +234,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('dov-theme', next); } catch (e) {}
+  });
+  var bench = document.getElementById('workbench-preview');
+  bench.addEventListener('timeupdate', function () {
+    if (bench.currentTime >= 43.65) bench.currentTime = 30;
   });
   // play the inline entry clip only while it is on screen
   var clips = [].slice.call(document.querySelectorAll('.entry-thumb video'));
