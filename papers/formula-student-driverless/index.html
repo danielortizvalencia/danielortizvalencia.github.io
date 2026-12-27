@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+// Deep links (e.g. shared as .../formula-student-driverless/#overview) must land on the
+// right section, but this is a long page with a webfont and several
+// videos. The browser's native "jump to #hash on load" fires before
+// either has settled and lands far off target, so strip the hash
+// immediately and let paper-page.js re-apply it once layout is stable.
+(function () {
+  if (!location.hash) return;
+  window.__ppPendingHash = location.hash;
+  history.replaceState(null, '', location.pathname + location.search);
+})();
+</script>
+<title>Formula Student Driverless Simulator · Daniel Ortiz Valencia</title>
+<meta name="description" content="Two studies of steering on a cone-marked track in FSDS. One uses LiDAR–camera fusion for centerline tracking. The other examines SAC and PPO with ground-truth cone positions." />
+<meta property="og:title" content="Formula Student Driverless Simulator" />
+<meta property="og:description" content="Two studies of steering on a cone-marked track in FSDS. One uses LiDAR–camera fusion for centerline tracking. The other examines SAC and PPO with ground-truth cone positions." />
+<meta property="og:type" content="article" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="../../assets/papers/paper-page.css" />
+<style>
+  .research-label { display: none; }
+  @media (max-width: 600px) {
+    .pp-log-row { grid-template-columns: auto 1fr; row-gap: .35rem; }
+    .pp-log-note { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .pp-topbar-back .author-name { display: none; }
+    .pp-topbar-back .research-label { display: inline; }
+    .pp-topbar-actions .pp-btn { white-space: nowrap; padding-inline: .8rem; }
+    .pp-topbar-actions .theme-toggle { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pp-stickytop">
+  <header class="pp-topbar">
+    <a class="pp-topbar-back" href="../../index.html#research"><span class="arrow">←</span> <span class="author-name">Daniel Ortiz Valencia</span><span class="research-label">Research</span></a>
+    <div class="pp-topbar-actions">
+      <a class="pp-btn" href="#reports">Reports ↓</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+  <div class="pp-storynav-wrap">
+    <nav class="pp-storynav" aria-label="Project sections">
+      <a href="#baseline">LiDAR Baseline</a>
+      <a href="#fusion">Sensor Fusion</a>
+      <a href="#setup">RL Setup</a>
+      <a href="#sac">SAC</a>
+      <a href="#ppo">PPO</a>
+      <a href="#conclusions">Conclusions</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="pp-hero">
+  <video aria-label="Cone following with the LiDAR–camera controller in FSDS" autoplay muted loop playsinline preload="auto" width="920" height="518">
+    <source src="../../assets/papers/videos/fsds-fusion/fsds-demo.mp4" type="video/mp4" />
+  </video>
+  <div class="pp-hero-content">
+    <div class="pp-hero-badges">
+      <span class="pp-badge">FSDS · 2026</span>
+    </div>
+    <h1 class="pp-hero-title">Formula Student Driverless Simulator</h1>
+    <p class="pp-hero-subtitle">LiDAR–camera sensor fusion and reinforcement learning for steering control</p>
+    <div class="pp-hero-meta"><b>Daniel Ortiz Valencia</b> · RAM Racing Driverless</div>
+  </div>
+  <div class="pp-scrolldown">Scroll ↓</div>
+</section>
+
+<main>
+
+<!-- ============ TLDR ============ -->
+<section id="overview" class="pp-section pp-tldr">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">Overview</span>
+    <h2 class="pp-section-title">Steering on a Cone-Marked Track</h2>
+    <div class="pp-prose">
+      <p class="pp-lede">Blue cones mark the left edge of the track and yellow cones mark the right. I combined cone positions from LiDAR with color labels from the camera to estimate the centerline. The resulting proportional controller eliminated the visible weave of the LiDAR-only baseline on straights.</p>
+      <p>In a separate study, I used ground-truth cone positions from the simulator to isolate steering from perception errors. I tested six Soft Actor-Critic (SAC) configurations and later ran Proximal Policy Optimization (PPO) under different training conditions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="baseline" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">I · Baseline</span>
+    <h2 class="pp-section-title">LiDAR-Only Steering</h2>
+    <div class="pp-prose">
+      <p>I first tested whether the car could follow the track using cone positions alone. I grouped LiDAR returns in a single pass through each scan, starting a new cluster whenever the horizontal gap between consecutive points reached 0.1 m or more. I used each cluster’s centroid as a candidate cone position and discarded centroids farther than 7 m from the sensor.</p>
+    </div>
+
+    <div class="pp-figure-row">
+      <figure class="pp-figure">
+        <img src="../../assets/papers/figures/fsds-fusion/fig-1.jpg" alt="Control loop from simulated LiDAR readings through cone clustering and steering calculations to vehicle motion in FSDS" loading="lazy" />
+        <figcaption><b>Fig. 1.</b> The baseline controller estimates the track direction from each LiDAR scan and sends steering and throttle commands to the simulator.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../../assets/papers/figures/fsds-fusion/fig-2.jpg" alt="Three red cone detections plotted in vehicle coordinates beside the corresponding simulator view" loading="lazy" />
+        <figcaption><b>Fig. 2.</b> The red points mark the three cone positions detected in this scan. The simulator view shows the same stretch of track.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pp-prose">
+      <p>At 20 Hz, the controller calculated the mean lateral position of the detected cones. If the mean lay to the left of the car’s centerline, the controller steered right (−0.3). Otherwise, it steered left (+0.3).</p>
+      <p>The car completed laps, but it oscillated from side to side on straights. With cones roughly symmetric about the car, the mean stayed close to zero. Small changes between scans could switch the command from one extreme to the other, with no intermediate steering angle.</p>
+      <p>I used the same speed controller for both the LiDAR-only and fused runs, with a target speed of 4 m/s.</p>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/fsds-fusion/fig-3.jpg" alt="Throttle command decreases linearly from 0.2 at rest to zero at 4 m/s and stays at zero above that speed" loading="lazy" />
+      <figcaption><b>Fig. 3.</b> Throttle decreases as the car approaches the target speed. Above 4 m/s, the car coasts without active braking.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="camera" class="pp-section pp-section--tint">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">II · Camera</span>
+    <h2 class="pp-section-title">Classifying Cones by Color</h2>
+    <div class="pp-prose">
+      <p>LiDAR gave me each cone’s position. To identify which boundary it marked, I used a forward-facing camera and a YOLOv5 detector trained on photographs from the FSOCO dataset. At medium range in the simulator, the detector often labeled blue cones as yellow or orange.</p>
+      <p>I checked the detector’s color labels using the brightness of the horizontal stripe on each cone. A bright stripe indicated blue. For a dark stripe, I assigned yellow unless the blue channel was stronger than both red and green. For intermediate brightness, I used the median hue of saturated pixels in the top 40% of the detection box.</p>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/fsds-fusion/fig-4.jpg" alt="Simulator camera view with red detection boxes around a blue cone on the left, a yellow cone on the right and smaller cones in the distance" loading="lazy" />
+      <figcaption><b>Fig. 4.</b> YOLOv5 detections with color labels and confidence scores. The white stripe on the blue cone at lower left is clearly visible. Farther down the track, the stripes are difficult to distinguish.</figcaption>
+    </figure>
+
+    <div class="pp-prose">
+      <p>In the 640 × 480 camera image, distant cones occupied only a few pixels. For boxes smaller than 25 × 25 pixels, I kept the original YOLOv5 label and skipped the stripe check. This typically occurred beyond 5 m.</p>
+      <p>Observed color classification accuracy varied with distance (Table II in the fusion report).</p>
+    </div>
+    <div class="pp-stat-row">
+      <div class="pp-stat"><b>~98%</b><span>Under 3 m</span></div>
+      <div class="pp-stat"><b>~90%</b><span>3–5 m</span></div>
+      <div class="pp-stat"><b>~70%</b><span>Beyond 5 m</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fusion" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">III · Sensor Fusion</span>
+    <h2 class="pp-section-title">Matching Camera Detections to LiDAR Clusters</h2>
+    <div class="pp-prose">
+      <p>To match camera labels with LiDAR positions, I first needed to locate the camera detections in the same coordinate system. I used the bottom center of each detection box to estimate where the cone touched the track. With a pinhole camera model, I projected that pixel onto a flat ground plane and expressed the resulting position relative to the car.</p>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/fsds-fusion/fig-5.jpg" alt="Side view of a camera 1.1 m above the track, with a ray extending to the base of a blue cone on the ground plane" loading="lazy" />
+      <figcaption><b>Fig. 5.</b> The intersection of the camera ray with the ground plane gives the cone’s estimated forward and lateral position in meters.</figcaption>
+    </figure>
+
+    <div class="pp-prose">
+      <p>For each projected position, I found the nearest LiDAR centroid. I accepted the match if the two positions were less than 1 m apart and the cluster was still unused. Each matched cone kept its LiDAR position and received the camera’s color label.</p>
+    </div>
+
+    <div class="pp-video-solo">
+      <figure class="pp-video">
+        <video autoplay src="../../assets/papers/videos/fsds-fusion/reactive-baseline.mp4" muted loop playsinline preload="metadata" width="880" height="320" aria-label="Camera detections, fused cone positions and simulator view during a run"></video>
+        <figcaption><b>Fusion diagnostics.</b> Camera detections appear on the left and the simulator view on the right. The center panel shows the fused cones, the steering target in green and the current frame’s match count and mean separation.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pp-callout">
+      <b>Coordinate calibration.</b> I traced systematic differences between the two sensors by logging matched positions. I added the LiDAR’s 1.3 m forward offset to its local coordinates and corrected a projection error that used horizontal pixel position to estimate forward distance. I also corrected the camera pitch from −12° to 0° and its longitudinal offset from +0.7 m to −0.3 m.
+    </div>
+
+    <div class="pp-prose">
+      <p>During steady operation after calibration, the system typically matched five to six cones per frame. The fusion report (Table IV) gives the mean distance between matched positions and the signed offsets along each vehicle axis.</p>
+    </div>
+    <div class="pp-stat-row">
+      <div class="pp-stat"><b>6 cm</b><span>Mean camera–LiDAR separation for matched cones</span></div>
+      <div class="pp-stat"><b>−3 cm</b><span>Longitudinal offset</span></div>
+      <div class="pp-stat"><b>+2 cm</b><span>Lateral offset</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="steering" class="pp-section pp-section--tint">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">IV · Steering Control</span>
+    <h2 class="pp-section-title">Centerline Estimation and Proportional Steering</h2>
+    <div class="pp-prose">
+      <p>I estimated the centerline from cones up to 6 m ahead of the car. After filtering out implausible color labels, I averaged the lateral positions of the blue cones and the yellow cones separately. The midpoint between those two averages gave me the steering target, shown in green in the video above.</p>
+      <p>The steering command was proportional to the target’s lateral offset, with limits of ±0.3. When only one boundary was visible, I placed the target 1.5 m inward from it. If no fused cones were available, the controller reverted to binary LiDAR steering. If that also failed, it commanded straight ahead.</p>
+      <p>I compared both controllers at 20 Hz with a target speed of 4 m/s. On long straights, the proportional controller’s steering corrections tapered toward zero, and the visible weave disappeared. Because I introduced color labels and proportional steering together, the comparison cannot separate their effects.</p>
+      <p>For the reinforcement learning study, I adapted the reactive controller to generate steering demonstrations. I used those demonstrations to initialize the SAC policy through behavior cloning.</p>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">V · Reinforcement Learning</span>
+    <h2 class="pp-section-title">Learning to Steer from Cone Positions</h2>
+    <div class="pp-prose">
+      <p>I wrapped the Formula Student Driverless Simulator in a Gymnasium environment so the policy could learn steering alone. At each training step, the environment converted ground-truth cone positions from the simulator’s track file into vehicle coordinates, bypassing the perception pipeline. The policy returned a single value between −1 and +1. The environment scaled it to the car’s steering limit, while a separate proportional controller adjusted the throttle.</p>
+    </div>
+
+    <figure class="pp-figure" style="max-width: 626px; margin-inline: auto">
+      <img src="../../assets/papers/videos/rl-sac-ppo/hero-poster.jpg" alt="Rear view of the simulated car between rows of blue and yellow cones" loading="lazy" />
+      <figcaption>Blue and yellow cones mark the boundaries of the simulated track.</figcaption>
+    </figure>
+
+    <div class="pp-prose">
+      <p>Each observation contained 41 values. I reserved 36 values for up to six nearby cones on each side, with a forward position, lateral position and color for each cone. The remaining five were forward speed, lateral speed, yaw rate, the previous steering command and the target speed.</p>
+    </div>
+
+    <div class="pp-figure-row">
+      <figure class="pp-figure">
+        <img src="../../assets/papers/figures/rl-sac-ppo/fig-1.jpg" alt="FSDS training loop with alternative sensor and track-file inputs, a 41-value observation and one steering action" loading="lazy" />
+        <figcaption><b>RL report, Fig. 1.</b> Training used the ground-truth CSV branch. The unused branch shows YOLOv8, while the fusion study used YOLOv5. Behavior cloning initialized SAC. The later PPO run started from scratch.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../../assets/papers/figures/rl-sac-ppo/fig-2.jpg" alt="Observation vector with 18 values for the left boundary, 18 for the right and five additional inputs" loading="lazy" />
+        <figcaption><b>RL report, Fig. 2.</b> The environment sorted cones by distance on each side and marked missing cones with zero coordinates and a color code of −1.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pp-callout">
+      <b>Simulator timing.</b> With AirSim’s <code>ClockSpeed</code> set to 3 and the viewport disabled, the loop that sent control commands and read the vehicle state ran over 1,200 times per second. Higher settings made collision detection less reliable. I also added a two-second pause after each reset to let the suspension settle and selected automatic transmission on every control command to keep the car from remaining in neutral.
+    </div>
+  </div>
+</section>
+
+<section id="reward" class="pp-section pp-section--tint">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">VI · Reinforcement Learning</span>
+    <h2 class="pp-section-title">Reward Design and Validation</h2>
+    <div class="pp-prose">
+      <p>In the initial environment, I rewarded the car for staying near the centerline and increasing speed up to a limit. I added a small penalty for abrupt changes in steering.</p>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/rl-sac-ppo/fig-3.jpg" alt="Three curves showing a symmetric Gaussian reward centered at zero lateral offset, a speed reward that levels off at 4 m/s and a quadratic penalty for steering changes" loading="lazy" />
+      <figcaption><b>RL report, Fig. 3.</b> Equal distances to either side of the centerline earn the same reward. In the configuration shown, speed above 4 m/s earns no additional reward. The steering penalty grows with the size of the change between steps.</figcaption>
+    </figure>
+
+    <div class="pp-prose">
+      <p>Two events ended an episode in this setup. Hitting a cone incurred a penalty of −10. Three consecutive steps with no cones in the observation incurred a penalty of −5.</p>
+      <p>During testing, I found that a fixed 40% throttle command let the car reach 17 m/s. I replaced it with proportional speed control. The original reward calculation used the signed lateral offset in a way that favored drifting left. I corrected it by using the distance from the centerline.</p>
+      <p>I then ran the hand-coded controller to check the reward signal. The mean reward was about 1.17 per step. The centerline term varied with a standard deviation above 0.05, and the steering penalty never exceeded zero.</p>
+    </div>
+  </div>
+</section>
+
+<section id="warmstart" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">VII · Reinforcement Learning</span>
+    <h2 class="pp-section-title">Behavior Cloning for SAC</h2>
+    <div class="pp-prose">
+      <p>With a randomly initialized policy, the car often crashed within the first second of an episode. To give the policy examples of how to steer through a corner, I adapted the reactive controller to drive demonstration laps.</p>
+      <p>At 75 Hz, a Gaussian-weighted lookahead delayed the steering response. A pure-pursuit controller ran off the track at corner exits, and lowering the target speed weakened the steering correction. The final demonstrator used the three nearest cones on each side to estimate the centerline and applied a gentler proportional correction. It still hit about one cone per lap.</p>
+      <p>I paired each recorded observation with the demonstrator’s steering command and trained the policy by supervised regression to reproduce those commands. I used the resulting policy to initialize the first SAC run.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sac" class="pp-section pp-section--dark pp-section--wide">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">VIII · Reinforcement Learning</span>
+    <h2 class="pp-section-title">SAC Training Outcomes</h2>
+    <div class="pp-prose">
+      <p>I tested six Soft Actor-Critic configurations. As I changed the rewards and the conditions that ended each episode, the car could sometimes drive for longer while following the track less closely.</p>
+    </div>
+
+    <div class="pp-clips is-two">
+      <figure class="pp-clip">
+        <span class="pp-clip-tag">SAC · Early steering</span>
+        <video autoplay src="../../assets/papers/videos/rl-sac-ppo/sac-initial-response.mp4" muted loop playsinline preload="metadata" width="880" height="498" aria-label="Early SAC training on a cone-marked track"></video>
+        <figcaption>The car continues nearly straight as the cone boundaries bend away. The steering readout at upper left shows the size of each correction.</figcaption>
+      </figure>
+      <figure class="pp-clip">
+        <span class="pp-clip-tag">SAC · Corner cutting</span>
+        <video autoplay src="../../assets/papers/videos/rl-sac-ppo/sac-corner-penalties.mp4" muted loop playsinline preload="metadata" width="880" height="510" aria-label="SAC steering through a bend and crossing the cone boundary"></video>
+        <figcaption>The car turns into the bend, then cuts across the inside line of cones. The simulator displays the cone-hit count at upper left.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/rl-sac-ppo/fig-4.jpg" alt="Seven bars for six SAC configurations, including the start and end of Test 9. Test 9.5 has the longest reported episodes at 1,463 steps." loading="lazy" />
+      <figcaption><b>RL report, Fig. 4.</b> Reported episode lengths in steps. The first two bars show the start and end of Test 9. Despite the axis label, the Test 11 bar represents a single episode. In Test 9.5, hitting a cone no longer ended the episode, so the car could continue through the boundary.</figcaption>
+    </figure>
+
+    <div class="pp-log">
+      <div class="pp-log-row"><span class="pp-log-test">Test 9</span><span class="pp-log-len">67 → 484</span><span class="pp-log-note">After behavior cloning, episode length increased during training. Repeated crashes at the same hairpin kept the policy from gaining experience farther along the track.</span></div>
+      <div class="pp-log-row"><span class="pp-log-test">Test 9.5</span><span class="pp-log-len">1,463</span><span class="pp-log-note">I kept the −10 collision penalty but allowed the car to continue. It hit more than 30 cones per episode while still earning speed rewards and a +50 lap bonus.</span></div>
+      <div class="pp-log-row"><span class="pp-log-test">Test 9.6</span><span class="pp-log-len">263</span><span class="pp-log-note">I raised the collision penalty to −25 and removed the cooldown between penalties. The evaluation recorded zero cone hits, though the car still drifted sideways.</span></div>
+      <div class="pp-log-row"><span class="pp-log-test">Test 9.7</span><span class="pp-log-len">131 → 18</span><span class="pp-log-note">I resumed Test 9.6 with a higher weight on the centerline reward. Episode length fell within 3,000 training steps and never recovered.</span></div>
+      <div class="pp-log-row"><span class="pp-log-test">Test 11</span><span class="pp-log-len">566</span><span class="pp-log-note">I multiplied the speed reward by the centerline score. The score rose from 0.45 to 0.74. At training step 6,000, the latest episode lasted 566 steps and included 22 cone hits. An early-stopping bug ended training at step 15,000.</span></div>
+      <div class="pp-log-row"><span class="pp-log-test">Test 13</span><span class="pp-log-len">454</span><span class="pp-log-note">At the 5,000-step checkpoint, episodes averaged 454 steps with occasional cone hits. Rolling reward later peaked at +0.71 near step 11,100. Three recovery attempts failed after performance declined. Automatic checkpoint pruning deleted the best model.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="why" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">IX · Reinforcement Learning</span>
+    <h2 class="pp-section-title">Interpreting the SAC Results</h2>
+    <div class="pp-prose">
+      <p>The early crashes left a clear gap in the training data. The later drops in performance were harder to explain.</p>
+    </div>
+
+    <div class="pp-callout"><b>Experience beyond the hairpin.</b> SAC samples past transitions from a replay buffer. In Test 9, repeated crashes at the hairpin left the buffer without examples of the next section. Letting the car continue after collisions in Test 9.5 gave it more experience, but the speed reward and lap bonus could still outweigh the collision penalties.</div>
+
+    <div class="pp-callout"><b>Changing the reward.</b> Test 9.7 started with the model from Test 9.6 and an empty replay buffer. The critic, which estimates future reward, had learned its estimates under the previous centerline weight. Those estimates may have guided the policy poorly after I increased that weight. The study included no comparison with a freshly initialized critic.</div>
+
+    <div class="pp-callout"><b>Exploration during training.</b> In Test 13, rolling reward dropped sharply near step 11,000. The entropy coefficient, which controls how strongly SAC rewards exploration, was about 0.30 around that point, down from 0.99 near step 2,000. The logs do not show how much the steering choices varied for a given observation, so I could not confirm whether reduced exploration contributed to the decline.</div>
+
+    <div class="pp-prose">
+      <p>These results led me to try PPO, which collects a fresh batch of driving experience for each round of policy updates.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ppo" class="pp-section pp-section--tint">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">X · Reinforcement Learning</span>
+    <h2 class="pp-section-title">Training a Steering Policy with PPO</h2>
+    <div class="pp-prose">
+      <p>I wanted to see whether the steering policy would retain what it learned as training progressed. PPO’s clipped objective reduces the incentive to make large changes in the likelihood of a sampled steering command. Clipping alone cannot guarantee stable training.</p>
+    </div>
+
+    <figure class="pp-figure">
+      <img src="../../assets/papers/figures/rl-sac-ppo/fig-5.jpg" alt="The report compares SAC and PPO across experience reuse, policy updates, exploration, sensitivity to reward changes and estimated training steps" loading="lazy" />
+      <figcaption><b>RL report, Fig. 5.</b> The rationale for testing PPO. The step counts are planning estimates. Both methods learn a value function, so changes to the reward can affect either one.</figcaption>
+    </figure>
+
+    <div class="pp-prose">
+      <p>In the report, I proposed keeping the environment and the behavior-cloned starting policy fixed. The later PPO run still used ground-truth cone positions, but the attempted transfer from the cloned SAC policy copied no weights. PPO started from scratch. I also removed the steering smoothness penalty and configured cone collisions to end the episode.</p>
+      <p>I collected 2,048 steps per rollout and trained on each rollout for ten epochs before collecting new data. I fixed the entropy coefficient at 0.005. With the starting policy, reward and termination rules all changing, this run could not isolate the effect of switching algorithms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">XI · Reinforcement Learning</span>
+    <h2 class="pp-section-title">PPO Training Results</h2>
+    <div class="pp-prose">
+      <p>The PPO run reached 360,000 training steps in 2 hours and 15 minutes. I tracked progress by averaging the total reward over the most recent 50 completed episodes.</p>
+    </div>
+
+    <div class="pp-clips">
+      <figure class="pp-clip">
+        <span class="pp-clip-tag">PPO</span>
+        <video autoplay src="../../assets/papers/videos/rl-sac-ppo/ppo-going-perfectly.mp4" muted loop playsinline preload="metadata" width="880" height="308" aria-label="PPO training log alongside the simulated car steering between cones"></video>
+        <figcaption>The training log on the left shows a checkpoint saved at step 165,203 with a rolling reward of +826.8. Each <code>[TERM]</code> line records why an episode ended. The simulator view on the right shows the car steering through the course.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pp-prose">
+      <p>The highest rolling reward among saved checkpoints was +1,034.7 at step 350,222. The simulator recorded one lap in each of four earlier episodes. In the final 20, it recorded no laps and logged the following reasons for termination.</p>
+    </div>
+    <div class="pp-stat-row">
+      <div class="pp-stat"><b>12</b><span>Cone collisions</span></div>
+      <div class="pp-stat"><b>7</b><span>Geofence violations</span></div>
+      <div class="pp-stat"><b>1</b><span>Three consecutive steps without cone observations</span></div>
+    </div>
+    <div class="pp-prose">
+      <p>The increase in training reward did not establish that the policy could complete laps reliably.</p>
+    </div>
+  </div>
+</section>
+
+<section id="conclusions" class="pp-section">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">XII · Discussion</span>
+    <h2 class="pp-section-title">Conclusions and Limitations</h2>
+    <div class="pp-prose">
+      <p>In simulation, the proportional controller using LiDAR–camera detections held a steadier line on straights than the LiDAR-only baseline. In the separate study with ground-truth cone positions, longer episodes and higher rewards sometimes coincided with cone strikes or departures from the track. Whether a learned policy can match the reactive controller’s reliability remains open.</p>
+      <p>I would first give the proportional controller and the SAC and PPO policies the same ground-truth cone positions. Over repeated trials on several tracks, I would compare lap completion rates and root mean square lateral error. I would then give each learned policy fused cone detections in place of ground-truth positions to measure how perception errors affect steering.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reports" class="pp-section pp-close pp-section--tint">
+  <div class="pp-section-inner">
+    <span class="pp-eyebrow">FSDS · 2026</span>
+    <h2 class="pp-section-title">Technical Reports</h2>
+    <div class="pp-close-actions">
+      <a class="pp-btn is-primary" href="../../assets/papers/fsds-fusion.pdf" target="_blank" rel="noopener">LiDAR–Camera Fusion (PDF) ↗</a>
+      <a class="pp-btn is-primary" href="../../assets/papers/fsds-rl-sac-ppo.pdf" target="_blank" rel="noopener">SAC &amp; PPO Steering (PDF) ↗</a>
+    </div>
+    <div class="pp-close-actions">
+      <a class="pp-btn" href="../../index.html#research">← Back to Research</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pp-footer">
+  <span>© <span id="year"></span> Daniel Ortiz Valencia</span>
+  <span>Dept. of Electrical &amp; Computer Engineering, Colorado State University</span>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../assets/papers/paper-page.js"></script>
+<script>
+// Keep the current topic visible after skipping sections or following a deep link.
+const topicNav = document.querySelector('.pp-storynav');
+const topics = Array.from(topicNav.querySelectorAll('a'));
+function syncSectionLink() {
+  const current = topics.filter(link =>
+    document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .48
+  ).pop();
+  for (const link of topics) {
+    link.classList.toggle('is-active', link === current);
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  if (!current) return;
+  const item = current.getBoundingClientRect();
+  const bar = topicNav.getBoundingClientRect();
+  if (item.left < bar.left || item.right > bar.right) {
+    topicNav.scrollLeft += item.left - bar.left - (bar.width - item.width) / 2;
+  }
+}
+window.addEventListener('scrollend', syncSectionLink);
+window.addEventListener('load', syncSectionLink);
+</script>
+</body>
+</html>
