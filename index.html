@@ -27,6 +27,9 @@
 .paper-actions a { display:inline-flex; gap:.45rem; align-items:center; padding:.32rem .7rem; min-height:2.1rem; border:1px solid var(--line-strong); border-radius:.45rem; background:var(--paper); color:var(--ink); font:600 var(--text-xs)/1.3 var(--mono); }
 .paper-actions a:hover,.paper-actions a:focus-visible { color:var(--orange-deep); background:var(--orange-tint); border-color:var(--orange); text-decoration:none; }
 .paper-actions a:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+.entry .entry-title { display:block; width:fit-content; max-width:100%; text-wrap:balance; }
+.entry .entry-thumb { width:100%; }
+
 </style>
 </head>
 <body>
@@ -74,43 +77,9 @@
     <h2 class="section-title">Research</h2>
 
     <article class="entry">
-      <span class="entry-thumb">
-        <img src="assets/thumbs/ticketbank-sorting-replay.jpg" alt="TicketBank replay of a simulated arm reaching into a sorting bin" loading="lazy" width="1000" height="625" />
-      </span>
-      <div>
-        <span class="entry-tag">Robot Learning</span>
-        <a class="entry-title" href="papers/ticketbank/">TicketBank: location-targeted noise search for frozen diffusion policies</a>
-        <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
-        <div class="entry-venue">Under review, 2026</div>
-        <nav class="paper-actions" aria-label="TicketBank resources"><a href="https://app.notion.com/p/405578d580f681858e9dd38850471ef6#417578d580f68113b254d137f7caead5" title="Paper draft in Notion (workspace access required)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Paper draft</a><a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/blob/main/papers/ticketbank/REPORT.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> GitHub report</a></nav>
-        <p class="entry-blurb">A frozen diffusion policy reuses one noise sample everywhere. Does the best one depend on where the objects start? Pre-registered gains of 25.8 and 20.8 points on two Franka checkpoints, nothing significant on the other two, and on Transport the early advantage did not survive compute matching.</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <a class="entry-thumb" href="papers/noise-space/" aria-label="Open the Noise-Space study">
-        <img src="papers/noise-space/assets/forecast-frames/first-example.webp" alt="Predicted and recorded wrist paths beside a simulated robot gripper" loading="lazy" width="1000" height="625" />
+      <a class="entry-thumb" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer" aria-label="Watch TeCoBot open a drawer in simulation">
+        <video src="projects/tecobot/working/setups/g05_showcase_drawer_v1/runs/014_guarded_cycle/replay/synchronized.mp4" muted loop playsinline preload="metadata" width="960" height="360" style="object-position:right center; transform:scale(1.21); transform-origin:right center"></video>
       </a>
-      <div>
-        <span class="entry-tag">Robot Learning</span>
-        <a class="entry-title" href="papers/noise-space/">When Does Supplied Noise Predict Robot Motion?</a>
-        <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
-        <div class="entry-venue">In progress, 2026</div>
-        <nav class="paper-actions" aria-label="Noise-Space resources"><a href="papers/noise-space/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Study</a><a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/tree/main/papers/noise-space" title="Source for the interactive study"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> GitHub</a></nav>
-        <p class="entry-blurb">Can you predict where a robot’s wrist will go before it moves? In simulation, knowing the controller’s noise reduced median path error by 31% over five seconds. Over fifteen seconds, the start alone gave a better forecast.</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <figure style="max-width:320px">
-        <a href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer" style="display:block">
-          <span class="entry-thumb">
-            <img src="projects/tecobot/portfolio/g05_showcase/rebuild/workbench_media/poster.webp" alt="TeCoBot above a wooden block and a target ring" loading="lazy" style="transform:scale(1.6); transform-origin:50% 54%" />
-          </span>
-          <span class="entry-links" style="color:var(--orange-deep); font-weight:600">Explore both demos</span>
-        </a>
-        <figcaption class="entry-authors">Simulation · Watch the drawer open, then see the gripper grasp, lift, and release a block.</figcaption>
-      </figure>
       <div>
         <a class="entry-title" href="projects/tecobot/docs/manipulation_study/dr_zhao.html?scene=drawer">TeCoBot: a soft tensegrity arm driven by three cables</a>
         <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span>, advised by Dr. Zhao</div>
@@ -120,21 +89,45 @@
       </div>
     </article>
 
+    <article class="entry">
+      <a class="entry-thumb" href="papers/ticketbank/" aria-label="Open TicketBank and compare the two simulated runs">
+        <video muted loop playsinline preload="none" poster="assets/thumbs/ticketbank-sorting-replay.jpg" width="1000" height="625" data-preview="papers/ticketbank/can-paired.mp4" style="object-position:left center; transform:scale(1.2); transform-origin:left bottom"></video>
+      </a>
+      <div>
+        <a class="entry-title" href="papers/ticketbank/">TicketBank: location-targeted noise search for frozen diffusion policies</a>
+        <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
+        <div class="entry-venue">Under review, 2026</div>
+        <nav class="paper-actions" aria-label="TicketBank resources"><a href="papers/ticketbank/TicketBank.pdf" title="TicketBank paper (PDF)" aria-label="TicketBank paper (PDF)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Paper</a><a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/tree/main/papers/ticketbank"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> GitHub</a></nav>
+        <p class="entry-blurb">A frozen diffusion policy reuses one noise sample everywhere. Does the best one depend on where the objects start? Pre-registered gains of 25.8 and 20.8 points on two Franka checkpoints, nothing significant on the other two, and on Transport the early advantage did not survive compute matching.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <a class="entry-thumb" href="papers/noise-space/" aria-label="Open the Noise-Space study">
+        <video muted loop playsinline preload="none" poster="papers/noise-space/assets/forecast-frames/first-example.webp" width="1000" height="625" data-preview="papers/noise-space/assets/lift-path-orbit.mp4" style="transform:scale(1.36)"></video>
+      </a>
+      <div>
+        <a class="entry-title" href="papers/noise-space/">Noise-Space: Predicting Robot Motion from Policy Noise</a>
+        <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
+        <div class="entry-venue">Under review, 2026</div>
+        <nav class="paper-actions" aria-label="Noise-Space resources"><a href="papers/noise-space/assets/paper-v4.pdf" title="Noise-Space paper (internal review draft V4, November 13, 2026, PDF)" aria-label="Noise-Space paper (internal review draft V4, November 13, 2026, PDF)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Paper</a><a href="https://github.com/danielortizvalencia/danielortizvalencia.github.io/tree/main/papers/noise-space" title="Source for the interactive study"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> GitHub</a></nav>
+        <p class="entry-blurb">Can you predict where a robot’s wrist will go before it moves? In simulation, knowing the controller’s noise reduced median path error by 31% over five seconds. Over fifteen seconds, the start alone gave a better forecast.</p>
+      </div>
+    </article>
+
 
     <article class="entry">
       <a class="entry-thumb" href="papers/formula-student-driverless/" aria-label="Read Formula Student Driverless Simulator">
-        <video autoplay src="assets/papers/videos/fsds-fusion/fsds-demo.mp4" muted loop playsinline preload="metadata" width="920" height="518"></video>
+        <video src="assets/papers/videos/fsds-fusion/fsds-demo.mp4" muted loop playsinline preload="metadata" width="920" height="518" style="transform:scale(1.55); transform-origin:59% 78%"></video>
       </a>
       <div>
-        <span class="entry-tag">Perception &amp; Control</span>
         <a class="entry-title" href="papers/formula-student-driverless/">Formula Student Driverless Simulator</a>
         <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span>, RAM Racing Driverless</div>
         <div class="entry-venue">Colorado State University, 2026</div>
-        <div class="entry-links">
-          <a href="papers/formula-student-driverless/">Website</a><span class="sep">/</span>
-          <a href="assets/papers/fsds-fusion.pdf" target="_blank" rel="noopener">Fusion PDF</a><span class="sep">/</span>
-          <a href="assets/papers/fsds-rl-sac-ppo.pdf" target="_blank" rel="noopener">Steering PDF</a>
-        </div>
+        <nav class="paper-actions" aria-label="Simulator papers">
+          <a href="assets/papers/fsds-fusion.pdf" aria-label="LiDAR–camera fusion (PDF)" title="LiDAR–camera fusion (PDF)" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></a>
+          <a href="assets/papers/fsds-rl-sac-ppo.pdf" aria-label="Steering with SAC and PPO (PDF)" title="Steering with SAC and PPO (PDF)" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></a>
+        </nav>
         <p class="entry-blurb">A proportional controller using LiDAR–camera fusion reduced weaving on straights. In a separate study, I used ground-truth cone positions from the simulator to train steering policies with SAC and PPO.</p>
       </div>
     </article>
@@ -144,14 +137,10 @@
         <img src="assets/papers/anomaly-yolo-failure.jpg" alt="A YOLO failure frame: a blue cone labeled orange at high confidence" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Safety / ML</span>
         <a class="entry-title" href="assets/papers/AnomalyDetectionPaper.pdf" target="_blank" rel="noopener">YOLO Color Anomaly Detection for FSAE Driverless: From Ground-Truth Dataset Construction to an XGBoost Safety Gate</a>
         <div class="entry-authors"><span class="me">Daniel Ortiz Valencia</span></div>
         <div class="entry-venue">ECE553, Colorado State University, 2026</div>
-        <div class="entry-links">
-          <a href="assets/papers/AnomalyDetectionPaper.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">/</span>
-          <span class="muted">code soon</span>
-        </div>
+        <nav class="paper-actions" aria-label="Anomaly detection resources"><a href="assets/papers/AnomalyDetectionPaper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg> Paper</a></nav>
         <p class="entry-blurb">YOLO fails silently, returning a confident colour label that is wrong. I labelled 129,025 detections to measure how often, then trained an XGBoost gate that catches about 91% of those errors at under 0.3 ms per frame.</p>
       </div>
     </article>
@@ -161,20 +150,15 @@
   <section class="section" id="engineering">
     <h2 class="section-title">Engineering</h2>
 
-    <p class="section-note">Industry and vehicle work. Each one opens its full write-up, subsystem by subsystem.</p>
+    <p class="section-note">Industry and vehicle work.</p>
 
     <article class="entry">
       <a class="entry-thumb entry-thumb--logo" href="projects/interlatent/" aria-label="Read: Interlatent">
         <img src="assets/projects/interlatent/logo.png" alt="Interlatent" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Industry</span>
         <a class="entry-title" href="projects/interlatent/">Interlatent</a>
         <div class="entry-venue">Robotics Engineer Intern &middot; Jun 2026 to Present</div>
-        <div class="entry-links">
-          <a href="projects/interlatent/">Full write-up</a><span class="sep">/</span>
-          <a href="https://github.com/Interlatent/Deployment-Infra" target="_blank" rel="noopener">SDK</a>
-        </div>
         <p class="entry-blurb">Interlatent turns robot demonstrations into training-ready datasets. I worked on teleoperation and agent validation across NORI, Dimensional OS, I2RT YAM, SO-101, and Axol.</p>
       </div>
     </article>
@@ -185,12 +169,8 @@
         <img src="assets/img/venus.jpg" alt="The RAM Racing team lifting the Venus EV car" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Formula SAE Electric</span>
         <a class="entry-title" href="projects/venus-ev/">Venus EV</a>
         <div class="entry-venue">Electrical System Officer · FSAE 2026</div>
-        <div class="entry-links">
-          <a href="projects/venus-ev/">Full write-up</a>
-        </div>
         <p class="entry-blurb">Colorado's first Formula SAE Electric car. Designed the 324V, 8.64 kWh accumulator from cell level: 90s5p Molicel P50B, segmented pack, HV safety stack, and the fuse-link characterization behind it.</p>
       </div>
     </article>
@@ -200,12 +180,8 @@
         <img src="assets/img/rubicon.jpg" alt="Rubicon EV with the team at CSU Powerhouse Energy Campus" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Formula SAE Electric</span>
         <a class="entry-title" href="projects/rubicon-ev/">Rubicon EV</a>
         <div class="entry-venue">Chief Engineer · FSAE 2025 EV</div>
-        <div class="entry-links">
-          <a href="projects/rubicon-ev/">Full write-up</a>
-        </div>
         <p class="entry-blurb">First CSU electric car. Owned the full vehicle electrical architecture: HV and LV interfaces, tractive system active lights, brake plausibility hardware, and PM100 powertrain bench validation with a CAN fault-injection framework.</p>
       </div>
     </article>
@@ -215,12 +191,8 @@
         <img src="assets/img/intrepid.jpg" alt="Intrepid IC on track at a Formula SAE competition" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Formula SAE Combustion</span>
         <a class="entry-title" href="projects/intrepid-ic/">Intrepid IC</a>
         <div class="entry-venue">Assistant Electrical Lead · FSAE 2024 IC</div>
-        <div class="entry-links">
-          <a href="projects/intrepid-ic/">Full write-up</a>
-        </div>
         <p class="entry-blurb">Combustion car. Full harness integration across the vehicle and a telemetry control unit for wireless data off the car.</p>
       </div>
     </article>
@@ -230,12 +202,8 @@
         <img src="assets/projects/other/cybertruck-2.jpg" alt="Automotive cybersecurity work on a Cybertruck" loading="lazy" />
       </a>
       <div>
-        <span class="entry-tag">Selected work</span>
         <a class="entry-title" href="projects/other-projects/">Other Projects</a>
         <div class="entry-venue">Selected work &middot; 2022 to 2026</div>
-        <div class="entry-links">
-          <a href="projects/other-projects/">Full write-up</a>
-        </div>
         <p class="entry-blurb">Embedded systems, automotive cybersecurity, and the two CSU combustion cars that came before the electric program.</p>
       </div>
     </article>
@@ -263,7 +231,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if ('IntersectionObserver' in window && clips.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.play().catch(function () {}); }
+        var clip = e.target;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          clip.pause();
+          return;
+        }
+        if (clip.dataset.preview) {
+          if (e.isIntersecting && !clip.hasAttribute('src')) clip.src = clip.dataset.preview;
+        }
+        if (e.isIntersecting) { clip.play().catch(function () {}); }
         else { e.target.pause(); }
       });
     }, { threshold: 0.2 });
